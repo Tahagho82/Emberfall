@@ -12,6 +12,7 @@ func enter() -> void:
 	boss.velocity = Vector2.ZERO
 	boss.set_combat_active(true, true)
 	boss.face_player()
+	boss.play_anim("decide")
 	if boss.weapon_pivot != null:
 		boss.weapon_pivot.rotation = 0.15
 	_timer = boss.get_recover_time()

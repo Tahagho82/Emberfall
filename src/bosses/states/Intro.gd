@@ -13,6 +13,7 @@ func enter() -> void:
 	boss.velocity = Vector2.ZERO
 	boss.face_player()
 	boss.set_combat_active(false, false)
+	boss.play_anim("intro")
 	boss.spawn_ember_burst(24, 240.0)
 	AudioManager.play_boss_roar()
 	GameJuice.request_camera_shake(GameConfig.camera_shake_intensity * 1.4, 0.45)

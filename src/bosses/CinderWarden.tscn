@@ -1,4 +1,4 @@
-[gd_scene load_steps=17 format=3]
+[gd_scene load_steps=28 format=3]
 
 [ext_resource type="Script" path="res://src/bosses/CinderWarden.gd" id="1_boss"]
 [ext_resource type="Script" path="res://src/core/fsm/StateMachine.gd" id="2_sm"]
@@ -13,6 +13,7 @@
 [ext_resource type="Script" path="res://src/core/combat/HealthComponent.gd" id="11_health"]
 [ext_resource type="Script" path="res://src/core/combat/Hitbox.gd" id="12_hitbox"]
 [ext_resource type="Script" path="res://src/core/combat/Hurtbox.gd" id="13_hurtbox"]
+[ext_resource type="Shader" path="res://assets/shaders/hit_flash.gdshader" id="14_flash"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_body"]
 size = Vector2(56, 108)
@@ -23,6 +24,154 @@ size = Vector2(50, 96)
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_hurtbox"]
 size = Vector2(66, 112)
 
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_warden_flash"]
+resource_local_to_scene = true
+shader = ExtResource("14_flash")
+shader_parameter/flash_amount = 0.0
+shader_parameter/flash_color = Color(1, 1, 1, 1)
+
+[sub_resource type="Animation" id="Animation_dormant"]
+resource_name = "dormant"
+length = 1.4
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:scale")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.7, 1.4),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Vector2(1, 1), Vector2(1.02, 0.98), Vector2(1, 1)]
+}
+
+[sub_resource type="Animation" id="Animation_intro"]
+resource_name = "intro"
+length = 1.0
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:scale")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.35, 1.0),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Vector2(0.94, 1.08), Vector2(1.12, 0.92), Vector2(1, 1)]
+}
+
+[sub_resource type="Animation" id="Animation_decide"]
+resource_name = "decide"
+length = 0.8
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:scale")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.4, 0.8),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Vector2(1, 1), Vector2(1.04, 0.96), Vector2(1, 1)]
+}
+
+[sub_resource type="Animation" id="Animation_dash_slash"]
+resource_name = "dash_slash"
+length = 0.45
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:scale")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.45),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector2(1.12, 0.9), Vector2(1.18, 0.88)]
+}
+
+[sub_resource type="Animation" id="Animation_leap_slam"]
+resource_name = "leap_slam"
+length = 0.4
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:scale")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.4),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector2(1, 1), Vector2(1.06, 0.94)]
+}
+
+[sub_resource type="Animation" id="Animation_ember_pillars"]
+resource_name = "ember_pillars"
+length = 0.55
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:scale")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.22, 0.55),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Vector2(0.95, 1.08), Vector2(1.14, 0.88), Vector2(1, 1)]
+}
+
+[sub_resource type="Animation" id="Animation_phase_shift"]
+resource_name = "phase_shift"
+length = 1.0
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:scale")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.4, 1.0),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Vector2(1.18, 0.86), Vector2(0.94, 1.14), Vector2(1.04, 1.04)]
+}
+
+[sub_resource type="Animation" id="Animation_defeated"]
+resource_name = "defeated"
+length = 0.2
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:scale")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(0.1, 0.1)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_warden"]
+_data = {
+&"dash_slash": SubResource("Animation_dash_slash"),
+&"decide": SubResource("Animation_decide"),
+&"defeated": SubResource("Animation_defeated"),
+&"dormant": SubResource("Animation_dormant"),
+&"ember_pillars": SubResource("Animation_ember_pillars"),
+&"intro": SubResource("Animation_intro"),
+&"leap_slam": SubResource("Animation_leap_slam"),
+&"phase_shift": SubResource("Animation_phase_shift")
+}
+
 [node name="CinderWarden" type="CharacterBody2D"]
 collision_layer = 0
 collision_mask = 1
@@ -32,97 +181,22 @@ script = ExtResource("1_boss")
 position = Vector2(0, -54)
 shape = SubResource("RectangleShape2D_body")
 
-[node name="Visuals" type="Node2D" parent="."]
+[node name="VisualRoot" type="Node2D" parent="."]
 
-[node name="Cape" type="Polygon2D" parent="Visuals"]
-color = Color(0.11, 0.095, 0.12, 1)
-polygon = PackedVector2Array(-26, -90, 20, -90, 12, -2, -38, 0)
+[node name="Sprite2D" type="Sprite2D" parent="VisualRoot"]
+material = SubResource("ShaderMaterial_warden_flash")
+position = Vector2(0, -66)
 
-[node name="Torso" type="ColorRect" parent="Visuals"]
-offset_left = -26.0
-offset_top = -94.0
-offset_right = 26.0
-mouse_filter = 2
-color = Color(0.155, 0.145, 0.17, 1)
+[node name="WeaponPivot" type="Node2D" parent="VisualRoot"]
+position = Vector2(-20, -64)
 
-[node name="PauldronLeft" type="ColorRect" parent="Visuals"]
-offset_left = -36.0
-offset_top = -92.0
-offset_right = -18.0
-offset_bottom = -64.0
-mouse_filter = 2
-color = Color(0.24, 0.225, 0.26, 1)
+[node name="SwordSprite" type="Sprite2D" parent="VisualRoot/WeaponPivot"]
+position = Vector2(0, -58)
 
-[node name="PauldronRight" type="ColorRect" parent="Visuals"]
-offset_left = 18.0
-offset_top = -92.0
-offset_right = 36.0
-offset_bottom = -64.0
-mouse_filter = 2
-color = Color(0.24, 0.225, 0.26, 1)
-
-[node name="Helm" type="Polygon2D" parent="Visuals"]
-color = Color(0.19, 0.175, 0.205, 1)
-polygon = PackedVector2Array(-18, -94, -22, -124, -8, -112, 0, -132, 8, -112, 22, -124, 18, -94)
-
-[node name="Visor" type="ColorRect" parent="Visuals"]
-offset_left = 2.0
-offset_top = -108.0
-offset_right = 18.0
-offset_bottom = -100.0
-mouse_filter = 2
-color = Color(1, 0.38, 0.08, 1)
-
-[node name="VisorCore" type="ColorRect" parent="Visuals"]
-offset_left = 8.0
-offset_top = -106.0
-offset_right = 17.0
-offset_bottom = -102.0
-mouse_filter = 2
-color = Color(1, 0.85, 0.48, 1)
-
-[node name="CoreGlow" type="ColorRect" parent="Visuals"]
-offset_left = -10.0
-offset_top = -72.0
-offset_right = 10.0
-offset_bottom = -44.0
-mouse_filter = 2
-color = Color(1, 0.416, 0.102, 1)
-
-[node name="CoreInner" type="ColorRect" parent="Visuals"]
-offset_left = -5.0
-offset_top = -66.0
-offset_right = 5.0
-offset_bottom = -50.0
-mouse_filter = 2
-color = Color(1, 0.86, 0.52, 1)
-
-[node name="WeaponPivot" type="Node2D" parent="Visuals"]
-position = Vector2(18, -64)
-
-[node name="Hilt" type="ColorRect" parent="Visuals/WeaponPivot"]
-offset_left = -5.0
-offset_top = -22.0
-offset_right = 5.0
-offset_bottom = 6.0
-mouse_filter = 2
-color = Color(0.32, 0.29, 0.34, 1)
-
-[node name="Crossguard" type="ColorRect" parent="Visuals/WeaponPivot"]
-offset_left = -16.0
-offset_top = -26.0
-offset_right = 16.0
-offset_bottom = -20.0
-mouse_filter = 2
-color = Color(0.45, 0.4, 0.46, 1)
-
-[node name="Blade" type="Polygon2D" parent="Visuals/WeaponPivot"]
-color = Color(0.32, 0.3, 0.36, 1)
-polygon = PackedVector2Array(-8, -26, 8, -26, 6, -108, 0, -124, -6, -108)
-
-[node name="BladeEdge" type="Polygon2D" parent="Visuals/WeaponPivot"]
-color = Color(1, 0.45, 0.12, 0.95)
-polygon = PackedVector2Array(-3, -28, 3, -28, 2, -106, 0, -118, -2, -106)
+[node name="AnimationPlayer" type="AnimationPlayer" parent="VisualRoot"]
+libraries = {
+&"": SubResource("AnimationLibrary_warden")
+}
 
 [node name="HealthComponent" type="Node" parent="."]
 script = ExtResource("11_health")

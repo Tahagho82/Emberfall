@@ -4,6 +4,11 @@ extends CinderWispState
 ## Smoothly steers toward the Player while inside aggro/leash radius.
 
 
+func enter() -> void:
+	if enemy != null:
+		enemy.play_anim("chase")
+
+
 func physics_update(delta: float) -> void:
 	if enemy == null:
 		return

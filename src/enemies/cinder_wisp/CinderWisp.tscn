@@ -1,4 +1,4 @@
-[gd_scene load_steps=12 format=3]
+[gd_scene load_steps=19 format=3]
 
 [ext_resource type="Script" path="res://src/enemies/cinder_wisp/CinderWisp.gd" id="1_enemy"]
 [ext_resource type="Script" path="res://src/core/fsm/StateMachine.gd" id="2_sm"]
@@ -9,6 +9,7 @@
 [ext_resource type="Script" path="res://src/core/combat/HealthComponent.gd" id="7_health"]
 [ext_resource type="Script" path="res://src/core/combat/Hitbox.gd" id="8_hitbox"]
 [ext_resource type="Script" path="res://src/core/combat/Hurtbox.gd" id="9_hurtbox"]
+[ext_resource type="Shader" path="res://assets/shaders/hit_flash.gdshader" id="10_flash"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_hitbox"]
 radius = 16.0
@@ -16,24 +17,100 @@ radius = 16.0
 [sub_resource type="CircleShape2D" id="CircleShape2D_hurtbox"]
 radius = 22.0
 
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_wisp_flash"]
+resource_local_to_scene = true
+shader = ExtResource("10_flash")
+shader_parameter/flash_amount = 0.0
+shader_parameter/flash_color = Color(1, 1, 1, 1)
+
+[sub_resource type="Animation" id="Animation_hover"]
+resource_name = "hover"
+length = 0.9
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:scale")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.45, 0.9),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Vector2(1, 1), Vector2(1.08, 1.08), Vector2(1, 1)]
+}
+
+[sub_resource type="Animation" id="Animation_chase"]
+resource_name = "chase"
+length = 0.35
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:scale")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.175, 0.35),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Vector2(1.12, 0.92), Vector2(0.94, 1.12), Vector2(1.12, 0.92)]
+}
+
+[sub_resource type="Animation" id="Animation_hurt"]
+resource_name = "hurt"
+length = 0.18
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:scale")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.18),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector2(1.22, 0.8), Vector2(1, 1)]
+}
+
+[sub_resource type="Animation" id="Animation_dead"]
+resource_name = "dead"
+length = 0.1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:scale")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(0.1, 0.1)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_wisp"]
+_data = {
+&"chase": SubResource("Animation_chase"),
+&"dead": SubResource("Animation_dead"),
+&"hover": SubResource("Animation_hover"),
+&"hurt": SubResource("Animation_hurt")
+}
+
 [node name="CinderWisp" type="CharacterBody2D"]
 collision_layer = 0
 collision_mask = 1
 script = ExtResource("1_enemy")
 
-[node name="Visuals" type="Node2D" parent="."]
+[node name="VisualRoot" type="Node2D" parent="."]
 
-[node name="OuterDiamond" type="Polygon2D" parent="Visuals"]
-color = Color(0.22, 0.14, 0.16, 0.95)
-polygon = PackedVector2Array(0, -24, 22, 0, 0, 24, -22, 0)
+[node name="Sprite2D" type="Sprite2D" parent="VisualRoot"]
+material = SubResource("ShaderMaterial_wisp_flash")
 
-[node name="EmberShell" type="Polygon2D" parent="Visuals"]
-color = Color(1, 0.416, 0.102, 0.95)
-polygon = PackedVector2Array(0, -18, 16, 0, 0, 18, -16, 0)
-
-[node name="HotCore" type="Polygon2D" parent="Visuals"]
-color = Color(1, 0.9, 0.62, 1)
-polygon = PackedVector2Array(0, -9, 8, 0, 0, 9, -8, 0)
+[node name="AnimationPlayer" type="AnimationPlayer" parent="VisualRoot"]
+libraries = {
+&"": SubResource("AnimationLibrary_wisp")
+}
 
 [node name="HealthComponent" type="Node" parent="."]
 script = ExtResource("7_health")

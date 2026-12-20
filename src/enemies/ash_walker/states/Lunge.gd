@@ -8,6 +8,8 @@ var _timer: float = 0.0
 
 func enter() -> void:
 	_timer = GameConfig.ash_walker_lunge_duration
+	if enemy != null:
+		enemy.play_anim("lunge")
 
 
 func exit() -> void:

@@ -8,6 +8,8 @@ var _jump_cut_applied: bool = false
 
 func enter() -> void:
 	_jump_cut_applied = false
+	if player != null:
+		player.play_anim("jump")
 
 
 func physics_update(delta: float) -> void:

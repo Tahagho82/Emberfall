@@ -14,13 +14,12 @@ func enter() -> void:
 	if push_dir.is_zero_approx():
 		push_dir = Vector2.RIGHT
 	enemy.velocity = push_dir * GameConfig.cinder_wisp_knockback_speed
-	if enemy.visuals != null:
-		enemy.visuals.modulate = Color(2.6, 2.6, 2.6, 1.0)
+	enemy.play_anim("hurt")
+	enemy.trigger_flash(Color.WHITE, GameConfig.cinder_wisp_hurt_time)
 
 
 func exit() -> void:
-	if enemy != null and enemy.visuals != null:
-		enemy.visuals.modulate = Color.WHITE
+	pass
 
 
 func physics_update(delta: float) -> void:

@@ -21,13 +21,16 @@ var is_dead: bool = false
 var last_attack_name: String = ""
 var same_attack_streak: int = 0
 
-var _hit_flash_timer: float = 0.0
+var _flash_tween: Tween
+var _shader_mat: ShaderMaterial
 var _pulse_time: float = 0.0
 var _rng: RandomNumberGenerator = RandomNumberGenerator.new()
 
-@onready var visuals: Node2D = $Visuals
-@onready var core_glow: ColorRect = $Visuals/CoreGlow
-@onready var weapon_pivot: Node2D = $Visuals/WeaponPivot
+@onready var visual_root: Node2D = $VisualRoot
+@onready var sprite: Sprite2D = $VisualRoot/Sprite2D
+@onready var anim_player: AnimationPlayer = $VisualRoot/AnimationPlayer
+@onready var weapon_pivot: Node2D = $VisualRoot/WeaponPivot
+@onready var sword_sprite: Sprite2D = $VisualRoot/WeaponPivot/SwordSprite
 @onready var health_component: HealthComponent = $HealthComponent
 @onready var hitbox: Hitbox = $Hitbox
 @onready var hurtbox: Hurtbox = $Hurtbox
@@ -37,6 +40,13 @@ var _rng: RandomNumberGenerator = RandomNumberGenerator.new()
 
 func _ready() -> void:
 	_rng.randomize()
+	if sprite != null:
+		if sprite.texture == null:
+			sprite.texture = ProceduralSprites.create_cinder_warden_texture()
+		if sprite.material is ShaderMaterial:
+			_shader_mat = sprite.material as ShaderMaterial
+	if sword_sprite != null and sword_sprite.texture == null:
+		sword_sprite.texture = ProceduralSprites.create_warden_sword_texture()
 	if health_component != null:
 		health_component.max_hp = GameConfig.boss_max_hp
 		health_component.reset_health()
@@ -45,18 +55,14 @@ func _ready() -> void:
 	if hurtbox != null:
 		hurtbox.damaged.connect(_on_hurtbox_damaged)
 	set_facing(facing_direction)
+	play_anim("dormant")
 
 
 func _process(delta: float) -> void:
-	if _hit_flash_timer > 0.0:
-		_hit_flash_timer = maxf(0.0, _hit_flash_timer - delta)
-		if _hit_flash_timer <= 0.0 and visuals != null:
-			visuals.modulate = Color.WHITE
-
-	if is_phase2 and not is_dead and core_glow != null:
+	if is_phase2 and not is_dead and sprite != null:
 		_pulse_time += delta
-		var pulse: float = 1.15 + 0.35 * sin(_pulse_time * 12.0)
-		core_glow.modulate = Color(pulse, pulse * 0.78, pulse * 0.52, 1.0)
+		var pulse: float = 1.08 + 0.14 * sin(_pulse_time * 12.0)
+		sprite.modulate = Color(pulse, pulse * 0.88, pulse * 0.78, 1.0)
 
 
 func activate() -> void:
@@ -75,7 +81,6 @@ func reset_boss(spawn_pos: Vector2) -> void:
 	is_dead = false
 	last_attack_name = ""
 	same_attack_streak = 0
-	_hit_flash_timer = 0.0
 	_pulse_time = 0.0
 
 	if health_component != null:
@@ -87,12 +92,12 @@ func reset_boss(spawn_pos: Vector2) -> void:
 		hitbox.set_deferred("monitoring", false)
 	if hurtbox != null:
 		hurtbox.set_deferred("monitorable", false)
-	if visuals != null:
-		visuals.visible = true
-		visuals.modulate = Color.WHITE
-		visuals.scale = Vector2(float(facing_direction), 1.0)
-	if core_glow != null:
-		core_glow.modulate = Color.WHITE
+	if visual_root != null:
+		visual_root.visible = true
+		visual_root.scale = Vector2.ONE
+	if sprite != null:
+		sprite.modulate = Color.WHITE
+	set_flash_amount(Color.WHITE, 0.0)
 	if weapon_pivot != null:
 		weapon_pivot.rotation = 0.0
 	set_facing(-1)
@@ -105,8 +110,43 @@ func set_facing(direction: int) -> void:
 	if direction == 0:
 		return
 	facing_direction = 1 if direction > 0 else -1
-	if visuals != null:
-		visuals.scale.x = float(facing_direction)
+	if sprite != null:
+		sprite.flip_h = facing_direction < 0
+	if weapon_pivot != null:
+		weapon_pivot.position.x = float(facing_direction) * 20.0
+		weapon_pivot.scale.x = float(facing_direction)
+
+
+func play_anim(anim_name: String) -> void:
+	if anim_player == null or not anim_player.has_animation(anim_name):
+		return
+	if anim_player.current_animation != anim_name:
+		anim_player.play(anim_name)
+
+
+func trigger_flash(color: Color, duration: float) -> void:
+	if _shader_mat == null:
+		return
+	if _flash_tween != null and _flash_tween.is_valid():
+		_flash_tween.kill()
+	_shader_mat.set_shader_parameter("flash_color", color)
+	_shader_mat.set_shader_parameter("flash_amount", 1.0)
+	_flash_tween = create_tween()
+	_flash_tween.tween_method(
+		func(val: float) -> void: _shader_mat.set_shader_parameter("flash_amount", val),
+		1.0,
+		0.0,
+		maxf(0.02, duration)
+	)
+
+
+func set_flash_amount(color: Color, amount: float) -> void:
+	if _shader_mat == null:
+		return
+	if _flash_tween != null and _flash_tween.is_valid():
+		_flash_tween.kill()
+	_shader_mat.set_shader_parameter("flash_color", color)
+	_shader_mat.set_shader_parameter("flash_amount", clampf(amount, 0.0, 1.0))
 
 
 func face_player() -> void:
@@ -240,10 +280,8 @@ func spawn_ember_burst(amount: int, speed_max: float) -> void:
 func _on_hurtbox_damaged(incoming_hitbox: Hitbox) -> void:
 	if is_dead or incoming_hitbox == null or health_component == null:
 		return
-	# Hyper-armor: brief white flash only, never interrupts attack animations.
-	_hit_flash_timer = 0.08
-	if visuals != null:
-		visuals.modulate = Color(2.6, 2.6, 2.6, 1.0)
+	# Hyper-armor: brief shader flash only, never interrupts attack animations.
+	trigger_flash(Color.WHITE, 0.09)
 	health_component.take_damage(incoming_hitbox.damage, incoming_hitbox.global_position)
 
 

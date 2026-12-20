@@ -14,7 +14,7 @@ func enter() -> void:
 		enemy.hurtbox.set_deferred("monitorable", false)
 	if enemy.body_collision != null:
 		enemy.body_collision.set_deferred("disabled", true)
-	if enemy.visuals != null:
-		enemy.visuals.visible = false
+	if enemy.visual_root != null:
+		enemy.visual_root.visible = false
 	enemy.spawn_death_burst()
 	enemy.queue_free()

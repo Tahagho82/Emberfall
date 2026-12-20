@@ -4,6 +4,11 @@ extends PlayerState
 ## Airborne descent supporting coyote-time jumps and zero-delay jump buffering on landing.
 
 
+func enter() -> void:
+	if player != null:
+		player.play_anim("fall")
+
+
 func physics_update(delta: float) -> void:
 	if player == null:
 		return

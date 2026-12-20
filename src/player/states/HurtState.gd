@@ -4,7 +4,6 @@ extends PlayerState
 ## Brief damage knockback/lock state paired with hurt invulnerability and blinking.
 
 var _lock_timer: float = 0.0
-var _flash_timer: float = 0.0
 
 
 func enter() -> void:
@@ -17,11 +16,9 @@ func enter() -> void:
 		GameConfig.player_hurt_knockback.y
 	)
 	player.start_hurt_invulnerability()
+	player.play_anim("hurt")
+	player.trigger_flash(Color.WHITE, 0.12)
 	_lock_timer = GameConfig.player_hurt_lock_time
-	_flash_timer = 0.09
-
-	if player.visuals != null:
-		player.visuals.modulate = Color(2.5, 2.5, 2.5, 1.0)
 
 	GameJuice.apply_hitstop(GameConfig.hitstop_duration)
 	GameJuice.request_camera_shake(
@@ -30,26 +27,11 @@ func enter() -> void:
 	)
 
 
-func exit() -> void:
-	if player == null or player.visuals == null:
-		return
-	player.visuals.modulate.r = 1.0
-	player.visuals.modulate.g = 1.0
-	player.visuals.modulate.b = 1.0
-
-
 func physics_update(delta: float) -> void:
 	if player == null:
 		return
 
 	_lock_timer -= delta
-
-	if _flash_timer > 0.0:
-		_flash_timer -= delta
-		if _flash_timer <= 0.0 and player.visuals != null:
-			player.visuals.modulate.r = 1.0
-			player.visuals.modulate.g = 1.0
-			player.visuals.modulate.b = 1.0
 
 	player.velocity.x = move_toward(player.velocity.x, 0.0, GameConfig.air_friction * delta)
 	player.apply_gravity(delta, GameConfig.gravity_down)

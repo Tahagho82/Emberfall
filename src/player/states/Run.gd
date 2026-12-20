@@ -4,6 +4,11 @@ extends PlayerState
 ## Grounded horizontal movement.
 
 
+func enter() -> void:
+	if player != null:
+		player.play_anim("run")
+
+
 func physics_update(delta: float) -> void:
 	if player == null:
 		return

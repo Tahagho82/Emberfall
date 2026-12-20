@@ -31,8 +31,8 @@ func enter() -> void:
 	_ghost_timer = 0.0
 	_ghosts_spawned = 0
 
-	if player.visuals != null:
-		player.visuals.modulate = Color(1.35, 0.95, 0.78, 1.0)
+	player.play_anim("dash")
+	player.trigger_flash(Color(1.0, 0.62, 0.28, 1.0), GameConfig.dash_duration)
 
 	player.spawn_dash_ghost()
 	_ghosts_spawned += 1
@@ -45,9 +45,6 @@ func exit() -> void:
 
 	player.set_dash_invulnerable(false)
 	player.velocity.x = clampf(player.velocity.x, -GameConfig.move_speed, GameConfig.move_speed)
-	if player.visuals != null:
-		var keep_alpha: float = player.visuals.modulate.a
-		player.visuals.modulate = Color(1.0, 1.0, 1.0, keep_alpha)
 
 
 func physics_update(delta: float) -> void:

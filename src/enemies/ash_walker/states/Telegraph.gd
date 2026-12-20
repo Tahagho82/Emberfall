@@ -13,6 +13,7 @@ func enter() -> void:
 	_timer = GameConfig.ash_walker_telegraph_time
 	_pulse = 0.0
 	enemy.velocity.x = 0.0
+	enemy.play_anim("telegraph")
 
 	var target: Player = enemy.get_target_player()
 	if target != null:
@@ -20,8 +21,8 @@ func enter() -> void:
 
 
 func exit() -> void:
-	if enemy != null and enemy.visuals != null:
-		enemy.visuals.modulate = Color.WHITE
+	if enemy != null:
+		enemy.set_flash_amount(Color.WHITE, 0.0)
 
 
 func physics_update(delta: float) -> void:
@@ -30,9 +31,8 @@ func physics_update(delta: float) -> void:
 
 	_timer -= delta
 	_pulse += delta
-	if enemy.visuals != null:
-		var glow: float = 1.6 + sin(_pulse * 32.0) * 0.45
-		enemy.visuals.modulate = Color(glow, glow * 0.65, glow * 0.3, 1.0)
+	var flash: float = 0.45 + 0.45 * absf(sin(_pulse * 24.0))
+	enemy.set_flash_amount(Color(1.0, 0.45, 0.1, 1.0), flash)
 
 	enemy.velocity.x = 0.0
 	enemy.apply_gravity(delta)

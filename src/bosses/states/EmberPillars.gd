@@ -15,9 +15,10 @@ func enter() -> void:
 	boss.velocity = Vector2.ZERO
 	boss.face_player()
 	boss.set_combat_active(true, true)
+	boss.play_anim("ember_pillars")
 
 	if boss.weapon_pivot != null:
-		boss.weapon_pivot.rotation = -1.65
+		boss.weapon_pivot.rotation = -1.65 * float(boss.facing_direction)
 
 
 func exit() -> void:

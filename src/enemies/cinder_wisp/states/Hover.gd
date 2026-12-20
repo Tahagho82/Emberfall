@@ -6,6 +6,11 @@ extends CinderWispState
 var _time: float = 0.0
 
 
+func enter() -> void:
+	if enemy != null:
+		enemy.play_anim("hover")
+
+
 func physics_update(delta: float) -> void:
 	if enemy == null:
 		return

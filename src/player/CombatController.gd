@@ -13,7 +13,8 @@ var _recoil_applied_this_swing: bool = false
 
 @onready var pivot: Node2D = $Pivot
 @onready var hitbox: Hitbox = $Pivot/Hitbox
-@onready var slash_visual: Node2D = $Pivot/SlashVisual
+@onready var slash_sprite: Sprite2D = $Pivot/SlashSprite
+@onready var slash_anim: AnimationPlayer = $Pivot/SlashAnim
 
 
 func _ready() -> void:
@@ -21,8 +22,10 @@ func _ready() -> void:
 	if player == null:
 		push_warning("CombatController could not resolve owning Player node.")
 
-	if slash_visual != null:
-		slash_visual.visible = false
+	if slash_sprite != null:
+		if slash_sprite.texture == null:
+			slash_sprite.texture = ProceduralSprites.create_slash_texture()
+		slash_sprite.visible = false
 
 	if hitbox != null:
 		hitbox.hit_confirmed.connect(_on_hitbox_hit_confirmed)
@@ -41,8 +44,8 @@ func _physics_process(delta: float) -> void:
 			return
 
 		_attack_timer = maxf(0.0, _attack_timer - delta)
-		if slash_visual != null and GameConfig.attack_duration > 0.0:
-			slash_visual.modulate.a = _attack_timer / GameConfig.attack_duration
+		if slash_sprite != null and GameConfig.attack_duration > 0.0:
+			slash_sprite.modulate.a = _attack_timer / GameConfig.attack_duration
 
 		if _attack_timer <= 0.0:
 			_end_attack()
@@ -81,9 +84,20 @@ func _start_attack() -> void:
 	if pivot != null:
 		pivot.rotation = _current_attack_direction.angle()
 
-	if slash_visual != null:
-		slash_visual.visible = true
-		slash_visual.modulate.a = 1.0
+	if slash_sprite != null:
+		slash_sprite.visible = true
+		slash_sprite.modulate.a = 1.0
+	if slash_anim != null and slash_anim.has_animation("slash"):
+		slash_anim.speed_scale = 0.14 / maxf(0.01, GameConfig.attack_duration)
+		slash_anim.stop()
+		slash_anim.play("slash")
+
+	if _current_attack_direction == Vector2.UP:
+		player.play_anim("attack_up")
+	elif _current_attack_direction == Vector2.DOWN:
+		player.play_anim("attack_down")
+	else:
+		player.play_anim("attack_side")
 
 	if hitbox != null:
 		var knockback: Vector2 = _current_attack_direction * GameConfig.horizontal_recoil_velocity
@@ -95,9 +109,11 @@ func _end_attack() -> void:
 	_attack_active = false
 	_attack_timer = 0.0
 
-	if slash_visual != null:
-		slash_visual.visible = false
-		slash_visual.modulate.a = 1.0
+	if slash_sprite != null:
+		slash_sprite.visible = false
+		slash_sprite.modulate.a = 1.0
+	if slash_anim != null:
+		slash_anim.stop()
 
 	if hitbox != null:
 		hitbox.end_swing()

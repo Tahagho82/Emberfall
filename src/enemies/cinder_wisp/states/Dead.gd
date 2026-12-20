@@ -12,7 +12,7 @@ func enter() -> void:
 		enemy.hitbox.set_deferred("monitoring", false)
 	if enemy.hurtbox != null:
 		enemy.hurtbox.set_deferred("monitorable", false)
-	if enemy.visuals != null:
-		enemy.visuals.visible = false
+	if enemy.visual_root != null:
+		enemy.visual_root.visible = false
 	enemy.spawn_death_burst()
 	enemy.queue_free()

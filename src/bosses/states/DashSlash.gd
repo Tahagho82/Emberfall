@@ -23,19 +23,18 @@ func enter() -> void:
 	boss.face_player()
 	_dash_dir = float(boss.facing_direction)
 	boss.set_combat_active(true, true)
+	boss.play_anim("dash_slash")
 
 	if boss.weapon_pivot != null:
-		boss.weapon_pivot.rotation = -1.55
-	if boss.visuals != null:
-		boss.visuals.modulate = Color(1.9, 1.05, 0.55, 1.0)
+		boss.weapon_pivot.rotation = -1.55 * _dash_dir
+	boss.set_flash_amount(Color(1.0, 0.48, 0.12, 1.0), 0.72)
 
 
 func exit() -> void:
 	if boss == null:
 		return
 	boss.velocity.x = 0.0
-	if boss.visuals != null:
-		boss.visuals.modulate = Color.WHITE
+	boss.set_flash_amount(Color.WHITE, 0.0)
 	if boss.weapon_pivot != null:
 		boss.weapon_pivot.rotation = 0.0
 
@@ -55,10 +54,9 @@ func physics_update(delta: float) -> void:
 			if _timer <= 0.0:
 				_phase = Phase.DASH
 				_timer = GameConfig.boss_dash_duration
-				if boss.visuals != null:
-					boss.visuals.modulate = Color.WHITE
+				boss.set_flash_amount(Color.WHITE, 0.0)
 				if boss.weapon_pivot != null:
-					boss.weapon_pivot.rotation = 1.48
+					boss.weapon_pivot.rotation = 1.48 * _dash_dir
 				GameJuice.request_camera_shake(GameConfig.camera_shake_intensity * 0.7, 0.12)
 		Phase.DASH:
 			var next_x: float = boss.global_position.x + _dash_dir * GameConfig.boss_dash_speed * delta

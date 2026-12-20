@@ -11,8 +11,9 @@ func enter() -> void:
 	boss.set_combat_active(false, false)
 	if boss.body_collision != null:
 		boss.body_collision.set_deferred("disabled", true)
-	if boss.visuals != null:
-		boss.visuals.visible = false
+	boss.play_anim("defeated")
+	if boss.visual_root != null:
+		boss.visual_root.visible = false
 
 	GameJuice.apply_hitstop(GameConfig.boss_defeat_hitstop)
 	AudioManager.play_boss_roar()

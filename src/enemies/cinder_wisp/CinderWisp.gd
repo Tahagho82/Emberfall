@@ -7,7 +7,12 @@ var anchor_position: Vector2 = Vector2.ZERO
 var last_damage_source_pos: Vector2 = Vector2.ZERO
 var is_dead: bool = false
 
-@onready var visuals: Node2D = $Visuals
+var _flash_tween: Tween
+var _shader_mat: ShaderMaterial
+
+@onready var visual_root: Node2D = $VisualRoot
+@onready var sprite: Sprite2D = $VisualRoot/Sprite2D
+@onready var anim_player: AnimationPlayer = $VisualRoot/AnimationPlayer
 @onready var health_component: HealthComponent = $HealthComponent
 @onready var hitbox: Hitbox = $Hitbox
 @onready var hurtbox: Hurtbox = $Hurtbox
@@ -16,12 +21,41 @@ var is_dead: bool = false
 
 func _ready() -> void:
 	anchor_position = global_position
+	if sprite != null:
+		if sprite.texture == null:
+			sprite.texture = ProceduralSprites.create_cinder_wisp_texture()
+		if sprite.material is ShaderMaterial:
+			_shader_mat = sprite.material as ShaderMaterial
 	if health_component != null:
 		health_component.max_hp = GameConfig.cinder_wisp_hp
 		health_component.reset_health()
 		health_component.died.connect(_on_died)
 	if hurtbox != null:
 		hurtbox.damaged.connect(_on_hurtbox_damaged)
+	play_anim("hover")
+
+
+func play_anim(anim_name: String) -> void:
+	if anim_player == null or not anim_player.has_animation(anim_name):
+		return
+	if anim_player.current_animation != anim_name:
+		anim_player.play(anim_name)
+
+
+func trigger_flash(color: Color, duration: float) -> void:
+	if _shader_mat == null:
+		return
+	if _flash_tween != null and _flash_tween.is_valid():
+		_flash_tween.kill()
+	_shader_mat.set_shader_parameter("flash_color", color)
+	_shader_mat.set_shader_parameter("flash_amount", 1.0)
+	_flash_tween = create_tween()
+	_flash_tween.tween_method(
+		func(val: float) -> void: _shader_mat.set_shader_parameter("flash_amount", val),
+		1.0,
+		0.0,
+		maxf(0.02, duration)
+	)
 
 
 func get_target_player() -> Player:

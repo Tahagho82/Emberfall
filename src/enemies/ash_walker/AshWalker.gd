@@ -8,7 +8,12 @@ var attack_cooldown_timer: float = 0.0
 var last_damage_source_pos: Vector2 = Vector2.ZERO
 var is_dead: bool = false
 
-@onready var visuals: Node2D = $Visuals
+var _flash_tween: Tween
+var _shader_mat: ShaderMaterial
+
+@onready var visual_root: Node2D = $VisualRoot
+@onready var sprite: Sprite2D = $VisualRoot/Sprite2D
+@onready var anim_player: AnimationPlayer = $VisualRoot/AnimationPlayer
 @onready var wall_ray: RayCast2D = $WallRay
 @onready var ledge_ray: RayCast2D = $LedgeRay
 @onready var health_component: HealthComponent = $HealthComponent
@@ -19,6 +24,11 @@ var is_dead: bool = false
 
 
 func _ready() -> void:
+	if sprite != null:
+		if sprite.texture == null:
+			sprite.texture = ProceduralSprites.create_ash_walker_texture()
+		if sprite.material is ShaderMaterial:
+			_shader_mat = sprite.material as ShaderMaterial
 	if health_component != null:
 		health_component.max_hp = GameConfig.ash_walker_hp
 		health_component.reset_health()
@@ -26,6 +36,7 @@ func _ready() -> void:
 	if hurtbox != null:
 		hurtbox.damaged.connect(_on_hurtbox_damaged)
 	set_facing(facing_direction)
+	play_anim("patrol")
 
 
 func _physics_process(delta: float) -> void:
@@ -37,12 +48,44 @@ func set_facing(direction: int) -> void:
 	if direction == 0:
 		return
 	facing_direction = 1 if direction > 0 else -1
-	if visuals != null:
-		visuals.scale.x = float(facing_direction)
+	if sprite != null:
+		sprite.flip_h = facing_direction < 0
 	if wall_ray != null:
 		wall_ray.target_position = Vector2(float(facing_direction) * 28.0, 0.0)
 	if ledge_ray != null:
 		ledge_ray.position = Vector2(float(facing_direction) * 20.0, -8.0)
+
+
+func play_anim(anim_name: String) -> void:
+	if anim_player == null or not anim_player.has_animation(anim_name):
+		return
+	if anim_player.current_animation != anim_name:
+		anim_player.play(anim_name)
+
+
+func trigger_flash(color: Color, duration: float) -> void:
+	if _shader_mat == null:
+		return
+	if _flash_tween != null and _flash_tween.is_valid():
+		_flash_tween.kill()
+	_shader_mat.set_shader_parameter("flash_color", color)
+	_shader_mat.set_shader_parameter("flash_amount", 1.0)
+	_flash_tween = create_tween()
+	_flash_tween.tween_method(
+		func(val: float) -> void: _shader_mat.set_shader_parameter("flash_amount", val),
+		1.0,
+		0.0,
+		maxf(0.02, duration)
+	)
+
+
+func set_flash_amount(color: Color, amount: float) -> void:
+	if _shader_mat == null:
+		return
+	if _flash_tween != null and _flash_tween.is_valid():
+		_flash_tween.kill()
+	_shader_mat.set_shader_parameter("flash_color", color)
+	_shader_mat.set_shader_parameter("flash_amount", clampf(amount, 0.0, 1.0))
 
 
 func flip_facing() -> void:

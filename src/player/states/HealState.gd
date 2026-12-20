@@ -14,6 +14,7 @@ func enter() -> void:
 	_channel_timer = 0.0
 	_pulse_time = 0.0
 	player.velocity.x = 0.0
+	player.play_anim("heal")
 
 	if player.heal_aura != null:
 		player.heal_aura.visible = true

@@ -4,6 +4,11 @@ extends PlayerState
 ## Standing still on the ground.
 
 
+func enter() -> void:
+	if player != null:
+		player.play_anim("idle")
+
+
 func physics_update(delta: float) -> void:
 	if player == null:
 		return

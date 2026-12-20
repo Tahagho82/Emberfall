@@ -12,6 +12,7 @@ func enter() -> void:
 	var wall_normal_x: float = player.get_wall_normal().x
 	if not is_zero_approx(wall_normal_x):
 		player.set_facing(-1 if wall_normal_x > 0.0 else 1)
+	player.play_anim("wall_slide")
 
 
 func physics_update(delta: float) -> void:

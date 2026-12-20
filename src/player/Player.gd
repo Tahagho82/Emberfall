@@ -31,18 +31,29 @@ var _shake_duration: float = 0.0
 var _shake_timer: float = 0.0
 var _rng: RandomNumberGenerator = RandomNumberGenerator.new()
 
-@onready var visuals: Node2D = $Visuals
+@onready var visual_root: Node2D = $VisualRoot
+@onready var sprite: Sprite2D = $VisualRoot/Sprite2D
+@onready var anim_player: AnimationPlayer = $VisualRoot/AnimationPlayer
 @onready var camera: Camera2D = $Camera2D
 @onready var state_machine: StateMachine = $StateMachine
 @onready var health_component: HealthComponent = $HealthComponent
 @onready var hurtbox: Hurtbox = $Hurtbox
 @onready var heal_aura: Polygon2D = $HealAura
 
+var _flash_tween: Tween
+var _shader_mat: ShaderMaterial
+
 
 func _ready() -> void:
 	add_to_group("player")
 	_rng.randomize()
 	air_dashes_remaining = GameConfig.max_air_dashes
+	if sprite != null:
+		if sprite.texture == null:
+			sprite.texture = ProceduralSprites.create_player_texture()
+		sprite.flip_h = facing_direction < 0
+		if sprite.material is ShaderMaterial:
+			_shader_mat = sprite.material as ShaderMaterial
 	if camera != null:
 		camera.position_smoothing_speed = GameConfig.camera_smoothing_speed
 	if heal_aura != null:
@@ -55,6 +66,7 @@ func _ready() -> void:
 		hurtbox.damaged.connect(_on_hurtbox_damaged)
 	GameJuice.camera_shake_requested.connect(_on_camera_shake_requested)
 	ember_changed.emit(current_ember, GameConfig.max_ember)
+	play_anim("idle")
 
 
 func _process(delta: float) -> void:
@@ -98,11 +110,11 @@ func _update_timers(delta: float) -> void:
 	if invulnerability_timer > 0.0:
 		invulnerability_timer = maxf(0.0, invulnerability_timer - delta)
 		_blink_timer += delta
-		if _blink_timer >= GameConfig.player_hurt_blink_interval and visuals != null:
+		if _blink_timer >= GameConfig.player_hurt_blink_interval and visual_root != null:
 			_blink_timer = 0.0
-			visuals.modulate.a = 0.35 if visuals.modulate.a > 0.5 else 1.0
-		if invulnerability_timer <= 0.0 and visuals != null:
-			visuals.modulate.a = 1.0
+			visual_root.modulate.a = 0.35 if visual_root.modulate.a > 0.5 else 1.0
+		if invulnerability_timer <= 0.0 and visual_root != null:
+			visual_root.modulate.a = 1.0
 		_sync_invulnerability()
 
 	if is_on_floor():
@@ -203,10 +215,7 @@ func complete_heal() -> void:
 	ember_changed.emit(current_ember, GameConfig.max_ember)
 	health_component.heal(GameConfig.heal_amount)
 	AudioManager.play_heal()
-	if visuals != null:
-		visuals.modulate = Color(2.0, 1.35, 0.75, visuals.modulate.a)
-		var tween: Tween = create_tween()
-		tween.tween_property(visuals, "modulate", Color(1.0, 1.0, 1.0, visuals.modulate.a), 0.22)
+	trigger_flash(Color(1.0, 0.72, 0.32, 1.0), 0.22)
 	spawn_heal_burst()
 
 
@@ -257,13 +266,16 @@ func respawn_at(spawn_pos: Vector2) -> void:
 		health_component.reset_health()
 	if hurtbox != null:
 		hurtbox.set_deferred("monitorable", true)
-	if visuals != null:
-		visuals.visible = true
-		visuals.modulate = Color.WHITE
+	if visual_root != null:
+		visual_root.visible = true
+		visual_root.modulate = Color.WHITE
+	if _shader_mat != null:
+		_shader_mat.set_shader_parameter("flash_amount", 0.0)
 	if heal_aura != null:
 		heal_aura.visible = false
 	if state_machine != null:
 		state_machine.force_transition("Idle")
+	play_anim("idle")
 
 
 func _on_hurtbox_damaged(hitbox: Hitbox) -> void:
@@ -290,8 +302,8 @@ func _on_died() -> void:
 		hurtbox.set_deferred("monitorable", false)
 	if heal_aura != null:
 		heal_aura.visible = false
-	if visuals != null:
-		visuals.visible = false
+	if visual_root != null:
+		visual_root.visible = false
 	spawn_heal_burst()
 	GameJuice.request_camera_shake(GameConfig.camera_shake_intensity * 1.5, GameConfig.camera_shake_duration * 1.5)
 	player_died.emit()
@@ -408,5 +420,28 @@ func set_facing(direction: int) -> void:
 	if direction == 0 or direction == facing_direction:
 		return
 	facing_direction = direction
-	if visuals != null:
-		visuals.scale.x = float(facing_direction)
+	if sprite != null:
+		sprite.flip_h = facing_direction < 0
+
+
+func play_anim(anim_name: String) -> void:
+	if anim_player == null or not anim_player.has_animation(anim_name):
+		return
+	if anim_player.current_animation != anim_name:
+		anim_player.play(anim_name)
+
+
+func trigger_flash(color: Color, duration: float) -> void:
+	if _shader_mat == null:
+		return
+	if _flash_tween != null and _flash_tween.is_valid():
+		_flash_tween.kill()
+	_shader_mat.set_shader_parameter("flash_color", color)
+	_shader_mat.set_shader_parameter("flash_amount", 1.0)
+	_flash_tween = create_tween()
+	_flash_tween.tween_method(
+		func(val: float) -> void: _shader_mat.set_shader_parameter("flash_amount", val),
+		1.0,
+		0.0,
+		maxf(0.02, duration)
+	)

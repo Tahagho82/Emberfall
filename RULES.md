@@ -25,10 +25,20 @@ These rules apply to every script, scene, and asset added to the project. Do not
 - Never hardcode keycodes (`KEY_SPACE`, `Input.is_physical_key_pressed`, etc.) or raw mouse buttons for gameplay actions.
 - This guarantees identical behavior across Keyboard, Gamepad, and Android `TouchScreenButton` controls.
 
-## 5. Decoupled Placeholder Visuals
-- During early phases, represent all characters, environments, attacks, and props with simple geometric placeholders (`ColorRect`, `Polygon2D`, `Line2D`).
-- Keep visuals in a child `Visuals` node decoupled from collision shapes and gameplay logic so final art, animations, and shaders can be swapped in later without modifying state scripts.
+## 5. Decoupled Visual Pipeline & Shaders
+- Every entity (`Player`, enemies, bosses) keeps visuals inside a `VisualRoot` (`Node2D`) containing a `Sprite2D` + `AnimationPlayer`, completely decoupled from collision shapes.
+- Flip `Sprite2D.flip_h` for facing — NEVER flip `CollisionShape2D`.
+- Use `res://assets/shaders/hit_flash.gdshader` with `resource_local_to_scene = true` on every `ShaderMaterial` instance so hit flashes never bleed across instances.
+- Procedural fallback textures (`ProceduralSprites.gd`) are only applied when `Sprite2D.texture == null`, allowing final art to be swapped straight in the Inspector.
 - Color palette (**Citadel of Ash**): charcoal, ash gray, deep black, and glowing ember orange.
+
+## 5b. Clean Collision Layers & Masks
+- Layer 1 (`1`): `World` — floors, walls, platforms, dummy body
+- Layer 2 (`2`): `Player` — Player `CharacterBody2D`
+- Layer 3 (`4`): `PlayerHitbox` — Player melee slash (`mask = 16`)
+- Layer 4 (`8`): `PlayerHurtbox` — Player damage volume (`layer = 8, mask = 0`)
+- Layer 5 (`16`): `TargetHurtbox` — Dummy, spikes, enemies, boss (`layer = 16, mask = 0`)
+- Layer 6 (`32`): `EnemyHitbox` — Enemy, boss, shockwave, pillar, spike hazards (`mask = 8`)
 
 ## 6. Cross-Platform Baseline
 - Single codebase targeting both Windows (`.exe`) and Android (`.apk` / `.aab`).

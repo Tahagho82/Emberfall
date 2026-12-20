@@ -4,6 +4,11 @@ extends AshWalkerState
 ## Walks back and forth turning at walls and platform edges until the Player enters range.
 
 
+func enter() -> void:
+	if enemy != null:
+		enemy.play_anim("patrol")
+
+
 func physics_update(delta: float) -> void:
 	if enemy == null:
 		return

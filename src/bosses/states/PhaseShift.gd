@@ -13,6 +13,8 @@ func enter() -> void:
 	boss.is_phase2 = true
 	boss.velocity = Vector2.ZERO
 	boss.set_combat_active(false, false)
+	boss.play_anim("phase_shift")
+	boss.trigger_flash(Color(1.0, 0.55, 0.16, 1.0), GameConfig.boss_phase_shift_duration * 0.8)
 	boss.phase2_started.emit()
 	boss.spawn_ember_burst(36, 310.0)
 	AudioManager.play_boss_roar()
