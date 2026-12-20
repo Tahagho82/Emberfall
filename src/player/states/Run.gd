@@ -12,6 +12,10 @@ func physics_update(delta: float) -> void:
 		transitioned.emit(self, "Dash")
 		return
 
+	if Input.is_action_pressed("heal") and player.is_on_floor() and player.can_heal():
+		transitioned.emit(self, "Heal")
+		return
+
 	if player.has_buffered_jump() and player.can_jump():
 		player.perform_jump()
 		transitioned.emit(self, "Jump")

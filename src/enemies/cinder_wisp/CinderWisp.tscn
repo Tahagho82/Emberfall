@@ -1,0 +1,79 @@
+[gd_scene load_steps=12 format=3]
+
+[ext_resource type="Script" path="res://src/enemies/cinder_wisp/CinderWisp.gd" id="1_enemy"]
+[ext_resource type="Script" path="res://src/core/fsm/StateMachine.gd" id="2_sm"]
+[ext_resource type="Script" path="res://src/enemies/cinder_wisp/states/Hover.gd" id="3_hover"]
+[ext_resource type="Script" path="res://src/enemies/cinder_wisp/states/Chase.gd" id="4_chase"]
+[ext_resource type="Script" path="res://src/enemies/cinder_wisp/states/Hurt.gd" id="5_hurt"]
+[ext_resource type="Script" path="res://src/enemies/cinder_wisp/states/Dead.gd" id="6_dead"]
+[ext_resource type="Script" path="res://src/core/combat/HealthComponent.gd" id="7_health"]
+[ext_resource type="Script" path="res://src/core/combat/Hitbox.gd" id="8_hitbox"]
+[ext_resource type="Script" path="res://src/core/combat/Hurtbox.gd" id="9_hurtbox"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_hitbox"]
+radius = 16.0
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_hurtbox"]
+radius = 22.0
+
+[node name="CinderWisp" type="CharacterBody2D"]
+collision_layer = 0
+collision_mask = 1
+script = ExtResource("1_enemy")
+
+[node name="Visuals" type="Node2D" parent="."]
+
+[node name="OuterDiamond" type="Polygon2D" parent="Visuals"]
+color = Color(0.22, 0.14, 0.16, 0.95)
+polygon = PackedVector2Array(0, -24, 22, 0, 0, 24, -22, 0)
+
+[node name="EmberShell" type="Polygon2D" parent="Visuals"]
+color = Color(1, 0.416, 0.102, 0.95)
+polygon = PackedVector2Array(0, -18, 16, 0, 0, 18, -16, 0)
+
+[node name="HotCore" type="Polygon2D" parent="Visuals"]
+color = Color(1, 0.9, 0.62, 1)
+polygon = PackedVector2Array(0, -9, 8, 0, 0, 9, -8, 0)
+
+[node name="HealthComponent" type="Node" parent="."]
+script = ExtResource("7_health")
+max_hp = 2
+
+[node name="Hitbox" type="Area2D" parent="."]
+collision_layer = 32
+collision_mask = 8
+script = ExtResource("8_hitbox")
+damage = 1
+active_on_ready = true
+is_continuous = true
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Hitbox"]
+shape = SubResource("CircleShape2D_hitbox")
+
+[node name="Hurtbox" type="Area2D" parent="."]
+collision_layer = 16
+collision_mask = 0
+monitoring = false
+monitorable = true
+script = ExtResource("9_hurtbox")
+is_pogoable = true
+grants_ember = true
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Hurtbox"]
+shape = SubResource("CircleShape2D_hurtbox")
+
+[node name="StateMachine" type="Node" parent="." node_paths=PackedStringArray("initial_state")]
+script = ExtResource("2_sm")
+initial_state = NodePath("Hover")
+
+[node name="Hover" type="Node" parent="StateMachine"]
+script = ExtResource("3_hover")
+
+[node name="Chase" type="Node" parent="StateMachine"]
+script = ExtResource("4_chase")
+
+[node name="Hurt" type="Node" parent="StateMachine"]
+script = ExtResource("5_hurt")
+
+[node name="Dead" type="Node" parent="StateMachine"]
+script = ExtResource("6_dead")

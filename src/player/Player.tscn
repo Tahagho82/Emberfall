@@ -1,4 +1,4 @@
-[gd_scene load_steps=13 format=3]
+[gd_scene load_steps=18 format=3]
 
 [ext_resource type="Script" path="res://src/player/Player.gd" id="1_player"]
 [ext_resource type="Script" path="res://src/core/fsm/StateMachine.gd" id="2_sm"]
@@ -10,9 +10,16 @@
 [ext_resource type="Script" path="res://src/player/states/WallSlideState.gd" id="8_wallslide"]
 [ext_resource type="Script" path="res://src/player/CombatController.gd" id="9_combat"]
 [ext_resource type="Script" path="res://src/core/combat/Hitbox.gd" id="10_hitbox"]
+[ext_resource type="Script" path="res://src/player/states/HurtState.gd" id="11_hurt"]
+[ext_resource type="Script" path="res://src/player/states/HealState.gd" id="12_heal"]
+[ext_resource type="Script" path="res://src/core/combat/HealthComponent.gd" id="13_health"]
+[ext_resource type="Script" path="res://src/core/combat/Hurtbox.gd" id="14_hurtbox"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_body"]
 size = Vector2(28, 48)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_hurtbox"]
+size = Vector2(24, 44)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_slash"]
 size = Vector2(76, 46)
@@ -81,6 +88,36 @@ script = ExtResource("7_dash")
 
 [node name="WallSlide" type="Node" parent="StateMachine"]
 script = ExtResource("8_wallslide")
+
+[node name="Hurt" type="Node" parent="StateMachine"]
+script = ExtResource("11_hurt")
+
+[node name="Heal" type="Node" parent="StateMachine"]
+script = ExtResource("12_heal")
+
+[node name="HealthComponent" type="Node" parent="."]
+script = ExtResource("13_health")
+max_hp = 5
+
+[node name="Hurtbox" type="Area2D" parent="."]
+position = Vector2(0, -24)
+collision_layer = 8
+collision_mask = 0
+monitoring = false
+monitorable = true
+script = ExtResource("14_hurtbox")
+is_pogoable = false
+grants_ember = false
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Hurtbox"]
+shape = SubResource("RectangleShape2D_hurtbox")
+
+[node name="HealAura" type="Polygon2D" parent="."]
+visible = false
+z_index = -1
+position = Vector2(0, -24)
+color = Color(1, 0.48, 0.14, 0.55)
+polygon = PackedVector2Array(32, 0, 22.6, 22.6, 0, 32, -22.6, 22.6, -32, 0, -22.6, -22.6, 0, -32, 22.6, -22.6)
 
 [node name="CombatController" type="Node2D" parent="."]
 position = Vector2(0, -24)

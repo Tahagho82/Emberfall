@@ -36,7 +36,7 @@ func _physics_process(delta: float) -> void:
 		_attack_cooldown_timer = maxf(0.0, _attack_cooldown_timer - delta)
 
 	if _attack_active:
-		if player.is_dashing():
+		if player.is_dashing() or player.is_hurt() or player.is_dead:
 			_end_attack()
 			return
 
@@ -53,7 +53,14 @@ func _physics_process(delta: float) -> void:
 
 
 func _can_attack() -> bool:
-	return not player.is_dashing() and not _attack_active and _attack_cooldown_timer <= 0.0
+	return (
+		not player.is_dashing()
+		and not player.is_healing()
+		and not player.is_hurt()
+		and not player.is_dead
+		and not _attack_active
+		and _attack_cooldown_timer <= 0.0
+	)
 
 
 func _determine_attack_direction() -> Vector2:
@@ -102,6 +109,8 @@ func _on_hitbox_hit_confirmed(hurtbox: Hurtbox) -> void:
 	var impact_pos: Vector2 = global_position + _current_attack_direction * 42.0
 	if hurtbox != null:
 		impact_pos = global_position.lerp(hurtbox.global_position, 0.65)
+		if hurtbox.grants_ember:
+			player.add_ember(GameConfig.ember_per_hit)
 	_spawn_impact_sparks(impact_pos)
 
 	if _current_attack_direction == Vector2.DOWN and hurtbox != null and hurtbox.is_pogoable:

@@ -21,7 +21,7 @@ func enter() -> void:
 		_dash_direction = player.facing_direction
 
 	player.set_facing(_dash_direction)
-	player.is_invulnerable = true
+	player.set_dash_invulnerable(true)
 	player.consume_air_dash_if_airborne()
 	player.start_dash_cooldown()
 	player.velocity = Vector2(float(_dash_direction) * GameConfig.dash_speed, 0.0)
@@ -42,10 +42,11 @@ func exit() -> void:
 	if player == null:
 		return
 
-	player.is_invulnerable = false
+	player.set_dash_invulnerable(false)
 	player.velocity.x = clampf(player.velocity.x, -GameConfig.move_speed, GameConfig.move_speed)
 	if player.visuals != null:
-		player.visuals.modulate = Color.WHITE
+		var keep_alpha: float = player.visuals.modulate.a
+		player.visuals.modulate = Color(1.0, 1.0, 1.0, keep_alpha)
 
 
 func physics_update(delta: float) -> void:

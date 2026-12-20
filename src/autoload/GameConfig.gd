@@ -45,6 +45,40 @@ extends Node
 @export var camera_shake_intensity: float = 6.0
 @export var camera_shake_duration: float = 0.12
 
+@export_group("Player Health & Hurt")
+@export var player_max_hp: int = 5
+@export var player_invulnerability_time: float = 1.2
+@export var player_hurt_knockback: Vector2 = Vector2(260.0, -240.0)
+@export var player_hurt_lock_time: float = 0.22
+@export var player_hurt_blink_interval: float = 0.08
+@export var respawn_delay: float = 0.5
+
+@export_group("Ember & Heal")
+@export var max_ember: float = 100.0
+@export var ember_per_hit: float = 18.0
+@export var heal_ember_cost: float = 33.0
+@export var heal_channel_time: float = 0.85
+@export var heal_amount: int = 1
+
+@export_group("Enemies")
+@export var ash_walker_hp: int = 3
+@export var ash_walker_speed: float = 100.0
+@export var ash_walker_lunge_speed: float = 280.0
+@export var ash_walker_detect_range_x: float = 220.0
+@export var ash_walker_detect_range_y: float = 72.0
+@export var ash_walker_telegraph_time: float = 0.35
+@export var ash_walker_lunge_duration: float = 0.38
+@export var ash_walker_attack_cooldown: float = 0.8
+@export var ash_walker_knockback_x: float = 220.0
+@export var ash_walker_hurt_time: float = 0.16
+@export var cinder_wisp_hp: int = 2
+@export var cinder_wisp_speed: float = 135.0
+@export var cinder_wisp_aggro_radius: float = 280.0
+@export var cinder_wisp_bob_amplitude: float = 18.0
+@export var cinder_wisp_bob_speed: float = 2.6
+@export var cinder_wisp_knockback_speed: float = 240.0
+@export var cinder_wisp_hurt_time: float = 0.18
+
 @export_group("Camera")
 @export var camera_smoothing_speed: float = 8.0
 

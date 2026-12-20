@@ -1,9 +1,12 @@
-[gd_scene load_steps=18 format=3]
+[gd_scene load_steps=21 format=3]
 
-[ext_resource type="PackedScene" path="res://src/player/Player.tscn" id="1_player"]
-[ext_resource type="PackedScene" path="res://src/ui/TouchControls.tscn" id="2_touch"]
-[ext_resource type="PackedScene" path="res://src/world/TrainingDummy.tscn" id="3_dummy"]
-[ext_resource type="PackedScene" path="res://src/world/PogoSpike.tscn" id="4_spike"]
+[ext_resource type="Script" path="res://src/world/TestArena.gd" id="1_arena"]
+[ext_resource type="PackedScene" path="res://src/player/Player.tscn" id="2_player"]
+[ext_resource type="PackedScene" path="res://src/ui/TouchControls.tscn" id="3_touch"]
+[ext_resource type="PackedScene" path="res://src/world/TrainingDummy.tscn" id="4_dummy"]
+[ext_resource type="PackedScene" path="res://src/world/PogoSpike.tscn" id="5_spike"]
+[ext_resource type="PackedScene" path="res://src/ui/HUD.tscn" id="6_hud"]
+[ext_resource type="PackedScene" path="res://src/world/Checkpoint.tscn" id="7_checkpoint"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_floor"]
 size = Vector2(5000, 160)
@@ -45,6 +48,7 @@ size = Vector2(250, 160)
 size = Vector2(340, 160)
 
 [node name="TestArena" type="Node2D"]
+script = ExtResource("1_arena")
 
 [node name="Background" type="Node2D" parent="."]
 z_index = -10
@@ -721,7 +725,7 @@ color = Color(1, 0.85, 0.52, 1)
 
 [node name="CombatTargets" type="Node2D" parent="."]
 
-[node name="TrainingDummy" parent="CombatTargets" instance=ExtResource("3_dummy")]
+[node name="TrainingDummy" parent="CombatTargets" instance=ExtResource("4_dummy")]
 position = Vector2(360, 600)
 
 [node name="PogoPedestal1" type="ColorRect" parent="CombatTargets"]
@@ -732,7 +736,7 @@ offset_bottom = 600.0
 mouse_filter = 2
 color = Color(0.145, 0.14, 0.16, 1)
 
-[node name="PogoSpike1" parent="CombatTargets" instance=ExtResource("4_spike")]
+[node name="PogoSpike1" parent="CombatTargets" instance=ExtResource("5_spike")]
 position = Vector2(3960, 540)
 
 [node name="PogoPedestal2" type="ColorRect" parent="CombatTargets"]
@@ -743,7 +747,7 @@ offset_bottom = 600.0
 mouse_filter = 2
 color = Color(0.145, 0.14, 0.16, 1)
 
-[node name="PogoSpike2" parent="CombatTargets" instance=ExtResource("4_spike")]
+[node name="PogoSpike2" parent="CombatTargets" instance=ExtResource("5_spike")]
 position = Vector2(4120, 540)
 
 [node name="PogoPedestal3" type="ColorRect" parent="CombatTargets"]
@@ -754,7 +758,7 @@ offset_bottom = 600.0
 mouse_filter = 2
 color = Color(0.145, 0.14, 0.16, 1)
 
-[node name="PogoSpike3" parent="CombatTargets" instance=ExtResource("4_spike")]
+[node name="PogoSpike3" parent="CombatTargets" instance=ExtResource("5_spike")]
 position = Vector2(4280, 540)
 
 [node name="PogoPedestal4" type="ColorRect" parent="CombatTargets"]
@@ -765,7 +769,7 @@ offset_bottom = 600.0
 mouse_filter = 2
 color = Color(0.145, 0.14, 0.16, 1)
 
-[node name="PogoSpike4" parent="CombatTargets" instance=ExtResource("4_spike")]
+[node name="PogoSpike4" parent="CombatTargets" instance=ExtResource("5_spike")]
 position = Vector2(4440, 540)
 
 [node name="Markers" type="Node2D" parent="."]
@@ -858,7 +862,43 @@ offset_bottom = 432.0
 modulate = Color(1, 0.55, 0.25, 0.8)
 text = "POGO PIT (4x)"
 
-[node name="Player" parent="." instance=ExtResource("1_player")]
+[node name="Checkpoints" type="Node2D" parent="."]
+
+[node name="AshBrazier" parent="Checkpoints" instance=ExtResource("7_checkpoint")]
+position = Vector2(186, 600)
+
+[node name="EnemySpawns" type="Node2D" parent="."]
+
+[node name="AshWalkerSpawn1" type="Marker2D" parent="EnemySpawns"]
+position = Vector2(760, 600)
+
+[node name="AshWalkerSpawn2" type="Marker2D" parent="EnemySpawns"]
+position = Vector2(2420, 430)
+
+[node name="CinderWispSpawn1" type="Marker2D" parent="EnemySpawns"]
+position = Vector2(1360, 380)
+
+[node name="CinderWispSpawn2" type="Marker2D" parent="EnemySpawns"]
+position = Vector2(2180, 300)
+
+[node name="Enemies" type="Node2D" parent="."]
+
+[node name="Player" parent="." instance=ExtResource("2_player")]
 position = Vector2(220, 600)
 
-[node name="TouchControls" parent="." instance=ExtResource("2_touch")]
+[node name="HUD" parent="." instance=ExtResource("6_hud")]
+
+[node name="TouchControls" parent="." instance=ExtResource("3_touch")]
+
+[node name="FadeOverlay" type="CanvasLayer" parent="."]
+layer = 20
+
+[node name="FadeRect" type="ColorRect" parent="FadeOverlay"]
+modulate = Color(1, 1, 1, 0)
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0.03, 0.025, 0.035, 1)

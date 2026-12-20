@@ -1,10 +1,14 @@
-[gd_scene load_steps=4 format=3]
+[gd_scene load_steps=6 format=3]
 
 [ext_resource type="Script" path="res://src/world/PogoSpike.gd" id="1_spike"]
 [ext_resource type="Script" path="res://src/core/combat/Hurtbox.gd" id="2_hurtbox"]
+[ext_resource type="Script" path="res://src/core/combat/Hitbox.gd" id="3_hitbox"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_hurtbox"]
 size = Vector2(44, 52)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_hazard"]
+size = Vector2(28, 34)
 
 [node name="PogoSpike" type="Node2D"]
 script = ExtResource("1_spike")
@@ -37,3 +41,15 @@ is_pogoable = true
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Hurtbox"]
 shape = SubResource("RectangleShape2D_hurtbox")
+
+[node name="ContactHazard" type="Area2D" parent="."]
+position = Vector2(0, -25)
+collision_layer = 32
+collision_mask = 8
+script = ExtResource("3_hitbox")
+damage = 1
+active_on_ready = true
+is_continuous = true
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="ContactHazard"]
+shape = SubResource("RectangleShape2D_hazard")

@@ -1,4 +1,4 @@
-[gd_scene load_steps=6 format=3]
+[gd_scene load_steps=7 format=3]
 
 [ext_resource type="Script" path="res://src/ui/TouchControls.gd" id="1_touch"]
 
@@ -12,7 +12,10 @@ radius = 62.0
 radius = 58.0
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_dash"]
-radius = 50.0
+radius = 48.0
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_heal"]
+radius = 48.0
 
 [node name="TouchControls" type="CanvasLayer"]
 layer = 10
@@ -150,16 +153,45 @@ anchor_left = 1.0
 anchor_top = 1.0
 anchor_right = 1.0
 anchor_bottom = 1.0
-offset_left = -380.0
-offset_top = -270.0
+offset_left = -410.0
+offset_top = -290.0
 offset_right = -32.0
 offset_bottom = -28.0
 grow_horizontal = 0
 grow_vertical = 0
 mouse_filter = 2
 
+[node name="HealButton" type="TouchScreenButton" parent="Root/BottomRight"]
+position = Vector2(114, 72)
+shape = SubResource("CircleShape2D_heal")
+action = "heal"
+
+[node name="OuterRing" type="Polygon2D" parent="Root/BottomRight/HealButton"]
+color = Color(1, 0.65, 0.25, 0.95)
+polygon = PackedVector2Array(46, 0, 39.8372, 23, 23, 39.8372, 0, 46, -23, 39.8372, -39.8372, 23, -46, 0, -39.8372, -23, -23, -39.8372, 0, -46, 23, -39.8372, 39.8372, -23)
+
+[node name="InnerFill" type="Polygon2D" parent="Root/BottomRight/HealButton"]
+color = Color(0.12, 0.105, 0.125, 0.88)
+polygon = PackedVector2Array(40, 0, 34.641, 20, 20, 34.641, 0, 40, -20, 34.641, -34.641, 20, -40, 0, -34.641, -20, -20, -34.641, 0, -40, 20, -34.641, 34.641, -20)
+
+[node name="CrossV" type="ColorRect" parent="Root/BottomRight/HealButton"]
+offset_left = -4.0
+offset_top = -16.0
+offset_right = 4.0
+offset_bottom = 16.0
+mouse_filter = 2
+color = Color(1, 0.78, 0.42, 0.95)
+
+[node name="CrossH" type="ColorRect" parent="Root/BottomRight/HealButton"]
+offset_left = -16.0
+offset_top = -4.0
+offset_right = 16.0
+offset_bottom = 4.0
+mouse_filter = 2
+color = Color(1, 0.78, 0.42, 0.95)
+
 [node name="AttackButton" type="TouchScreenButton" parent="Root/BottomRight"]
-position = Vector2(144, 152)
+position = Vector2(174, 174)
 shape = SubResource("CircleShape2D_attack")
 action = "attack"
 
@@ -176,7 +208,7 @@ color = Color(1, 0.84, 0.56, 0.98)
 polygon = PackedVector2Array(22, -22, 10, 6, -6, 10, -20, 22, -12, 2, 2, -12)
 
 [node name="DashButton" type="TouchScreenButton" parent="Root/BottomRight"]
-position = Vector2(232, 46)
+position = Vector2(264, 62)
 shape = SubResource("CircleShape2D_dash")
 action = "dash"
 
@@ -197,7 +229,7 @@ color = Color(1, 0.65, 0.28, 0.98)
 polygon = PackedVector2Array(17, 0, 2, -14, 2, -7, 9, 0, 2, 7, 2, 14)
 
 [node name="JumpButton" type="TouchScreenButton" parent="Root/BottomRight"]
-position = Vector2(276, 166)
+position = Vector2(306, 186)
 shape = SubResource("CircleShape2D_jump")
 action = "jump"
 

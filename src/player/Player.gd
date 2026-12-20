@@ -4,8 +4,14 @@ extends CharacterBody2D
 ## Player controller delegating movement behavior to child FSM states.
 ## All input reads exclusively from InputMap actions.
 
+signal ember_changed(current: float, max_val: float)
+signal player_died()
+
 var facing_direction: int = 1
 var is_invulnerable: bool = false
+var is_dead: bool = false
+var current_ember: float = 0.0
+var last_damage_source_pos: Vector2 = Vector2.ZERO
 
 var coyote_timer: float = 0.0
 var jump_buffer_timer: float = 0.0
@@ -16,7 +22,10 @@ var wall_jump_lock_timer: float = 0.0
 var last_wall_normal_x: float = 0.0
 var dash_direction_override: int = 0
 var recoil_timer: float = 0.0
+var invulnerability_timer: float = 0.0
 
+var _dash_invulnerable: bool = false
+var _blink_timer: float = 0.0
 var _shake_intensity: float = 0.0
 var _shake_duration: float = 0.0
 var _shake_timer: float = 0.0
@@ -25,14 +34,27 @@ var _rng: RandomNumberGenerator = RandomNumberGenerator.new()
 @onready var visuals: Node2D = $Visuals
 @onready var camera: Camera2D = $Camera2D
 @onready var state_machine: StateMachine = $StateMachine
+@onready var health_component: HealthComponent = $HealthComponent
+@onready var hurtbox: Hurtbox = $Hurtbox
+@onready var heal_aura: Polygon2D = $HealAura
 
 
 func _ready() -> void:
+	add_to_group("player")
 	_rng.randomize()
 	air_dashes_remaining = GameConfig.max_air_dashes
 	if camera != null:
 		camera.position_smoothing_speed = GameConfig.camera_smoothing_speed
+	if heal_aura != null:
+		heal_aura.visible = false
+	if health_component != null:
+		health_component.max_hp = GameConfig.player_max_hp
+		health_component.reset_health()
+		health_component.died.connect(_on_died)
+	if hurtbox != null:
+		hurtbox.damaged.connect(_on_hurtbox_damaged)
 	GameJuice.camera_shake_requested.connect(_on_camera_shake_requested)
+	ember_changed.emit(current_ember, GameConfig.max_ember)
 
 
 func _process(delta: float) -> void:
@@ -53,6 +75,8 @@ func _process(delta: float) -> void:
 
 
 func _physics_process(delta: float) -> void:
+	if is_dead:
+		return
 	_update_timers(delta)
 
 
@@ -70,6 +94,16 @@ func _update_timers(delta: float) -> void:
 
 	if recoil_timer > 0.0:
 		recoil_timer = maxf(0.0, recoil_timer - delta)
+
+	if invulnerability_timer > 0.0:
+		invulnerability_timer = maxf(0.0, invulnerability_timer - delta)
+		_blink_timer += delta
+		if _blink_timer >= GameConfig.player_hurt_blink_interval and visuals != null:
+			_blink_timer = 0.0
+			visuals.modulate.a = 0.35 if visuals.modulate.a > 0.5 else 1.0
+		if invulnerability_timer <= 0.0 and visuals != null:
+			visuals.modulate.a = 1.0
+		_sync_invulnerability()
 
 	if is_on_floor():
 		coyote_timer = GameConfig.coyote_time
@@ -119,6 +153,145 @@ func is_dashing() -> bool:
 	if state_machine == null or state_machine.current_state == null:
 		return false
 	return state_machine.current_state.name.to_lower() == "dash"
+
+
+func is_healing() -> bool:
+	if state_machine == null or state_machine.current_state == null:
+		return false
+	return state_machine.current_state.name.to_lower() == "heal"
+
+
+func is_hurt() -> bool:
+	if state_machine == null or state_machine.current_state == null:
+		return false
+	return state_machine.current_state.name.to_lower() == "hurt"
+
+
+func set_dash_invulnerable(active: bool) -> void:
+	_dash_invulnerable = active
+	_sync_invulnerability()
+
+
+func start_hurt_invulnerability() -> void:
+	invulnerability_timer = GameConfig.player_invulnerability_time
+	_blink_timer = 0.0
+	_sync_invulnerability()
+
+
+func _sync_invulnerability() -> void:
+	is_invulnerable = _dash_invulnerable or invulnerability_timer > 0.0
+
+
+func add_ember(amount: float) -> void:
+	if amount <= 0.0 or is_dead:
+		return
+	current_ember = minf(GameConfig.max_ember, current_ember + amount)
+	ember_changed.emit(current_ember, GameConfig.max_ember)
+
+
+func can_heal() -> bool:
+	if health_component == null or is_dead:
+		return false
+	return current_ember >= GameConfig.heal_ember_cost and health_component.current_hp < health_component.max_hp
+
+
+func complete_heal() -> void:
+	if not can_heal():
+		return
+	current_ember = maxf(0.0, current_ember - GameConfig.heal_ember_cost)
+	ember_changed.emit(current_ember, GameConfig.max_ember)
+	health_component.heal(GameConfig.heal_amount)
+	if visuals != null:
+		visuals.modulate = Color(2.0, 1.35, 0.75, visuals.modulate.a)
+		var tween: Tween = create_tween()
+		tween.tween_property(visuals, "modulate", Color(1.0, 1.0, 1.0, visuals.modulate.a), 0.22)
+	spawn_heal_burst()
+
+
+func spawn_heal_burst() -> void:
+	var spawn_parent: Node = get_parent()
+	if spawn_parent == null:
+		return
+	var particles: CPUParticles2D = CPUParticles2D.new()
+	particles.global_position = global_position + Vector2(0.0, -24.0)
+	particles.one_shot = true
+	particles.explosiveness = 1.0
+	particles.amount = 16
+	particles.lifetime = 0.35
+	particles.spread = 180.0
+	particles.initial_velocity_min = 60.0
+	particles.initial_velocity_max = 150.0
+	particles.gravity = Vector2(0.0, -90.0)
+	particles.scale_amount_min = 3.0
+	particles.scale_amount_max = 6.0
+	particles.color = Color(1.0, 0.55, 0.18, 0.95)
+	spawn_parent.add_child(particles)
+	particles.emitting = true
+	particles.finished.connect(particles.queue_free)
+
+
+func respawn_at(spawn_pos: Vector2) -> void:
+	global_position = spawn_pos
+	velocity = Vector2.ZERO
+	is_dead = false
+	_dash_invulnerable = false
+	invulnerability_timer = 0.0
+	_blink_timer = 0.0
+	_sync_invulnerability()
+
+	coyote_timer = 0.0
+	jump_buffer_timer = 0.0
+	dash_cooldown_timer = 0.0
+	wall_coyote_timer = 0.0
+	wall_jump_lock_timer = 0.0
+	recoil_timer = 0.0
+	dash_direction_override = 0
+	reset_air_dashes()
+
+	current_ember = 0.0
+	ember_changed.emit(current_ember, GameConfig.max_ember)
+
+	if health_component != null:
+		health_component.reset_health()
+	if hurtbox != null:
+		hurtbox.set_deferred("monitorable", true)
+	if visuals != null:
+		visuals.visible = true
+		visuals.modulate = Color.WHITE
+	if heal_aura != null:
+		heal_aura.visible = false
+	if state_machine != null:
+		state_machine.force_transition("Idle")
+
+
+func _on_hurtbox_damaged(hitbox: Hitbox) -> void:
+	if is_dead or is_invulnerable or hitbox == null or health_component == null:
+		return
+
+	last_damage_source_pos = hitbox.global_position
+	health_component.take_damage(hitbox.damage, last_damage_source_pos)
+
+	if health_component.current_hp > 0 and state_machine != null:
+		state_machine.force_transition("Hurt")
+
+
+func _on_died() -> void:
+	if is_dead:
+		return
+	is_dead = true
+	velocity = Vector2.ZERO
+	_dash_invulnerable = false
+	invulnerability_timer = 0.0
+	_sync_invulnerability()
+	if hurtbox != null:
+		hurtbox.set_deferred("monitorable", false)
+	if heal_aura != null:
+		heal_aura.visible = false
+	if visuals != null:
+		visuals.visible = false
+	spawn_heal_burst()
+	GameJuice.request_camera_shake(GameConfig.camera_shake_intensity * 1.5, GameConfig.camera_shake_duration * 1.5)
+	player_died.emit()
 
 
 func apply_pogo_bounce() -> void:

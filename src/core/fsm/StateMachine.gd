@@ -33,10 +33,7 @@ func _physics_process(delta: float) -> void:
 		current_state.physics_update(delta)
 
 
-func _on_state_transitioned(state: State, new_state_name: String) -> void:
-	if state != current_state:
-		return
-
+func force_transition(new_state_name: String) -> void:
 	var key: String = new_state_name.to_lower()
 	var new_state: State = states.get(key) as State
 	if new_state == null:
@@ -48,3 +45,10 @@ func _on_state_transitioned(state: State, new_state_name: String) -> void:
 
 	current_state = new_state
 	current_state.enter()
+
+
+func _on_state_transitioned(state: State, new_state_name: String) -> void:
+	if state != current_state:
+		return
+
+	force_transition(new_state_name)

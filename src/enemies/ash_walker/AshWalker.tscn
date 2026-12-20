@@ -1,0 +1,121 @@
+[gd_scene load_steps=14 format=3]
+
+[ext_resource type="Script" path="res://src/enemies/ash_walker/AshWalker.gd" id="1_enemy"]
+[ext_resource type="Script" path="res://src/core/fsm/StateMachine.gd" id="2_sm"]
+[ext_resource type="Script" path="res://src/enemies/ash_walker/states/Patrol.gd" id="3_patrol"]
+[ext_resource type="Script" path="res://src/enemies/ash_walker/states/Telegraph.gd" id="4_telegraph"]
+[ext_resource type="Script" path="res://src/enemies/ash_walker/states/Lunge.gd" id="5_lunge"]
+[ext_resource type="Script" path="res://src/enemies/ash_walker/states/Hurt.gd" id="6_hurt"]
+[ext_resource type="Script" path="res://src/enemies/ash_walker/states/Dead.gd" id="7_dead"]
+[ext_resource type="Script" path="res://src/core/combat/HealthComponent.gd" id="8_health"]
+[ext_resource type="Script" path="res://src/core/combat/Hitbox.gd" id="9_hitbox"]
+[ext_resource type="Script" path="res://src/core/combat/Hurtbox.gd" id="10_hurtbox"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_body"]
+size = Vector2(34, 44)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_hitbox"]
+size = Vector2(30, 38)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_hurtbox"]
+size = Vector2(40, 48)
+
+[node name="AshWalker" type="CharacterBody2D"]
+collision_layer = 0
+collision_mask = 1
+script = ExtResource("1_enemy")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(0, -22)
+shape = SubResource("RectangleShape2D_body")
+
+[node name="Visuals" type="Node2D" parent="."]
+
+[node name="Body" type="ColorRect" parent="Visuals"]
+offset_left = -17.0
+offset_top = -44.0
+offset_right = 17.0
+mouse_filter = 2
+color = Color(0.145, 0.135, 0.155, 1)
+
+[node name="ShoulderArmor" type="ColorRect" parent="Visuals"]
+offset_left = -19.0
+offset_top = -40.0
+offset_right = 19.0
+offset_bottom = -28.0
+mouse_filter = 2
+color = Color(0.24, 0.225, 0.255, 1)
+
+[node name="EyeLeft" type="ColorRect" parent="Visuals"]
+offset_left = 4.0
+offset_top = -36.0
+offset_right = 9.0
+offset_bottom = -31.0
+mouse_filter = 2
+color = Color(1, 0.28, 0.08, 1)
+
+[node name="EyeRight" type="ColorRect" parent="Visuals"]
+offset_left = 12.0
+offset_top = -36.0
+offset_right = 16.0
+offset_bottom = -31.0
+mouse_filter = 2
+color = Color(1, 0.45, 0.12, 1)
+
+[node name="WallRay" type="RayCast2D" parent="."]
+position = Vector2(0, -22)
+target_position = Vector2(28, 0)
+collision_mask = 1
+
+[node name="LedgeRay" type="RayCast2D" parent="."]
+position = Vector2(20, -8)
+target_position = Vector2(0, 26)
+collision_mask = 1
+
+[node name="HealthComponent" type="Node" parent="."]
+script = ExtResource("8_health")
+max_hp = 3
+
+[node name="Hitbox" type="Area2D" parent="."]
+position = Vector2(0, -22)
+collision_layer = 32
+collision_mask = 8
+script = ExtResource("9_hitbox")
+damage = 1
+active_on_ready = true
+is_continuous = true
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Hitbox"]
+shape = SubResource("RectangleShape2D_hitbox")
+
+[node name="Hurtbox" type="Area2D" parent="."]
+position = Vector2(0, -24)
+collision_layer = 16
+collision_mask = 0
+monitoring = false
+monitorable = true
+script = ExtResource("10_hurtbox")
+is_pogoable = true
+grants_ember = true
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Hurtbox"]
+shape = SubResource("RectangleShape2D_hurtbox")
+
+[node name="StateMachine" type="Node" parent="." node_paths=PackedStringArray("initial_state")]
+script = ExtResource("2_sm")
+initial_state = NodePath("Patrol")
+
+[node name="Patrol" type="Node" parent="StateMachine"]
+script = ExtResource("3_patrol")
+
+[node name="Telegraph" type="Node" parent="StateMachine"]
+script = ExtResource("4_telegraph")
+
+[node name="Lunge" type="Node" parent="StateMachine"]
+script = ExtResource("5_lunge")
+
+[node name="Hurt" type="Node" parent="StateMachine"]
+script = ExtResource("6_hurt")
+
+[node name="Dead" type="Node" parent="StateMachine"]
+script = ExtResource("7_dead")
