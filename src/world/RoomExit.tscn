@@ -1,0 +1,38 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://src/world/RoomExit.gd" id="1_exit"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_exit"]
+size = Vector2(52, 108)
+
+[node name="RoomExit" type="Area2D"]
+collision_layer = 0
+collision_mask = 2
+monitorable = false
+script = ExtResource("1_exit")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(0, -54)
+shape = SubResource("RectangleShape2D_exit")
+
+[node name="ArchFrame" type="ColorRect" parent="."]
+offset_left = -32.0
+offset_top = -114.0
+offset_right = 32.0
+mouse_filter = 2
+color = Color(0.2, 0.185, 0.225, 0.9)
+
+[node name="InnerDoor" type="ColorRect" parent="."]
+offset_left = -24.0
+offset_top = -106.0
+offset_right = 24.0
+mouse_filter = 2
+color = Color(0.04, 0.036, 0.048, 0.96)
+
+[node name="EmberTrim" type="ColorRect" parent="."]
+offset_left = -24.0
+offset_top = -106.0
+offset_right = 24.0
+offset_bottom = -101.0
+mouse_filter = 2
+color = Color(1, 0.45, 0.12, 0.8)

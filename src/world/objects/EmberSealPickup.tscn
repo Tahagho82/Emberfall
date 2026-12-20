@@ -1,0 +1,45 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://src/world/objects/EmberSealPickup.gd" id="1_seal"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_pickup"]
+radius = 28.0
+
+[node name="EmberSealPickup" type="Area2D"]
+collision_layer = 0
+collision_mask = 2
+monitorable = false
+script = ExtResource("1_seal")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(0, -32)
+shape = SubResource("CircleShape2D_pickup")
+
+[node name="Visuals" type="Node2D" parent="."]
+position = Vector2(0, -32)
+
+[node name="Halo" type="Polygon2D" parent="Visuals"]
+color = Color(1, 0.5, 0.14, 0.3)
+polygon = PackedVector2Array(0, -30, 30, 0, 0, 30, -30, 0)
+
+[node name="OuterSeal" type="Polygon2D" parent="Visuals"]
+color = Color(1, 0.45, 0.12, 0.96)
+polygon = PackedVector2Array(0, -22, 18, 0, 0, 22, -18, 0)
+
+[node name="InnerCore" type="Polygon2D" parent="Visuals"]
+color = Color(1, 0.92, 0.65, 1)
+polygon = PackedVector2Array(0, -11, 9, 0, 0, 11, -9, 0)
+
+[node name="AmbientParticles" type="CPUParticles2D" parent="Visuals"]
+amount = 10
+lifetime = 1.1
+emission_shape = 1
+emission_sphere_radius = 16.0
+direction = Vector2(0, -1)
+spread = 35.0
+gravity = Vector2(0, -24)
+initial_velocity_min = 12.0
+initial_velocity_max = 32.0
+scale_amount_min = 2.0
+scale_amount_max = 4.0
+color = Color(1, 0.78, 0.38, 0.9)

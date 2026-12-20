@@ -253,15 +253,47 @@ layout_mode = 1
 anchors_preset = 1
 anchor_left = 1.0
 anchor_right = 1.0
-offset_left = -124.0
+offset_left = -208.0
 offset_top = 32.0
 offset_right = -48.0
 offset_bottom = 108.0
 grow_horizontal = 0
 mouse_filter = 2
 
-[node name="PauseButton" type="TouchScreenButton" parent="Root/TopRight"]
+[node name="MapButton" type="TouchScreenButton" parent="Root/TopRight"]
 position = Vector2(38, 38)
+shape = SubResource("RectangleShape2D_pause")
+action = "map"
+
+[node name="Border" type="ColorRect" parent="Root/TopRight/MapButton"]
+offset_left = -30.0
+offset_top = -30.0
+offset_right = 30.0
+offset_bottom = 30.0
+mouse_filter = 2
+color = Color(0.45, 0.43, 0.48, 0.88)
+
+[node name="Fill" type="ColorRect" parent="Root/TopRight/MapButton"]
+offset_left = -26.0
+offset_top = -26.0
+offset_right = 26.0
+offset_bottom = 26.0
+mouse_filter = 2
+color = Color(0.11, 0.1, 0.12, 0.86)
+
+[node name="Label" type="Label" parent="Root/TopRight/MapButton"]
+offset_left = -26.0
+offset_top = -12.0
+offset_right = 26.0
+offset_bottom = 14.0
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.95, 0.88, 0.8, 0.95)
+theme_override_font_sizes/font_size = 13
+text = "MAP"
+horizontal_alignment = 1
+
+[node name="PauseButton" type="TouchScreenButton" parent="Root/TopRight"]
+position = Vector2(122, 38)
 shape = SubResource("RectangleShape2D_pause")
 action = "pause"
 

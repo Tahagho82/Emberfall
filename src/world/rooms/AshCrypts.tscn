@@ -1,0 +1,461 @@
+[gd_scene load_steps=23 format=3]
+
+[ext_resource type="Script" path="res://src/world/RoomBase.gd" id="1_room"]
+[ext_resource type="PackedScene" path="res://src/player/Player.tscn" id="2_player"]
+[ext_resource type="PackedScene" path="res://src/world/SpawnPoint.tscn" id="3_spawn"]
+[ext_resource type="PackedScene" path="res://src/world/RoomExit.tscn" id="4_exit"]
+[ext_resource type="PackedScene" path="res://src/world/objects/ShortcutLever.tscn" id="5_lever"]
+[ext_resource type="PackedScene" path="res://src/world/objects/EmberSealPickup.tscn" id="6_seal"]
+[ext_resource type="PackedScene" path="res://src/enemies/ash_walker/AshWalker.tscn" id="7_walker"]
+[ext_resource type="PackedScene" path="res://src/enemies/cinder_wisp/CinderWisp.tscn" id="8_wisp"]
+[ext_resource type="PackedScene" path="res://src/world/PogoSpike.tscn" id="9_spike"]
+[ext_resource type="PackedScene" path="res://src/ui/HUD.tscn" id="10_hud"]
+[ext_resource type="PackedScene" path="res://src/ui/TouchControls.tscn" id="11_touch"]
+[ext_resource type="PackedScene" path="res://src/ui/PauseMenu.tscn" id="12_pause"]
+[ext_resource type="PackedScene" path="res://src/ui/MapUI.tscn" id="13_map"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_floor"]
+size = Vector2(3320, 160)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ceiling"]
+size = Vector2(3320, 60)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_wall"]
+size = Vector2(60, 720)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_step"]
+size = Vector2(110, 24)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_launch"]
+size = Vector2(140, 28)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_land"]
+size = Vector2(200, 160)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_fardeck"]
+size = Vector2(500, 160)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_chimney_l"]
+size = Vector2(60, 200)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_gallery"]
+size = Vector2(420, 340)
+
+[node name="AshCrypts" type="Node2D"]
+script = ExtResource("1_room")
+room_id = "crypts"
+room_display_name = "ASH CRYPTS"
+
+[node name="Background" type="Node2D" parent="."]
+z_index = -10
+
+[node name="Sky" type="ColorRect" parent="Background"]
+offset_left = -600.0
+offset_top = -400.0
+offset_right = 3800.0
+offset_bottom = 1100.0
+mouse_filter = 2
+color = Color(0.05, 0.048, 0.06, 1)
+
+[node name="Pillar1" type="ColorRect" parent="Background"]
+offset_left = 420.0
+offset_top = 80.0
+offset_right = 510.0
+offset_bottom = 600.0
+mouse_filter = 2
+color = Color(0.088, 0.084, 0.102, 1)
+
+[node name="Pillar2" type="ColorRect" parent="Background"]
+offset_left = 1100.0
+offset_top = 80.0
+offset_right = 1190.0
+offset_bottom = 600.0
+mouse_filter = 2
+color = Color(0.088, 0.084, 0.102, 1)
+
+[node name="Pillar3" type="ColorRect" parent="Background"]
+offset_left = 1780.0
+offset_top = 80.0
+offset_right = 1870.0
+offset_bottom = 600.0
+mouse_filter = 2
+color = Color(0.088, 0.084, 0.102, 1)
+
+[node name="Pillar4" type="ColorRect" parent="Background"]
+offset_left = 2480.0
+offset_top = 80.0
+offset_right = 2570.0
+offset_bottom = 600.0
+mouse_filter = 2
+color = Color(0.088, 0.084, 0.102, 1)
+
+[node name="AmbientAsh" type="CPUParticles2D" parent="Background"]
+z_index = 5
+position = Vector2(1600, 340)
+amount = 48
+lifetime = 6.5
+preprocess = 3.0
+emission_shape = 3
+emission_rect_extents = Vector2(1650, 260)
+direction = Vector2(-0.25, -1)
+spread = 28.0
+gravity = Vector2(0, -10)
+initial_velocity_min = 12.0
+initial_velocity_max = 30.0
+scale_amount_min = 1.5
+scale_amount_max = 3.5
+color = Color(0.95, 0.5, 0.2, 0.24)
+
+[node name="Geometry" type="Node2D" parent="."]
+
+[node name="Floor" type="StaticBody2D" parent="Geometry"]
+position = Vector2(1600, 680)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Geometry/Floor"]
+shape = SubResource("RectangleShape2D_floor")
+
+[node name="Body" type="ColorRect" parent="Geometry/Floor"]
+offset_left = -1660.0
+offset_top = -80.0
+offset_right = 1660.0
+offset_bottom = 80.0
+mouse_filter = 2
+color = Color(0.105, 0.1, 0.118, 1)
+
+[node name="TopTrim" type="ColorRect" parent="Geometry/Floor"]
+offset_left = -1660.0
+offset_top = -80.0
+offset_right = 1660.0
+offset_bottom = -74.0
+mouse_filter = 2
+color = Color(0.35, 0.33, 0.38, 1)
+
+[node name="Ceiling" type="StaticBody2D" parent="Geometry"]
+position = Vector2(1600, 50)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Geometry/Ceiling"]
+shape = SubResource("RectangleShape2D_ceiling")
+
+[node name="Body" type="ColorRect" parent="Geometry/Ceiling"]
+offset_left = -1660.0
+offset_top = -30.0
+offset_right = 1660.0
+offset_bottom = 30.0
+mouse_filter = 2
+color = Color(0.095, 0.09, 0.108, 1)
+
+[node name="BottomTrim" type="ColorRect" parent="Geometry/Ceiling"]
+offset_left = -1660.0
+offset_top = 26.0
+offset_right = 1660.0
+offset_bottom = 30.0
+mouse_filter = 2
+color = Color(0.3, 0.285, 0.33, 1)
+
+[node name="LeftWall" type="StaticBody2D" parent="Geometry"]
+position = Vector2(-30, 390)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Geometry/LeftWall"]
+shape = SubResource("RectangleShape2D_wall")
+
+[node name="Body" type="ColorRect" parent="Geometry/LeftWall"]
+offset_left = -30.0
+offset_top = -360.0
+offset_right = 30.0
+offset_bottom = 360.0
+mouse_filter = 2
+color = Color(0.105, 0.1, 0.118, 1)
+
+[node name="RightWall" type="StaticBody2D" parent="Geometry"]
+position = Vector2(3230, 390)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Geometry/RightWall"]
+shape = SubResource("RectangleShape2D_wall")
+
+[node name="Body" type="ColorRect" parent="Geometry/RightWall"]
+offset_left = -30.0
+offset_top = -360.0
+offset_right = 30.0
+offset_bottom = 360.0
+mouse_filter = 2
+color = Color(0.105, 0.1, 0.118, 1)
+
+[node name="LaunchStair" type="StaticBody2D" parent="Geometry"]
+position = Vector2(735, 532)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Geometry/LaunchStair"]
+shape = SubResource("RectangleShape2D_step")
+
+[node name="Body" type="ColorRect" parent="Geometry/LaunchStair"]
+offset_left = -55.0
+offset_top = -12.0
+offset_right = 55.0
+offset_bottom = 12.0
+mouse_filter = 2
+color = Color(0.145, 0.14, 0.16, 1)
+
+[node name="TopTrim" type="ColorRect" parent="Geometry/LaunchStair"]
+offset_left = -55.0
+offset_top = -12.0
+offset_right = 55.0
+offset_bottom = -8.0
+mouse_filter = 2
+color = Color(0.42, 0.4, 0.45, 1)
+
+[node name="DashLaunchDeck" type="StaticBody2D" parent="Geometry"]
+position = Vector2(890, 454)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Geometry/DashLaunchDeck"]
+shape = SubResource("RectangleShape2D_launch")
+
+[node name="Body" type="ColorRect" parent="Geometry/DashLaunchDeck"]
+offset_left = -70.0
+offset_top = -14.0
+offset_right = 70.0
+offset_bottom = 14.0
+mouse_filter = 2
+color = Color(0.145, 0.14, 0.16, 1)
+
+[node name="EmberEdge" type="ColorRect" parent="Geometry/DashLaunchDeck"]
+offset_left = 50.0
+offset_top = -14.0
+offset_right = 70.0
+offset_bottom = -10.0
+mouse_filter = 2
+color = Color(1, 0.416, 0.102, 1)
+
+[node name="DashRecoverStep" type="StaticBody2D" parent="Geometry"]
+position = Vector2(1025, 532)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Geometry/DashRecoverStep"]
+shape = SubResource("RectangleShape2D_step")
+
+[node name="Body" type="ColorRect" parent="Geometry/DashRecoverStep"]
+offset_left = -55.0
+offset_top = -12.0
+offset_right = 55.0
+offset_bottom = 12.0
+mouse_filter = 2
+color = Color(0.145, 0.14, 0.16, 1)
+
+[node name="EmberEdge" type="ColorRect" parent="Geometry/DashRecoverStep"]
+offset_left = -55.0
+offset_top = -12.0
+offset_right = -35.0
+offset_bottom = -8.0
+mouse_filter = 2
+color = Color(1, 0.416, 0.102, 0.9)
+
+[node name="DashLandDeck" type="StaticBody2D" parent="Geometry"]
+position = Vector2(1360, 520)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Geometry/DashLandDeck"]
+shape = SubResource("RectangleShape2D_land")
+
+[node name="Body" type="ColorRect" parent="Geometry/DashLandDeck"]
+offset_left = -100.0
+offset_top = -80.0
+offset_right = 100.0
+offset_bottom = 80.0
+mouse_filter = 2
+color = Color(0.135, 0.13, 0.15, 1)
+
+[node name="TopTrim" type="ColorRect" parent="Geometry/DashLandDeck"]
+offset_left = -100.0
+offset_top = -80.0
+offset_right = 100.0
+offset_bottom = -76.0
+mouse_filter = 2
+color = Color(0.42, 0.4, 0.45, 1)
+
+[node name="FarDeck" type="StaticBody2D" parent="Geometry"]
+position = Vector2(2290, 520)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Geometry/FarDeck"]
+shape = SubResource("RectangleShape2D_fardeck")
+
+[node name="Body" type="ColorRect" parent="Geometry/FarDeck"]
+offset_left = -250.0
+offset_top = -80.0
+offset_right = 250.0
+offset_bottom = 80.0
+mouse_filter = 2
+color = Color(0.135, 0.13, 0.15, 1)
+
+[node name="TopTrim" type="ColorRect" parent="Geometry/FarDeck"]
+offset_left = -250.0
+offset_top = -80.0
+offset_right = 250.0
+offset_bottom = -76.0
+mouse_filter = 2
+color = Color(0.42, 0.4, 0.45, 1)
+
+[node name="ChimneyLeftWall" type="StaticBody2D" parent="Geometry"]
+position = Vector2(2610, 360)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Geometry/ChimneyLeftWall"]
+shape = SubResource("RectangleShape2D_chimney_l")
+
+[node name="Body" type="ColorRect" parent="Geometry/ChimneyLeftWall"]
+offset_left = -30.0
+offset_top = -100.0
+offset_right = 30.0
+offset_bottom = 100.0
+mouse_filter = 2
+color = Color(0.135, 0.13, 0.15, 1)
+
+[node name="InnerTrim" type="ColorRect" parent="Geometry/ChimneyLeftWall"]
+offset_left = 26.0
+offset_top = -100.0
+offset_right = 30.0
+offset_bottom = 100.0
+mouse_filter = 2
+color = Color(1, 0.416, 0.102, 0.85)
+
+[node name="UpperGallery" type="StaticBody2D" parent="Geometry"]
+position = Vector2(2990, 430)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Geometry/UpperGallery"]
+shape = SubResource("RectangleShape2D_gallery")
+
+[node name="Body" type="ColorRect" parent="Geometry/UpperGallery"]
+offset_left = -210.0
+offset_top = -170.0
+offset_right = 210.0
+offset_bottom = 170.0
+mouse_filter = 2
+color = Color(0.135, 0.13, 0.15, 1)
+
+[node name="TopTrim" type="ColorRect" parent="Geometry/UpperGallery"]
+offset_left = -210.0
+offset_top = -170.0
+offset_right = 210.0
+offset_bottom = -166.0
+mouse_filter = 2
+color = Color(0.45, 0.42, 0.48, 1)
+
+[node name="LeftWallTrim" type="ColorRect" parent="Geometry/UpperGallery"]
+offset_left = -210.0
+offset_top = -170.0
+offset_right = -206.0
+offset_bottom = 170.0
+mouse_filter = 2
+color = Color(1, 0.416, 0.102, 0.85)
+
+[node name="CombatTargets" type="Node2D" parent="."]
+
+[node name="PogoPedestal1" type="ColorRect" parent="CombatTargets"]
+offset_left = 1578.0
+offset_top = 540.0
+offset_right = 1602.0
+offset_bottom = 600.0
+mouse_filter = 2
+color = Color(0.145, 0.14, 0.16, 1)
+
+[node name="PogoSpike1" parent="CombatTargets" instance=ExtResource("9_spike")]
+position = Vector2(1590, 540)
+
+[node name="PogoPedestal2" type="ColorRect" parent="CombatTargets"]
+offset_left = 1738.0
+offset_top = 540.0
+offset_right = 1762.0
+offset_bottom = 600.0
+mouse_filter = 2
+color = Color(0.145, 0.14, 0.16, 1)
+
+[node name="PogoSpike2" parent="CombatTargets" instance=ExtResource("9_spike")]
+position = Vector2(1750, 540)
+
+[node name="PogoPedestal3" type="ColorRect" parent="CombatTargets"]
+offset_left = 1898.0
+offset_top = 540.0
+offset_right = 1922.0
+offset_bottom = 600.0
+mouse_filter = 2
+color = Color(0.145, 0.14, 0.16, 1)
+
+[node name="PogoSpike3" parent="CombatTargets" instance=ExtResource("9_spike")]
+position = Vector2(1910, 540)
+
+[node name="Enemies" type="Node2D" parent="."]
+
+[node name="AshWalker1" parent="Enemies" instance=ExtResource("7_walker")]
+position = Vector2(600, 600)
+
+[node name="AshWalker2" parent="Enemies" instance=ExtResource("7_walker")]
+position = Vector2(2280, 440)
+
+[node name="CinderWisp1" parent="Enemies" instance=ExtResource("8_wisp")]
+position = Vector2(1110, 340)
+
+[node name="CinderWisp2" parent="Enemies" instance=ExtResource("8_wisp")]
+position = Vector2(2420, 300)
+
+[node name="Objects" type="Node2D" parent="."]
+
+[node name="EmberSealPickup" parent="Objects" instance=ExtResource("6_seal")]
+position = Vector2(2890, 260)
+
+[node name="ShortcutLever" parent="Objects" instance=ExtResource("5_lever")]
+position = Vector2(3010, 260)
+flag_name = "courtyard_shortcut_open"
+
+[node name="SpawnPoints" type="Node2D" parent="."]
+
+[node name="FromCourtyardLower" parent="SpawnPoints" instance=ExtResource("3_spawn")]
+position = Vector2(140, 600)
+spawn_id = "from_courtyard_lower"
+
+[node name="FromCourtyardUpper" parent="SpawnPoints" instance=ExtResource("3_spawn")]
+position = Vector2(3060, 260)
+spawn_id = "from_courtyard_upper"
+facing_dir = -1
+
+[node name="Exits" type="Node2D" parent="."]
+
+[node name="ExitCourtyardLower" parent="Exits" instance=ExtResource("4_exit")]
+position = Vector2(52, 600)
+target_scene = "res://src/world/rooms/CitadelCourtyard.tscn"
+target_spawn_id = "from_crypts_lower"
+
+[node name="ExitCourtyardUpper" parent="Exits" instance=ExtResource("4_exit")]
+position = Vector2(3146, 260)
+target_scene = "res://src/world/rooms/CitadelCourtyard.tscn"
+target_spawn_id = "from_crypts_upper"
+
+[node name="Markers" type="Node2D" parent="."]
+
+[node name="LabelCrypts" type="Label" parent="Markers"]
+offset_left = 120.0
+offset_top = 468.0
+offset_right = 280.0
+offset_bottom = 494.0
+modulate = Color(0.75, 0.7, 0.78, 0.75)
+text = "ASH CRYPTS"
+
+[node name="LabelSeal" type="Label" parent="Markers"]
+offset_left = 2820.0
+offset_top = 158.0
+offset_right = 2968.0
+offset_bottom = 184.0
+modulate = Color(1, 0.76, 0.34, 0.9)
+text = "EMBER SEAL"
+
+[node name="LabelLever" type="Label" parent="Markers"]
+offset_left = 2954.0
+offset_top = 186.0
+offset_right = 3080.0
+offset_bottom = 212.0
+modulate = Color(1, 0.6, 0.25, 0.85)
+text = "SHORTCUT ->"
+
+[node name="Player" parent="." instance=ExtResource("2_player")]
+position = Vector2(140, 600)
+
+[node name="HUD" parent="." instance=ExtResource("10_hud")]
+
+[node name="TouchControls" parent="." instance=ExtResource("11_touch")]
+
+[node name="PauseMenu" parent="." instance=ExtResource("12_pause")]
+
+[node name="MapUI" parent="." instance=ExtResource("13_map")]

@@ -16,6 +16,7 @@ var _is_touch_device: bool = false
 @onready var attack_button: TouchScreenButton = $Root/BottomRight/AttackButton
 @onready var dash_button: TouchScreenButton = $Root/BottomRight/DashButton
 @onready var jump_button: TouchScreenButton = $Root/BottomRight/JumpButton
+@onready var map_button: TouchScreenButton = $Root/TopRight/MapButton
 @onready var pause_button: TouchScreenButton = $Root/TopRight/PauseButton
 
 
@@ -29,6 +30,7 @@ func _ready() -> void:
 	_bind_feedback(attack_button)
 	_bind_feedback(dash_button)
 	_bind_feedback(jump_button)
+	_bind_feedback(map_button)
 	_bind_feedback(pause_button)
 	_update_visibility()
 

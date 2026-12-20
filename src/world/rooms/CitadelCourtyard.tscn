@@ -1,0 +1,326 @@
+[gd_scene load_steps=15 format=3]
+
+[ext_resource type="Script" path="res://src/world/RoomBase.gd" id="1_room"]
+[ext_resource type="PackedScene" path="res://src/player/Player.tscn" id="2_player"]
+[ext_resource type="PackedScene" path="res://src/world/Checkpoint.tscn" id="3_cp"]
+[ext_resource type="PackedScene" path="res://src/world/SpawnPoint.tscn" id="4_spawn"]
+[ext_resource type="PackedScene" path="res://src/world/RoomExit.tscn" id="5_exit"]
+[ext_resource type="PackedScene" path="res://src/world/objects/ShortcutGate.tscn" id="6_gate"]
+[ext_resource type="PackedScene" path="res://src/ui/HUD.tscn" id="7_hud"]
+[ext_resource type="PackedScene" path="res://src/ui/TouchControls.tscn" id="8_touch"]
+[ext_resource type="PackedScene" path="res://src/ui/PauseMenu.tscn" id="9_pause"]
+[ext_resource type="PackedScene" path="res://src/ui/MapUI.tscn" id="10_map"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_floor"]
+size = Vector2(1920, 160)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ceiling"]
+size = Vector2(1920, 60)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_wall"]
+size = Vector2(60, 720)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_upper_ledge"]
+size = Vector2(340, 36)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_step"]
+size = Vector2(140, 24)
+
+[node name="CitadelCourtyard" type="Node2D"]
+script = ExtResource("1_room")
+room_id = "courtyard"
+room_display_name = "CITADEL COURTYARD"
+
+[node name="Background" type="Node2D" parent="."]
+z_index = -10
+
+[node name="Sky" type="ColorRect" parent="Background"]
+offset_left = -600.0
+offset_top = -400.0
+offset_right = 2400.0
+offset_bottom = 1100.0
+mouse_filter = 2
+color = Color(0.058, 0.054, 0.068, 1)
+
+[node name="Pillar1" type="ColorRect" parent="Background"]
+offset_left = 420.0
+offset_top = 80.0
+offset_right = 510.0
+offset_bottom = 600.0
+mouse_filter = 2
+color = Color(0.095, 0.09, 0.11, 1)
+
+[node name="Pillar2" type="ColorRect" parent="Background"]
+offset_left = 855.0
+offset_top = 80.0
+offset_right = 945.0
+offset_bottom = 600.0
+mouse_filter = 2
+color = Color(0.11, 0.095, 0.11, 1)
+
+[node name="Pillar3" type="ColorRect" parent="Background"]
+offset_left = 1280.0
+offset_top = 80.0
+offset_right = 1370.0
+offset_bottom = 600.0
+mouse_filter = 2
+color = Color(0.095, 0.09, 0.11, 1)
+
+[node name="EmberHorizonGlow" type="ColorRect" parent="Background"]
+offset_left = -600.0
+offset_top = 562.0
+offset_right = 2400.0
+offset_bottom = 600.0
+mouse_filter = 2
+color = Color(0.42, 0.15, 0.04, 0.13)
+
+[node name="AmbientAsh" type="CPUParticles2D" parent="Background"]
+z_index = 5
+position = Vector2(900, 340)
+amount = 36
+lifetime = 6.0
+preprocess = 2.5
+emission_shape = 3
+emission_rect_extents = Vector2(920, 260)
+direction = Vector2(-0.2, -1)
+spread = 26.0
+gravity = Vector2(0, -12)
+initial_velocity_min = 12.0
+initial_velocity_max = 32.0
+scale_amount_min = 1.5
+scale_amount_max = 3.5
+color = Color(1, 0.54, 0.22, 0.26)
+
+[node name="Geometry" type="Node2D" parent="."]
+
+[node name="Floor" type="StaticBody2D" parent="Geometry"]
+position = Vector2(900, 680)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Geometry/Floor"]
+shape = SubResource("RectangleShape2D_floor")
+
+[node name="Body" type="ColorRect" parent="Geometry/Floor"]
+offset_left = -960.0
+offset_top = -80.0
+offset_right = 960.0
+offset_bottom = 80.0
+mouse_filter = 2
+color = Color(0.11, 0.104, 0.122, 1)
+
+[node name="TopTrim" type="ColorRect" parent="Geometry/Floor"]
+offset_left = -960.0
+offset_top = -80.0
+offset_right = 960.0
+offset_bottom = -74.0
+mouse_filter = 2
+color = Color(0.36, 0.34, 0.39, 1)
+
+[node name="Ceiling" type="StaticBody2D" parent="Geometry"]
+position = Vector2(900, 50)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Geometry/Ceiling"]
+shape = SubResource("RectangleShape2D_ceiling")
+
+[node name="Body" type="ColorRect" parent="Geometry/Ceiling"]
+offset_left = -960.0
+offset_top = -30.0
+offset_right = 960.0
+offset_bottom = 30.0
+mouse_filter = 2
+color = Color(0.1, 0.095, 0.11, 1)
+
+[node name="BottomTrim" type="ColorRect" parent="Geometry/Ceiling"]
+offset_left = -960.0
+offset_top = 26.0
+offset_right = 960.0
+offset_bottom = 30.0
+mouse_filter = 2
+color = Color(0.32, 0.3, 0.35, 1)
+
+[node name="LeftWall" type="StaticBody2D" parent="Geometry"]
+position = Vector2(-30, 390)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Geometry/LeftWall"]
+shape = SubResource("RectangleShape2D_wall")
+
+[node name="Body" type="ColorRect" parent="Geometry/LeftWall"]
+offset_left = -30.0
+offset_top = -360.0
+offset_right = 30.0
+offset_bottom = 360.0
+mouse_filter = 2
+color = Color(0.11, 0.104, 0.122, 1)
+
+[node name="RightWall" type="StaticBody2D" parent="Geometry"]
+position = Vector2(1830, 390)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Geometry/RightWall"]
+shape = SubResource("RectangleShape2D_wall")
+
+[node name="Body" type="ColorRect" parent="Geometry/RightWall"]
+offset_left = -30.0
+offset_top = -360.0
+offset_right = 30.0
+offset_bottom = 360.0
+mouse_filter = 2
+color = Color(0.11, 0.104, 0.122, 1)
+
+[node name="UpperLeftLedge" type="StaticBody2D" parent="Geometry"]
+position = Vector2(170, 338)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Geometry/UpperLeftLedge"]
+shape = SubResource("RectangleShape2D_upper_ledge")
+
+[node name="Body" type="ColorRect" parent="Geometry/UpperLeftLedge"]
+offset_left = -170.0
+offset_top = -18.0
+offset_right = 170.0
+offset_bottom = 18.0
+mouse_filter = 2
+color = Color(0.145, 0.14, 0.16, 1)
+
+[node name="TopTrim" type="ColorRect" parent="Geometry/UpperLeftLedge"]
+offset_left = -170.0
+offset_top = -18.0
+offset_right = 170.0
+offset_bottom = -14.0
+mouse_filter = 2
+color = Color(0.42, 0.4, 0.45, 1)
+
+[node name="StepLow" type="StaticBody2D" parent="Geometry"]
+position = Vector2(560, 502)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Geometry/StepLow"]
+shape = SubResource("RectangleShape2D_step")
+
+[node name="Body" type="ColorRect" parent="Geometry/StepLow"]
+offset_left = -70.0
+offset_top = -12.0
+offset_right = 70.0
+offset_bottom = 12.0
+mouse_filter = 2
+color = Color(0.145, 0.14, 0.16, 1)
+
+[node name="TopTrim" type="ColorRect" parent="Geometry/StepLow"]
+offset_left = -70.0
+offset_top = -12.0
+offset_right = 70.0
+offset_bottom = -8.0
+mouse_filter = 2
+color = Color(0.42, 0.4, 0.45, 1)
+
+[node name="StepMid" type="StaticBody2D" parent="Geometry"]
+position = Vector2(440, 412)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Geometry/StepMid"]
+shape = SubResource("RectangleShape2D_step")
+
+[node name="Body" type="ColorRect" parent="Geometry/StepMid"]
+offset_left = -70.0
+offset_top = -12.0
+offset_right = 70.0
+offset_bottom = 12.0
+mouse_filter = 2
+color = Color(0.145, 0.14, 0.16, 1)
+
+[node name="TopTrim" type="ColorRect" parent="Geometry/StepMid"]
+offset_left = -70.0
+offset_top = -12.0
+offset_right = 70.0
+offset_bottom = -8.0
+mouse_filter = 2
+color = Color(0.42, 0.4, 0.45, 1)
+
+[node name="ShortcutGate" parent="." instance=ExtResource("6_gate")]
+position = Vector2(322, 320)
+flag_name = "courtyard_shortcut_open"
+gate_size = Vector2(36, 240)
+slide_height = 240.0
+locked_hint_text = "LOCKED FROM ASH CRYPTS"
+
+[node name="CitadelBossGate" parent="." instance=ExtResource("6_gate")]
+position = Vector2(1540, 600)
+flag_name = "ember_seal_collected"
+gate_size = Vector2(40, 520)
+slide_height = 520.0
+locked_hint_text = "SEALED: FIND THE EMBER SEAL"
+
+[node name="SpawnPoints" type="Node2D" parent="."]
+
+[node name="StartBrazier" parent="SpawnPoints" instance=ExtResource("4_spawn")]
+position = Vector2(900, 600)
+spawn_id = "start_brazier"
+
+[node name="FromCryptsLower" parent="SpawnPoints" instance=ExtResource("4_spawn")]
+position = Vector2(140, 600)
+spawn_id = "from_crypts_lower"
+
+[node name="FromCryptsUpper" parent="SpawnPoints" instance=ExtResource("4_spawn")]
+position = Vector2(140, 320)
+spawn_id = "from_crypts_upper"
+
+[node name="FromBoss" parent="SpawnPoints" instance=ExtResource("4_spawn")]
+position = Vector2(1660, 600)
+spawn_id = "from_boss"
+facing_dir = -1
+
+[node name="Checkpoints" type="Node2D" parent="."]
+
+[node name="StartBrazier" parent="Checkpoints" instance=ExtResource("3_cp")]
+position = Vector2(900, 600)
+checkpoint_id = "start_brazier"
+
+[node name="Exits" type="Node2D" parent="."]
+
+[node name="ExitCryptsLower" parent="Exits" instance=ExtResource("5_exit")]
+position = Vector2(52, 600)
+target_scene = "res://src/world/rooms/AshCrypts.tscn"
+target_spawn_id = "from_courtyard_lower"
+
+[node name="ExitCryptsUpper" parent="Exits" instance=ExtResource("5_exit")]
+position = Vector2(52, 320)
+target_scene = "res://src/world/rooms/AshCrypts.tscn"
+target_spawn_id = "from_courtyard_upper"
+
+[node name="ExitBoss" parent="Exits" instance=ExtResource("5_exit")]
+position = Vector2(1748, 600)
+target_scene = "res://src/world/BossArena.tscn"
+target_spawn_id = "from_courtyard"
+
+[node name="Markers" type="Node2D" parent="."]
+
+[node name="LabelHub" type="Label" parent="Markers"]
+offset_left = 788.0
+offset_top = 450.0
+offset_right = 1012.0
+offset_bottom = 480.0
+modulate = Color(0.75, 0.7, 0.78, 0.78)
+text = "CITADEL COURTYARD"
+horizontal_alignment = 1
+
+[node name="LabelCrypts" type="Label" parent="Markers"]
+offset_left = 20.0
+offset_top = 468.0
+offset_right = 160.0
+offset_bottom = 494.0
+modulate = Color(1, 0.58, 0.26, 0.85)
+text = "<- ASH CRYPTS"
+
+[node name="LabelBoss" type="Label" parent="Markers"]
+offset_left = 1580.0
+offset_top = 468.0
+offset_right = 1765.0
+offset_bottom = 494.0
+modulate = Color(1, 0.58, 0.26, 0.85)
+text = "WARDEN'S GATE ->"
+
+[node name="Player" parent="." instance=ExtResource("2_player")]
+position = Vector2(900, 600)
+
+[node name="HUD" parent="." instance=ExtResource("7_hud")]
+
+[node name="TouchControls" parent="." instance=ExtResource("8_touch")]
+
+[node name="PauseMenu" parent="." instance=ExtResource("9_pause")]
+
+[node name="MapUI" parent="." instance=ExtResource("10_map")]

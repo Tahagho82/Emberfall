@@ -1,0 +1,171 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://src/ui/MapUI.gd" id="1_map"]
+
+[node name="MapUI" type="CanvasLayer"]
+process_mode = 3
+layer = 25
+visible = false
+script = ExtResource("1_map")
+
+[node name="Root" type="Control" parent="."]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="Dim" type="ColorRect" parent="Root"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0.03, 0.025, 0.038, 0.68)
+
+[node name="Panel" type="ColorRect" parent="Root"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -360.0
+offset_top = -150.0
+offset_right = 360.0
+offset_bottom = 150.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0.08, 0.072, 0.095, 0.95)
+
+[node name="TopBorder" type="ColorRect" parent="Root/Panel"]
+layout_mode = 0
+offset_right = 720.0
+offset_bottom = 3.0
+mouse_filter = 2
+color = Color(1, 0.45, 0.12, 0.9)
+
+[node name="Title" type="Label" parent="Root/Panel"]
+layout_mode = 0
+offset_top = 18.0
+offset_right = 720.0
+offset_bottom = 48.0
+theme_override_colors/font_color = Color(0.95, 0.88, 0.82, 0.95)
+theme_override_font_sizes/font_size = 20
+text = "CITADEL OF ASH — MAP"
+horizontal_alignment = 1
+
+[node name="LinkCryptsLower" type="ColorRect" parent="Root/Panel"]
+visible = false
+layout_mode = 0
+offset_left = 226.0
+offset_top = 176.0
+offset_right = 274.0
+offset_bottom = 182.0
+mouse_filter = 2
+color = Color(0.65, 0.6, 0.68, 0.9)
+
+[node name="LinkCryptsUpper" type="ColorRect" parent="Root/Panel"]
+visible = false
+layout_mode = 0
+offset_left = 226.0
+offset_top = 128.0
+offset_right = 274.0
+offset_bottom = 134.0
+mouse_filter = 2
+color = Color(1, 0.62, 0.25, 0.9)
+
+[node name="LinkBoss" type="ColorRect" parent="Root/Panel"]
+visible = false
+layout_mode = 0
+offset_left = 446.0
+offset_top = 152.0
+offset_right = 494.0
+offset_bottom = 158.0
+mouse_filter = 2
+color = Color(0.65, 0.6, 0.68, 0.9)
+
+[node name="CryptsBlock" type="ColorRect" parent="Root/Panel"]
+visible = false
+layout_mode = 0
+offset_left = 54.0
+offset_top = 112.0
+offset_right = 226.0
+offset_bottom = 198.0
+mouse_filter = 2
+color = Color(0.28, 0.26, 0.32, 0.9)
+
+[node name="Name" type="Label" parent="Root/Panel/CryptsBlock"]
+layout_mode = 0
+offset_top = 30.0
+offset_right = 172.0
+offset_bottom = 56.0
+theme_override_colors/font_color = Color(0.95, 0.92, 0.88, 0.95)
+theme_override_font_sizes/font_size = 14
+text = "ASH CRYPTS"
+horizontal_alignment = 1
+
+[node name="CourtyardBlock" type="ColorRect" parent="Root/Panel"]
+visible = false
+layout_mode = 0
+offset_left = 274.0
+offset_top = 112.0
+offset_right = 446.0
+offset_bottom = 198.0
+mouse_filter = 2
+color = Color(1, 0.48, 0.14, 0.96)
+
+[node name="Name" type="Label" parent="Root/Panel/CourtyardBlock"]
+layout_mode = 0
+offset_top = 24.0
+offset_right = 172.0
+offset_bottom = 50.0
+theme_override_colors/font_color = Color(0.1, 0.08, 0.09, 0.95)
+theme_override_font_sizes/font_size = 13
+text = "CITADEL COURTYARD"
+horizontal_alignment = 1
+
+[node name="BrazierDot" type="Polygon2D" parent="Root/Panel/CourtyardBlock"]
+position = Vector2(86, 66)
+color = Color(1, 0.92, 0.62, 1)
+polygon = PackedVector2Array(0, -7, 7, 0, 0, 7, -7, 0)
+
+[node name="BossBlock" type="ColorRect" parent="Root/Panel"]
+visible = false
+layout_mode = 0
+offset_left = 494.0
+offset_top = 112.0
+offset_right = 666.0
+offset_bottom = 198.0
+mouse_filter = 2
+color = Color(0.28, 0.26, 0.32, 0.9)
+
+[node name="Name" type="Label" parent="Root/Panel/BossBlock"]
+layout_mode = 0
+offset_top = 24.0
+offset_right = 172.0
+offset_bottom = 50.0
+theme_override_colors/font_color = Color(0.95, 0.92, 0.88, 0.95)
+theme_override_font_sizes/font_size = 13
+text = "WARDEN'S GATE"
+horizontal_alignment = 1
+
+[node name="BrazierDot" type="Polygon2D" parent="Root/Panel/BossBlock"]
+position = Vector2(86, 66)
+color = Color(1, 0.72, 0.34, 1)
+polygon = PackedVector2Array(0, -7, 7, 0, 0, 7, -7, 0)
+
+[node name="Hint" type="Label" parent="Root/Panel"]
+layout_mode = 0
+offset_top = 252.0
+offset_right = 720.0
+offset_bottom = 280.0
+theme_override_colors/font_color = Color(0.65, 0.62, 0.7, 0.8)
+theme_override_font_sizes/font_size = 13
+text = "ORANGE: CURRENT   |   GRAY: VISITED   |   DIAMOND: ASH BRAZIER   |   TAB / M TO CLOSE"
+horizontal_alignment = 1

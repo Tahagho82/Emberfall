@@ -1,19 +1,18 @@
-extends Node2D
+extends RoomBase
 
-## Boss Arena controller for The Cinder Warden: gate lock, camera framing, hazards cleanup, death reset & victory rematch.
+## Boss Arena controller for The Cinder Warden: gate lock, camera framing, hazards cleanup, save flag & rematch.
 
-const TEST_ARENA_PATH: String = "res://src/world/TestArena.tscn"
+const COURTYARD_PATH: String = "res://src/world/rooms/CitadelCourtyard.tscn"
 const BOSS_SPAWN_POS: Vector2 = Vector2(1440.0, 600.0)
 const REMATCH_PLAYER_POS: Vector2 = Vector2(680.0, 600.0)
 
 var _fight_active: bool = false
 var _boss_defeated: bool = false
-var _is_respawning: bool = false
 var _checkpoint_pos: Vector2 = Vector2(240.0, 600.0)
 
 @onready var player: Player = $Player
 @onready var boss: CinderWarden = $CinderWarden
-@onready var checkpoint: Checkpoint = $AshBrazier
+@onready var checkpoint: Checkpoint = $Checkpoints/AshBrazier
 @onready var ember_gate: StaticBody2D = $Geometry/EmberGate
 @onready var gate_visual: Node2D = $Geometry/EmberGate/Visuals
 @onready var arena_trigger: Area2D = $ArenaTrigger
@@ -26,12 +25,10 @@ var _checkpoint_pos: Vector2 = Vector2(240.0, 600.0)
 
 
 func _ready() -> void:
+	super._ready()
+
 	if player != null:
 		_checkpoint_pos = player.global_position
-		player.player_died.connect(_on_player_died)
-
-	if checkpoint != null:
-		checkpoint.activated.connect(_on_checkpoint_activated)
 
 	if boss != null:
 		boss.hazards_container = hazards_container
@@ -111,6 +108,7 @@ func _start_boss_fight() -> void:
 
 
 func _on_checkpoint_activated(cp: Checkpoint) -> void:
+	super._on_checkpoint_activated(cp)
 	_checkpoint_pos = cp.global_position
 
 
@@ -134,6 +132,8 @@ func _on_boss_phase2_started() -> void:
 func _on_boss_defeated() -> void:
 	_fight_active = false
 	_boss_defeated = true
+	SaveManager.set_flag("cinder_warden_defeated", true)
+	SaveManager.save_game()
 	clear_hazards()
 	_set_gate_closed(false)
 	_set_arena_camera_limits(false)
@@ -198,4 +198,7 @@ func _on_rematch_pressed() -> void:
 
 func _on_back_pressed() -> void:
 	AudioManager.play_ui_click()
-	SceneTransition.change_scene(TEST_ARENA_PATH)
+	if player != null:
+		var hp: int = player.health_component.current_hp if player.health_component != null else GameConfig.player_max_hp
+		SaveManager.prepare_room_transition("from_boss", hp, player.current_ember)
+	SceneTransition.change_scene(COURTYARD_PATH)
