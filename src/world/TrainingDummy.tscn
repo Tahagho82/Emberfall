@@ -1,0 +1,80 @@
+[gd_scene load_steps=5 format=3]
+
+[ext_resource type="Script" path="res://src/world/TrainingDummy.gd" id="1_dummy"]
+[ext_resource type="Script" path="res://src/core/combat/Hurtbox.gd" id="2_hurtbox"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_body"]
+size = Vector2(30, 56)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_hurtbox"]
+size = Vector2(40, 62)
+
+[node name="TrainingDummy" type="StaticBody2D"]
+collision_layer = 1
+collision_mask = 0
+script = ExtResource("1_dummy")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(0, -28)
+shape = SubResource("RectangleShape2D_body")
+
+[node name="Visuals" type="Node2D" parent="."]
+
+[node name="Base" type="ColorRect" parent="Visuals"]
+offset_left = -18.0
+offset_top = -8.0
+offset_right = 18.0
+mouse_filter = 2
+color = Color(0.2, 0.19, 0.22, 1)
+
+[node name="Post" type="ColorRect" parent="Visuals"]
+offset_left = -6.0
+offset_top = -54.0
+offset_right = 6.0
+offset_bottom = -8.0
+mouse_filter = 2
+color = Color(0.28, 0.265, 0.3, 1)
+
+[node name="Crossbar" type="ColorRect" parent="Visuals"]
+offset_left = -20.0
+offset_top = -42.0
+offset_right = 20.0
+offset_bottom = -34.0
+mouse_filter = 2
+color = Color(0.35, 0.33, 0.38, 1)
+
+[node name="Head" type="ColorRect" parent="Visuals"]
+offset_left = -12.0
+offset_top = -60.0
+offset_right = 12.0
+offset_bottom = -42.0
+mouse_filter = 2
+color = Color(0.24, 0.225, 0.26, 1)
+
+[node name="EmberCore" type="ColorRect" parent="Visuals"]
+offset_left = -5.0
+offset_top = -34.0
+offset_right = 5.0
+offset_bottom = -20.0
+mouse_filter = 2
+color = Color(1, 0.416, 0.102, 1)
+
+[node name="EmberInner" type="ColorRect" parent="Visuals"]
+offset_left = -2.0
+offset_top = -31.0
+offset_right = 2.0
+offset_bottom = -23.0
+mouse_filter = 2
+color = Color(1, 0.82, 0.48, 1)
+
+[node name="Hurtbox" type="Area2D" parent="."]
+position = Vector2(0, -30)
+collision_layer = 16
+collision_mask = 0
+monitoring = false
+monitorable = true
+script = ExtResource("2_hurtbox")
+is_pogoable = true
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Hurtbox"]
+shape = SubResource("RectangleShape2D_hurtbox")

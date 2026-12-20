@@ -1,0 +1,141 @@
+class_name CombatController
+extends Node2D
+
+## Independent 4-directional melee combat controller attached to Player.
+## Supports running/jumping while slashing, pogo bounces, horizontal recoil, and impact feedback.
+
+var player: Player
+var _attack_active: bool = false
+var _attack_timer: float = 0.0
+var _attack_cooldown_timer: float = 0.0
+var _current_attack_direction: Vector2 = Vector2.RIGHT
+var _recoil_applied_this_swing: bool = false
+
+@onready var pivot: Node2D = $Pivot
+@onready var hitbox: Hitbox = $Pivot/Hitbox
+@onready var slash_visual: Node2D = $Pivot/SlashVisual
+
+
+func _ready() -> void:
+	player = owner as Player
+	if player == null:
+		push_warning("CombatController could not resolve owning Player node.")
+
+	if slash_visual != null:
+		slash_visual.visible = false
+
+	if hitbox != null:
+		hitbox.hit_confirmed.connect(_on_hitbox_hit_confirmed)
+
+
+func _physics_process(delta: float) -> void:
+	if player == null:
+		return
+
+	if _attack_cooldown_timer > 0.0:
+		_attack_cooldown_timer = maxf(0.0, _attack_cooldown_timer - delta)
+
+	if _attack_active:
+		if player.is_dashing():
+			_end_attack()
+			return
+
+		_attack_timer = maxf(0.0, _attack_timer - delta)
+		if slash_visual != null and GameConfig.attack_duration > 0.0:
+			slash_visual.modulate.a = _attack_timer / GameConfig.attack_duration
+
+		if _attack_timer <= 0.0:
+			_end_attack()
+		return
+
+	if Input.is_action_just_pressed("attack") and _can_attack():
+		_start_attack()
+
+
+func _can_attack() -> bool:
+	return not player.is_dashing() and not _attack_active and _attack_cooldown_timer <= 0.0
+
+
+func _determine_attack_direction() -> Vector2:
+	if Input.is_action_pressed("look_up"):
+		return Vector2.UP
+	if Input.is_action_pressed("look_down") and not player.is_on_floor():
+		return Vector2.DOWN
+	return Vector2(float(player.facing_direction), 0.0)
+
+
+func _start_attack() -> void:
+	_current_attack_direction = _determine_attack_direction()
+	_attack_active = true
+	_attack_timer = GameConfig.attack_duration
+	_attack_cooldown_timer = GameConfig.attack_cooldown
+	_recoil_applied_this_swing = false
+
+	if pivot != null:
+		pivot.rotation = _current_attack_direction.angle()
+
+	if slash_visual != null:
+		slash_visual.visible = true
+		slash_visual.modulate.a = 1.0
+
+	if hitbox != null:
+		var knockback: Vector2 = _current_attack_direction * GameConfig.horizontal_recoil_velocity
+		hitbox.begin_swing(GameConfig.attack_damage, _current_attack_direction, knockback)
+
+
+func _end_attack() -> void:
+	_attack_active = false
+	_attack_timer = 0.0
+
+	if slash_visual != null:
+		slash_visual.visible = false
+		slash_visual.modulate.a = 1.0
+
+	if hitbox != null:
+		hitbox.end_swing()
+
+
+func _on_hitbox_hit_confirmed(hurtbox: Hurtbox) -> void:
+	GameJuice.apply_hitstop(GameConfig.hitstop_duration)
+	GameJuice.request_camera_shake(GameConfig.camera_shake_intensity, GameConfig.camera_shake_duration)
+
+	var impact_pos: Vector2 = global_position + _current_attack_direction * 42.0
+	if hurtbox != null:
+		impact_pos = global_position.lerp(hurtbox.global_position, 0.65)
+	_spawn_impact_sparks(impact_pos)
+
+	if _current_attack_direction == Vector2.DOWN and hurtbox != null and hurtbox.is_pogoable:
+		player.apply_pogo_bounce()
+	elif absf(_current_attack_direction.x) > 0.5 and not _recoil_applied_this_swing:
+		player.apply_horizontal_recoil(-signf(_current_attack_direction.x))
+		_recoil_applied_this_swing = true
+
+
+func _spawn_impact_sparks(world_pos: Vector2) -> void:
+	var spawn_parent: Node = player.get_parent() if player != null else get_tree().current_scene
+	if spawn_parent == null:
+		return
+
+	var sparks: CPUParticles2D = CPUParticles2D.new()
+	sparks.global_position = world_pos
+	sparks.one_shot = true
+	sparks.explosiveness = 1.0
+	sparks.amount = 10
+	sparks.lifetime = 0.22
+	sparks.direction = -_current_attack_direction
+	sparks.spread = 85.0
+	sparks.initial_velocity_min = 160.0
+	sparks.initial_velocity_max = 320.0
+	sparks.gravity = Vector2(0.0, 260.0)
+	sparks.scale_amount_min = 3.0
+	sparks.scale_amount_max = 6.0
+
+	var gradient: Gradient = Gradient.new()
+	gradient.set_color(0, Color(1.0, 0.96, 0.85, 1.0))
+	gradient.add_point(0.35, Color(1.0, 0.45, 0.1, 1.0))
+	gradient.set_color(gradient.get_point_count() - 1, Color(1.0, 0.35, 0.05, 0.0))
+	sparks.color_ramp = gradient
+
+	spawn_parent.add_child(sparks)
+	sparks.emitting = true
+	sparks.finished.connect(sparks.queue_free)

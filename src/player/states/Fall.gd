@@ -23,7 +23,8 @@ func physics_update(delta: float) -> void:
 			return
 
 	player.apply_horizontal_movement(delta, false)
-	player.apply_gravity(delta, GameConfig.gravity_down)
+	var gravity_strength: float = GameConfig.gravity_up if player.velocity.y < 0.0 else GameConfig.gravity_down
+	player.apply_gravity(delta, gravity_strength)
 	player.move_and_slide()
 
 	if player.is_on_floor():

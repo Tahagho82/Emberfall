@@ -10,6 +10,9 @@ var _is_touch_device: bool = false
 
 @onready var move_left_button: TouchScreenButton = $Root/BottomLeft/MoveLeftButton
 @onready var move_right_button: TouchScreenButton = $Root/BottomLeft/MoveRightButton
+@onready var look_up_button: TouchScreenButton = $Root/BottomLeft/LookUpButton
+@onready var look_down_button: TouchScreenButton = $Root/BottomLeft/LookDownButton
+@onready var attack_button: TouchScreenButton = $Root/BottomRight/AttackButton
 @onready var dash_button: TouchScreenButton = $Root/BottomRight/DashButton
 @onready var jump_button: TouchScreenButton = $Root/BottomRight/JumpButton
 
@@ -18,6 +21,9 @@ func _ready() -> void:
 	_is_touch_device = DisplayServer.is_touchscreen_available()
 	_bind_feedback(move_left_button)
 	_bind_feedback(move_right_button)
+	_bind_feedback(look_up_button)
+	_bind_feedback(look_down_button)
+	_bind_feedback(attack_button)
 	_bind_feedback(dash_button)
 	_bind_feedback(jump_button)
 	_update_visibility()

@@ -1,10 +1,12 @@
-[gd_scene load_steps=15 format=3]
+[gd_scene load_steps=18 format=3]
 
 [ext_resource type="PackedScene" path="res://src/player/Player.tscn" id="1_player"]
 [ext_resource type="PackedScene" path="res://src/ui/TouchControls.tscn" id="2_touch"]
+[ext_resource type="PackedScene" path="res://src/world/TrainingDummy.tscn" id="3_dummy"]
+[ext_resource type="PackedScene" path="res://src/world/PogoSpike.tscn" id="4_spike"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_floor"]
-size = Vector2(3900, 160)
+size = Vector2(5000, 160)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_wall"]
 size = Vector2(60, 880)
@@ -39,6 +41,9 @@ size = Vector2(220, 32)
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_dash_land"]
 size = Vector2(250, 160)
 
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_pogo_end"]
+size = Vector2(340, 160)
+
 [node name="TestArena" type="Node2D"]
 
 [node name="Background" type="Node2D" parent="."]
@@ -47,7 +52,7 @@ z_index = -10
 [node name="Sky" type="ColorRect" parent="Background"]
 offset_left = -800.0
 offset_top = -600.0
-offset_right = 4700.0
+offset_right = 5800.0
 offset_bottom = 1200.0
 mouse_filter = 2
 color = Color(0.063, 0.059, 0.071, 1)
@@ -95,7 +100,7 @@ color = Color(0.098, 0.094, 0.11, 1)
 [node name="EmberHorizonGlow" type="ColorRect" parent="Background"]
 offset_left = -800.0
 offset_top = 560.0
-offset_right = 4700.0
+offset_right = 5800.0
 offset_bottom = 600.0
 mouse_filter = 2
 color = Color(0.35, 0.13, 0.04, 0.12)
@@ -103,23 +108,23 @@ color = Color(0.35, 0.13, 0.04, 0.12)
 [node name="Geometry" type="Node2D" parent="."]
 
 [node name="Floor" type="StaticBody2D" parent="Geometry"]
-position = Vector2(1950, 680)
+position = Vector2(2500, 680)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Geometry/Floor"]
 shape = SubResource("RectangleShape2D_floor")
 
 [node name="Body" type="ColorRect" parent="Geometry/Floor"]
-offset_left = -1950.0
+offset_left = -2500.0
 offset_top = -80.0
-offset_right = 1950.0
+offset_right = 2500.0
 offset_bottom = 80.0
 mouse_filter = 2
 color = Color(0.11, 0.106, 0.122, 1)
 
 [node name="TopTrim" type="ColorRect" parent="Geometry/Floor"]
-offset_left = -1950.0
+offset_left = -2500.0
 offset_top = -80.0
-offset_right = 1950.0
+offset_right = 2500.0
 offset_bottom = -74.0
 mouse_filter = 2
 color = Color(0.34, 0.325, 0.365, 1)
@@ -147,7 +152,7 @@ mouse_filter = 2
 color = Color(0.29, 0.278, 0.315, 1)
 
 [node name="RightWall" type="StaticBody2D" parent="Geometry"]
-position = Vector2(3930, 320)
+position = Vector2(5030, 320)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Geometry/RightWall"]
 shape = SubResource("RectangleShape2D_wall")
@@ -660,6 +665,109 @@ offset_bottom = -152.0
 mouse_filter = 2
 color = Color(1, 0.78, 0.42, 1)
 
+[node name="PogoEndDeck" type="StaticBody2D" parent="Geometry"]
+position = Vector2(4730, 520)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Geometry/PogoEndDeck"]
+shape = SubResource("RectangleShape2D_pogo_end")
+
+[node name="Body" type="ColorRect" parent="Geometry/PogoEndDeck"]
+offset_left = -170.0
+offset_top = -80.0
+offset_right = 170.0
+offset_bottom = 80.0
+mouse_filter = 2
+color = Color(0.135, 0.13, 0.15, 1)
+
+[node name="TopTrim" type="ColorRect" parent="Geometry/PogoEndDeck"]
+offset_left = -170.0
+offset_top = -80.0
+offset_right = 170.0
+offset_bottom = -76.0
+mouse_filter = 2
+color = Color(0.42, 0.4, 0.45, 1)
+
+[node name="EmberEdge" type="ColorRect" parent="Geometry/PogoEndDeck"]
+offset_left = -170.0
+offset_top = -80.0
+offset_right = -150.0
+offset_bottom = -76.0
+mouse_filter = 2
+color = Color(1, 0.416, 0.102, 1)
+
+[node name="FinalBeacon" type="ColorRect" parent="Geometry/PogoEndDeck"]
+offset_left = 50.0
+offset_top = -160.0
+offset_right = 74.0
+offset_bottom = -80.0
+mouse_filter = 2
+color = Color(0.22, 0.2, 0.24, 1)
+
+[node name="FinalFlame" type="ColorRect" parent="Geometry/PogoEndDeck"]
+offset_left = 52.0
+offset_top = -182.0
+offset_right = 72.0
+offset_bottom = -156.0
+mouse_filter = 2
+color = Color(1, 0.416, 0.102, 1)
+
+[node name="FinalCore" type="ColorRect" parent="Geometry/PogoEndDeck"]
+offset_left = 57.0
+offset_top = -175.0
+offset_right = 67.0
+offset_bottom = -160.0
+mouse_filter = 2
+color = Color(1, 0.85, 0.52, 1)
+
+[node name="CombatTargets" type="Node2D" parent="."]
+
+[node name="TrainingDummy" parent="CombatTargets" instance=ExtResource("3_dummy")]
+position = Vector2(360, 600)
+
+[node name="PogoPedestal1" type="ColorRect" parent="CombatTargets"]
+offset_left = 3948.0
+offset_top = 540.0
+offset_right = 3972.0
+offset_bottom = 600.0
+mouse_filter = 2
+color = Color(0.145, 0.14, 0.16, 1)
+
+[node name="PogoSpike1" parent="CombatTargets" instance=ExtResource("4_spike")]
+position = Vector2(3960, 540)
+
+[node name="PogoPedestal2" type="ColorRect" parent="CombatTargets"]
+offset_left = 4108.0
+offset_top = 540.0
+offset_right = 4132.0
+offset_bottom = 600.0
+mouse_filter = 2
+color = Color(0.145, 0.14, 0.16, 1)
+
+[node name="PogoSpike2" parent="CombatTargets" instance=ExtResource("4_spike")]
+position = Vector2(4120, 540)
+
+[node name="PogoPedestal3" type="ColorRect" parent="CombatTargets"]
+offset_left = 4268.0
+offset_top = 540.0
+offset_right = 4292.0
+offset_bottom = 600.0
+mouse_filter = 2
+color = Color(0.145, 0.14, 0.16, 1)
+
+[node name="PogoSpike3" parent="CombatTargets" instance=ExtResource("4_spike")]
+position = Vector2(4280, 540)
+
+[node name="PogoPedestal4" type="ColorRect" parent="CombatTargets"]
+offset_left = 4428.0
+offset_top = 540.0
+offset_right = 4452.0
+offset_bottom = 600.0
+mouse_filter = 2
+color = Color(0.145, 0.14, 0.16, 1)
+
+[node name="PogoSpike4" parent="CombatTargets" instance=ExtResource("4_spike")]
+position = Vector2(4440, 540)
+
 [node name="Markers" type="Node2D" parent="."]
 
 [node name="LabelSpawn" type="Label" parent="Markers"]
@@ -733,6 +841,22 @@ offset_right = 3510.0
 offset_bottom = 434.0
 modulate = Color(1, 0.55, 0.25, 0.8)
 text = "DASH CHASM (310px)"
+
+[node name="LabelDummy" type="Label" parent="Markers"]
+offset_left = 294.0
+offset_top = 508.0
+offset_right = 434.0
+offset_bottom = 534.0
+modulate = Color(1, 0.55, 0.25, 0.78)
+text = "TRAINING DUMMY"
+
+[node name="LabelPogoPit" type="Label" parent="Markers"]
+offset_left = 4135.0
+offset_top = 406.0
+offset_right = 4275.0
+offset_bottom = 432.0
+modulate = Color(1, 0.55, 0.25, 0.8)
+text = "POGO PIT (4x)"
 
 [node name="Player" parent="." instance=ExtResource("1_player")]
 position = Vector2(220, 600)

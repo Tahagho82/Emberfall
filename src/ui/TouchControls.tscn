@@ -1,15 +1,18 @@
-[gd_scene load_steps=5 format=3]
+[gd_scene load_steps=6 format=3]
 
 [ext_resource type="Script" path="res://src/ui/TouchControls.gd" id="1_touch"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_dir"]
-size = Vector2(116, 116)
+size = Vector2(92, 92)
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_jump"]
-radius = 68.0
+radius = 62.0
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_attack"]
+radius = 58.0
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_dash"]
-radius = 58.0
+radius = 50.0
 
 [node name="TouchControls" type="CanvasLayer"]
 layer = 10
@@ -29,64 +32,116 @@ layout_mode = 1
 anchors_preset = 2
 anchor_top = 1.0
 anchor_bottom = 1.0
-offset_left = 44.0
-offset_top = -172.0
-offset_right = 304.0
-offset_bottom = -36.0
+offset_left = 36.0
+offset_top = -310.0
+offset_right = 332.0
+offset_bottom = -26.0
 grow_vertical = 0
 mouse_filter = 2
 
+[node name="LookUpButton" type="TouchScreenButton" parent="Root/BottomLeft"]
+position = Vector2(148, 56)
+shape = SubResource("RectangleShape2D_dir")
+passby_press = true
+action = "look_up"
+
+[node name="Border" type="ColorRect" parent="Root/BottomLeft/LookUpButton"]
+offset_left = -43.0
+offset_top = -43.0
+offset_right = 43.0
+offset_bottom = 43.0
+mouse_filter = 2
+color = Color(0.45, 0.43, 0.48, 0.9)
+
+[node name="Fill" type="ColorRect" parent="Root/BottomLeft/LookUpButton"]
+offset_left = -39.0
+offset_top = -39.0
+offset_right = 39.0
+offset_bottom = 39.0
+mouse_filter = 2
+color = Color(0.11, 0.1, 0.12, 0.85)
+
+[node name="Arrow" type="Polygon2D" parent="Root/BottomLeft/LookUpButton"]
+color = Color(0.86, 0.83, 0.8, 0.95)
+polygon = PackedVector2Array(0, -18, 18, 12, -18, 12)
+
+[node name="LookDownButton" type="TouchScreenButton" parent="Root/BottomLeft"]
+position = Vector2(148, 232)
+shape = SubResource("RectangleShape2D_dir")
+passby_press = true
+action = "look_down"
+
+[node name="Border" type="ColorRect" parent="Root/BottomLeft/LookDownButton"]
+offset_left = -43.0
+offset_top = -43.0
+offset_right = 43.0
+offset_bottom = 43.0
+mouse_filter = 2
+color = Color(0.45, 0.43, 0.48, 0.9)
+
+[node name="Fill" type="ColorRect" parent="Root/BottomLeft/LookDownButton"]
+offset_left = -39.0
+offset_top = -39.0
+offset_right = 39.0
+offset_bottom = 39.0
+mouse_filter = 2
+color = Color(0.11, 0.1, 0.12, 0.85)
+
+[node name="Arrow" type="Polygon2D" parent="Root/BottomLeft/LookDownButton"]
+color = Color(0.86, 0.83, 0.8, 0.95)
+polygon = PackedVector2Array(0, 18, 18, -12, -18, -12)
+
 [node name="MoveLeftButton" type="TouchScreenButton" parent="Root/BottomLeft"]
-position = Vector2(58, 68)
+position = Vector2(56, 144)
 shape = SubResource("RectangleShape2D_dir")
 passby_press = true
 action = "move_left"
 
 [node name="Border" type="ColorRect" parent="Root/BottomLeft/MoveLeftButton"]
-offset_left = -56.0
-offset_top = -56.0
-offset_right = 56.0
-offset_bottom = 56.0
+offset_left = -43.0
+offset_top = -43.0
+offset_right = 43.0
+offset_bottom = 43.0
 mouse_filter = 2
 color = Color(0.45, 0.43, 0.48, 0.9)
 
 [node name="Fill" type="ColorRect" parent="Root/BottomLeft/MoveLeftButton"]
-offset_left = -52.0
-offset_top = -52.0
-offset_right = 52.0
-offset_bottom = 52.0
+offset_left = -39.0
+offset_top = -39.0
+offset_right = 39.0
+offset_bottom = 39.0
 mouse_filter = 2
 color = Color(0.11, 0.1, 0.12, 0.85)
 
 [node name="Arrow" type="Polygon2D" parent="Root/BottomLeft/MoveLeftButton"]
 color = Color(0.86, 0.83, 0.8, 0.95)
-polygon = PackedVector2Array(-22, 0, 14, -22, 14, 22)
+polygon = PackedVector2Array(-18, 0, 12, -18, 12, 18)
 
 [node name="MoveRightButton" type="TouchScreenButton" parent="Root/BottomLeft"]
-position = Vector2(198, 68)
+position = Vector2(240, 144)
 shape = SubResource("RectangleShape2D_dir")
 passby_press = true
 action = "move_right"
 
 [node name="Border" type="ColorRect" parent="Root/BottomLeft/MoveRightButton"]
-offset_left = -56.0
-offset_top = -56.0
-offset_right = 56.0
-offset_bottom = 56.0
+offset_left = -43.0
+offset_top = -43.0
+offset_right = 43.0
+offset_bottom = 43.0
 mouse_filter = 2
 color = Color(0.45, 0.43, 0.48, 0.9)
 
 [node name="Fill" type="ColorRect" parent="Root/BottomLeft/MoveRightButton"]
-offset_left = -52.0
-offset_top = -52.0
-offset_right = 52.0
-offset_bottom = 52.0
+offset_left = -39.0
+offset_top = -39.0
+offset_right = 39.0
+offset_bottom = 39.0
 mouse_filter = 2
 color = Color(0.11, 0.1, 0.12, 0.85)
 
 [node name="Arrow" type="Polygon2D" parent="Root/BottomLeft/MoveRightButton"]
 color = Color(0.86, 0.83, 0.8, 0.95)
-polygon = PackedVector2Array(22, 0, -14, -22, -14, 22)
+polygon = PackedVector2Array(18, 0, -12, -18, -12, 18)
 
 [node name="BottomRight" type="Control" parent="Root"]
 layout_mode = 1
@@ -95,48 +150,65 @@ anchor_left = 1.0
 anchor_top = 1.0
 anchor_right = 1.0
 anchor_bottom = 1.0
-offset_left = -356.0
-offset_top = -188.0
-offset_right = -40.0
-offset_bottom = -32.0
+offset_left = -380.0
+offset_top = -270.0
+offset_right = -32.0
+offset_bottom = -28.0
 grow_horizontal = 0
 grow_vertical = 0
 mouse_filter = 2
 
+[node name="AttackButton" type="TouchScreenButton" parent="Root/BottomRight"]
+position = Vector2(144, 152)
+shape = SubResource("CircleShape2D_attack")
+action = "attack"
+
+[node name="OuterRing" type="Polygon2D" parent="Root/BottomRight/AttackButton"]
+color = Color(1, 0.416, 0.102, 0.95)
+polygon = PackedVector2Array(56, 0, 48.4974, 28, 28, 48.4974, 0, 56, -28, 48.4974, -48.4974, 28, -56, 0, -48.4974, -28, -28, -48.4974, 0, -56, 28, -48.4974, 48.4974, -28)
+
+[node name="InnerFill" type="Polygon2D" parent="Root/BottomRight/AttackButton"]
+color = Color(0.14, 0.11, 0.12, 0.9)
+polygon = PackedVector2Array(50, 0, 43.3013, 25, 25, 43.3013, 0, 50, -25, 43.3013, -43.3013, 25, -50, 0, -43.3013, -25, -25, -43.3013, 0, -50, 25, -43.3013, 43.3013, -25)
+
+[node name="Blade" type="Polygon2D" parent="Root/BottomRight/AttackButton"]
+color = Color(1, 0.84, 0.56, 0.98)
+polygon = PackedVector2Array(22, -22, 10, 6, -6, 10, -20, 22, -12, 2, 2, -12)
+
 [node name="DashButton" type="TouchScreenButton" parent="Root/BottomRight"]
-position = Vector2(88, 92)
+position = Vector2(232, 46)
 shape = SubResource("CircleShape2D_dash")
 action = "dash"
 
 [node name="OuterRing" type="Polygon2D" parent="Root/BottomRight/DashButton"]
 color = Color(0.86, 0.38, 0.14, 0.95)
-polygon = PackedVector2Array(56, 0, 48.4974, 28, 28, 48.4974, 0, 56, -28, 48.4974, -48.4974, 28, -56, 0, -48.4974, -28, -28, -48.4974, 0, -56, 28, -48.4974, 48.4974, -28)
+polygon = PackedVector2Array(48, 0, 41.5692, 24, 24, 41.5692, 0, 48, -24, 41.5692, -41.5692, 24, -48, 0, -41.5692, -24, -24, -41.5692, 0, -48, 24, -41.5692, 41.5692, -24)
 
 [node name="InnerFill" type="Polygon2D" parent="Root/BottomRight/DashButton"]
 color = Color(0.12, 0.105, 0.125, 0.88)
-polygon = PackedVector2Array(50, 0, 43.3013, 25, 25, 43.3013, 0, 50, -25, 43.3013, -43.3013, 25, -50, 0, -43.3013, -25, -25, -43.3013, 0, -50, 25, -43.3013, 43.3013, -25)
+polygon = PackedVector2Array(42, 0, 36.3731, 21, 21, 36.3731, 0, 42, -21, 36.3731, -36.3731, 21, -42, 0, -36.3731, -21, -21, -36.3731, 0, -42, 21, -36.3731, 36.3731, -21)
 
 [node name="ChevronBack" type="Polygon2D" parent="Root/BottomRight/DashButton"]
 color = Color(1, 0.55, 0.22, 0.72)
-polygon = PackedVector2Array(-4, 0, -20, -16, -20, -8, -12, 0, -20, 8, -20, 16)
+polygon = PackedVector2Array(-3, 0, -17, -14, -17, -7, -10, 0, -17, 7, -17, 14)
 
 [node name="ChevronFront" type="Polygon2D" parent="Root/BottomRight/DashButton"]
 color = Color(1, 0.65, 0.28, 0.98)
-polygon = PackedVector2Array(20, 0, 2, -16, 2, -8, 10, 0, 2, 8, 2, 16)
+polygon = PackedVector2Array(17, 0, 2, -14, 2, -7, 9, 0, 2, 7, 2, 14)
 
 [node name="JumpButton" type="TouchScreenButton" parent="Root/BottomRight"]
-position = Vector2(238, 78)
+position = Vector2(276, 166)
 shape = SubResource("CircleShape2D_jump")
 action = "jump"
 
 [node name="OuterRing" type="Polygon2D" parent="Root/BottomRight/JumpButton"]
 color = Color(1, 0.416, 0.102, 0.95)
-polygon = PackedVector2Array(66, 0, 57.1577, 33, 33, 57.1577, 0, 66, -33, 57.1577, -57.1577, 33, -66, 0, -57.1577, -33, -33, -57.1577, 0, -66, 33, -57.1577, 57.1577, -33)
+polygon = PackedVector2Array(60, 0, 51.9615, 30, 30, 51.9615, 0, 60, -30, 51.9615, -51.9615, 30, -60, 0, -51.9615, -30, -30, -51.9615, 0, -60, 30, -51.9615, 51.9615, -30)
 
 [node name="InnerFill" type="Polygon2D" parent="Root/BottomRight/JumpButton"]
 color = Color(0.12, 0.105, 0.125, 0.88)
-polygon = PackedVector2Array(60, 0, 51.9615, 30, 30, 51.9615, 0, 60, -30, 51.9615, -51.9615, 30, -60, 0, -51.9615, -30, -30, -51.9615, 0, -60, 30, -51.9615, 51.9615, -30)
+polygon = PackedVector2Array(54, 0, 46.7654, 27, 27, 46.7654, 0, 54, -27, 46.7654, -46.7654, 27, -54, 0, -46.7654, -27, -27, -46.7654, 0, -54, 27, -46.7654, 46.7654, -27)
 
 [node name="Chevron" type="Polygon2D" parent="Root/BottomRight/JumpButton"]
 color = Color(1, 0.55, 0.22, 0.95)
-polygon = PackedVector2Array(0, -24, 24, 14, 12, 14, 0, -5, -12, 14, -24, 14)
+polygon = PackedVector2Array(0, -22, 22, 13, 11, 13, 0, -4, -11, 13, -22, 13)

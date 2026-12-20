@@ -34,6 +34,17 @@ extends Node
 @export var wall_jump_lock_time: float = 0.12
 @export var wall_coyote_time: float = 0.10
 
+@export_group("Combat")
+@export var attack_damage: int = 1
+@export var attack_duration: float = 0.14
+@export var attack_cooldown: float = 0.24
+@export var pogo_bounce_velocity: float = -520.0
+@export var horizontal_recoil_velocity: float = 160.0
+@export var horizontal_recoil_time: float = 0.08
+@export var hitstop_duration: float = 0.055
+@export var camera_shake_intensity: float = 6.0
+@export var camera_shake_duration: float = 0.12
+
 @export_group("Camera")
 @export var camera_smoothing_speed: float = 8.0
 

@@ -15,15 +15,41 @@ var wall_coyote_timer: float = 0.0
 var wall_jump_lock_timer: float = 0.0
 var last_wall_normal_x: float = 0.0
 var dash_direction_override: int = 0
+var recoil_timer: float = 0.0
+
+var _shake_intensity: float = 0.0
+var _shake_duration: float = 0.0
+var _shake_timer: float = 0.0
+var _rng: RandomNumberGenerator = RandomNumberGenerator.new()
 
 @onready var visuals: Node2D = $Visuals
 @onready var camera: Camera2D = $Camera2D
+@onready var state_machine: StateMachine = $StateMachine
 
 
 func _ready() -> void:
+	_rng.randomize()
 	air_dashes_remaining = GameConfig.max_air_dashes
 	if camera != null:
 		camera.position_smoothing_speed = GameConfig.camera_smoothing_speed
+	GameJuice.camera_shake_requested.connect(_on_camera_shake_requested)
+
+
+func _process(delta: float) -> void:
+	if camera == null:
+		return
+
+	if _shake_timer > 0.0:
+		_shake_timer = maxf(0.0, _shake_timer - delta)
+		if _shake_duration > 0.0:
+			var ratio: float = _shake_timer / _shake_duration
+			var amplitude: float = _shake_intensity * ratio
+			camera.offset = Vector2(
+				_rng.randf_range(-amplitude, amplitude),
+				_rng.randf_range(-amplitude, amplitude)
+			)
+	elif camera.offset != Vector2.ZERO:
+		camera.offset = Vector2.ZERO
 
 
 func _physics_process(delta: float) -> void:
@@ -41,6 +67,9 @@ func _update_timers(delta: float) -> void:
 
 	if wall_jump_lock_timer > 0.0:
 		wall_jump_lock_timer = maxf(0.0, wall_jump_lock_timer - delta)
+
+	if recoil_timer > 0.0:
+		recoil_timer = maxf(0.0, recoil_timer - delta)
 
 	if is_on_floor():
 		coyote_timer = GameConfig.coyote_time
@@ -84,6 +113,32 @@ func can_dash() -> bool:
 	if is_on_floor():
 		return true
 	return air_dashes_remaining > 0
+
+
+func is_dashing() -> bool:
+	if state_machine == null or state_machine.current_state == null:
+		return false
+	return state_machine.current_state.name.to_lower() == "dash"
+
+
+func apply_pogo_bounce() -> void:
+	velocity.y = GameConfig.pogo_bounce_velocity
+	reset_air_dashes()
+	coyote_timer = 0.0
+	jump_buffer_timer = 0.0
+
+
+func apply_horizontal_recoil(direction_x: float) -> void:
+	velocity.x = direction_x * GameConfig.horizontal_recoil_velocity
+	recoil_timer = GameConfig.horizontal_recoil_time
+
+
+func _on_camera_shake_requested(intensity: float, duration: float) -> void:
+	if duration <= 0.0 or intensity <= 0.0:
+		return
+	_shake_intensity = maxf(_shake_intensity, intensity) if _shake_timer > 0.0 else intensity
+	_shake_duration = duration
+	_shake_timer = duration
 
 
 func reset_air_dashes() -> void:
@@ -146,6 +201,10 @@ func spawn_dash_ghost() -> void:
 
 
 func apply_horizontal_movement(delta: float, on_ground: bool) -> void:
+	if recoil_timer > 0.0:
+		velocity.x = move_toward(velocity.x, 0.0, GameConfig.air_friction * delta)
+		return
+
 	if not on_ground and wall_jump_lock_timer > 0.0:
 		return
 
