@@ -36,6 +36,7 @@ func enter() -> void:
 
 	player.spawn_dash_ghost()
 	_ghosts_spawned += 1
+	AudioManager.play_dash()
 
 
 func exit() -> void:

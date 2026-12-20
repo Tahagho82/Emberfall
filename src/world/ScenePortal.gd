@@ -17,4 +17,4 @@ func _on_body_entered(body: Node2D) -> void:
 		return
 	if body is Player:
 		_transitioning = true
-		get_tree().call_deferred("change_scene_to_file", target_scene_path)
+		SceneTransition.change_scene(target_scene_path)

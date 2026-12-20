@@ -15,6 +15,7 @@ func enter() -> void:
 		boss.visuals.visible = false
 
 	GameJuice.apply_hitstop(GameConfig.boss_defeat_hitstop)
+	AudioManager.play_boss_roar()
 	GameJuice.request_camera_shake(GameConfig.camera_shake_intensity * 2.2, 0.6)
 	boss.spawn_ember_burst(48, 360.0)
 	boss.boss_defeated.emit()

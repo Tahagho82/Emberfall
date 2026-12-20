@@ -88,6 +88,7 @@ func _start_attack() -> void:
 	if hitbox != null:
 		var knockback: Vector2 = _current_attack_direction * GameConfig.horizontal_recoil_velocity
 		hitbox.begin_swing(GameConfig.attack_damage, _current_attack_direction, knockback)
+	AudioManager.play_slash()
 
 
 func _end_attack() -> void:
@@ -115,9 +116,12 @@ func _on_hitbox_hit_confirmed(hurtbox: Hurtbox) -> void:
 
 	if _current_attack_direction == Vector2.DOWN and hurtbox != null and hurtbox.is_pogoable:
 		player.apply_pogo_bounce()
-	elif absf(_current_attack_direction.x) > 0.5 and not _recoil_applied_this_swing:
-		player.apply_horizontal_recoil(-signf(_current_attack_direction.x))
-		_recoil_applied_this_swing = true
+		AudioManager.play_pogo()
+	else:
+		AudioManager.play_hit()
+		if absf(_current_attack_direction.x) > 0.5 and not _recoil_applied_this_swing:
+			player.apply_horizontal_recoil(-signf(_current_attack_direction.x))
+			_recoil_applied_this_swing = true
 
 
 func _spawn_impact_sparks(world_pos: Vector2) -> void:

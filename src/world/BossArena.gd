@@ -184,6 +184,7 @@ func _run_respawn_sequence() -> void:
 
 
 func _on_rematch_pressed() -> void:
+	AudioManager.play_ui_click()
 	if victory_ui != null:
 		victory_ui.visible = false
 	clear_hazards()
@@ -196,4 +197,5 @@ func _on_rematch_pressed() -> void:
 
 
 func _on_back_pressed() -> void:
-	get_tree().call_deferred("change_scene_to_file", TEST_ARENA_PATH)
+	AudioManager.play_ui_click()
+	SceneTransition.change_scene(TEST_ARENA_PATH)

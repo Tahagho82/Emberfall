@@ -1,4 +1,4 @@
-[gd_scene load_steps=7 format=3]
+[gd_scene load_steps=8 format=3]
 
 [ext_resource type="Script" path="res://src/ui/TouchControls.gd" id="1_touch"]
 
@@ -16,6 +16,9 @@ radius = 48.0
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_heal"]
 radius = 48.0
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_pause"]
+size = Vector2(68, 68)
 
 [node name="TouchControls" type="CanvasLayer"]
 layer = 10
@@ -35,10 +38,10 @@ layout_mode = 1
 anchors_preset = 2
 anchor_top = 1.0
 anchor_bottom = 1.0
-offset_left = 36.0
-offset_top = -310.0
-offset_right = 332.0
-offset_bottom = -26.0
+offset_left = 48.0
+offset_top = -318.0
+offset_right = 344.0
+offset_bottom = -34.0
 grow_vertical = 0
 mouse_filter = 2
 
@@ -153,10 +156,10 @@ anchor_left = 1.0
 anchor_top = 1.0
 anchor_right = 1.0
 anchor_bottom = 1.0
-offset_left = -410.0
-offset_top = -290.0
-offset_right = -32.0
-offset_bottom = -28.0
+offset_left = -426.0
+offset_top = -298.0
+offset_right = -48.0
+offset_bottom = -36.0
 grow_horizontal = 0
 grow_vertical = 0
 mouse_filter = 2
@@ -244,3 +247,52 @@ polygon = PackedVector2Array(54, 0, 46.7654, 27, 27, 46.7654, 0, 54, -27, 46.765
 [node name="Chevron" type="Polygon2D" parent="Root/BottomRight/JumpButton"]
 color = Color(1, 0.55, 0.22, 0.95)
 polygon = PackedVector2Array(0, -22, 22, 13, 11, 13, 0, -4, -11, 13, -22, 13)
+
+[node name="TopRight" type="Control" parent="Root"]
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -124.0
+offset_top = 32.0
+offset_right = -48.0
+offset_bottom = 108.0
+grow_horizontal = 0
+mouse_filter = 2
+
+[node name="PauseButton" type="TouchScreenButton" parent="Root/TopRight"]
+position = Vector2(38, 38)
+shape = SubResource("RectangleShape2D_pause")
+action = "pause"
+
+[node name="Border" type="ColorRect" parent="Root/TopRight/PauseButton"]
+offset_left = -30.0
+offset_top = -30.0
+offset_right = 30.0
+offset_bottom = 30.0
+mouse_filter = 2
+color = Color(0.45, 0.43, 0.48, 0.88)
+
+[node name="Fill" type="ColorRect" parent="Root/TopRight/PauseButton"]
+offset_left = -26.0
+offset_top = -26.0
+offset_right = 26.0
+offset_bottom = 26.0
+mouse_filter = 2
+color = Color(0.11, 0.1, 0.12, 0.86)
+
+[node name="BarLeft" type="ColorRect" parent="Root/TopRight/PauseButton"]
+offset_left = -10.0
+offset_top = -12.0
+offset_right = -3.0
+offset_bottom = 12.0
+mouse_filter = 2
+color = Color(0.92, 0.86, 0.8, 0.95)
+
+[node name="BarRight" type="ColorRect" parent="Root/TopRight/PauseButton"]
+offset_left = 3.0
+offset_top = -12.0
+offset_right = 10.0
+offset_bottom = 12.0
+mouse_filter = 2
+color = Color(0.92, 0.86, 0.8, 0.95)

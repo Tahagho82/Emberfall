@@ -139,6 +139,7 @@ func perform_jump() -> void:
 	velocity.y = GameConfig.jump_velocity
 	coyote_timer = 0.0
 	jump_buffer_timer = 0.0
+	AudioManager.play_jump()
 
 
 func can_dash() -> bool:
@@ -201,6 +202,7 @@ func complete_heal() -> void:
 	current_ember = maxf(0.0, current_ember - GameConfig.heal_ember_cost)
 	ember_changed.emit(current_ember, GameConfig.max_ember)
 	health_component.heal(GameConfig.heal_amount)
+	AudioManager.play_heal()
 	if visuals != null:
 		visuals.modulate = Color(2.0, 1.35, 0.75, visuals.modulate.a)
 		var tween: Tween = create_tween()
@@ -270,6 +272,7 @@ func _on_hurtbox_damaged(hitbox: Hitbox) -> void:
 
 	last_damage_source_pos = hitbox.global_position
 	health_component.take_damage(hitbox.damage, last_damage_source_pos)
+	AudioManager.play_hurt()
 
 	if health_component.current_hp > 0 and state_machine != null:
 		state_machine.force_transition("Hurt")
@@ -341,6 +344,7 @@ func perform_wall_jump() -> void:
 	jump_buffer_timer = 0.0
 	coyote_timer = 0.0
 	reset_air_dashes()
+	AudioManager.play_jump()
 
 
 func is_pressing_toward_wall() -> bool:

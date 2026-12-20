@@ -15,6 +15,7 @@ func enter() -> void:
 	boss.set_combat_active(false, false)
 	boss.phase2_started.emit()
 	boss.spawn_ember_burst(36, 310.0)
+	AudioManager.play_boss_roar()
 	GameJuice.request_camera_shake(GameConfig.camera_shake_intensity * 1.9, 0.55)
 	if boss.weapon_pivot != null:
 		boss.weapon_pivot.rotation = -1.45
