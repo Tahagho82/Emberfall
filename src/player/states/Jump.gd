@@ -25,9 +25,14 @@ func physics_update(delta: float) -> void:
 		_jump_cut_applied = false
 		return
 
+	if player.has_buffered_jump() and player.can_double_jump():
+		player.perform_double_jump()
+		_jump_cut_applied = false
+		return
+
 	player.apply_horizontal_movement(delta, false)
 
-	if not _jump_cut_applied and player.velocity.y < 0.0 and not Input.is_action_pressed("jump"):
+	if not _jump_cut_applied and player.velocity.y < 0.0 and not Input.is_action_pressed("jump") and player._hover_timer <= 0.0:
 		player.velocity.y *= GameConfig.jump_cut_multiplier
 		_jump_cut_applied = true
 

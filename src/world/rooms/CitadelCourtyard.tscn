@@ -1,4 +1,4 @@
-[gd_scene load_steps=15 format=3]
+[gd_scene load_steps=16 format=3]
 
 [ext_resource type="Script" path="res://src/world/RoomBase.gd" id="1_room"]
 [ext_resource type="PackedScene" path="res://src/player/Player.tscn" id="2_player"]
@@ -25,6 +25,9 @@ size = Vector2(340, 36)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_step"]
 size = Vector2(140, 24)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_spire_ledge"]
+size = Vector2(220, 24)
 
 [node name="CitadelCourtyard" type="Node2D"]
 script = ExtResource("1_room")
@@ -231,6 +234,50 @@ offset_bottom = -8.0
 mouse_filter = 2
 color = Color(0.42, 0.4, 0.45, 1)
 
+[node name="SpireStep1" type="StaticBody2D" parent="Geometry"]
+position = Vector2(670, 336)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Geometry/SpireStep1"]
+shape = SubResource("RectangleShape2D_step")
+
+[node name="Body" type="ColorRect" parent="Geometry/SpireStep1"]
+offset_left = -70.0
+offset_top = -12.0
+offset_right = 70.0
+offset_bottom = 12.0
+mouse_filter = 2
+color = Color(0.145, 0.14, 0.16, 1)
+
+[node name="TopTrim" type="ColorRect" parent="Geometry/SpireStep1"]
+offset_left = -70.0
+offset_top = -12.0
+offset_right = 70.0
+offset_bottom = -8.0
+mouse_filter = 2
+color = Color(0.42, 0.4, 0.45, 1)
+
+[node name="SpireEntryLedge" type="StaticBody2D" parent="Geometry"]
+position = Vector2(900, 252)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Geometry/SpireEntryLedge"]
+shape = SubResource("RectangleShape2D_spire_ledge")
+
+[node name="Body" type="ColorRect" parent="Geometry/SpireEntryLedge"]
+offset_left = -110.0
+offset_top = -12.0
+offset_right = 110.0
+offset_bottom = 12.0
+mouse_filter = 2
+color = Color(0.145, 0.14, 0.16, 1)
+
+[node name="TopTrim" type="ColorRect" parent="Geometry/SpireEntryLedge"]
+offset_left = -110.0
+offset_top = -12.0
+offset_right = 110.0
+offset_bottom = -8.0
+mouse_filter = 2
+color = Color(1, 0.45, 0.12, 0.85)
+
 [node name="ShortcutGate" parent="." instance=ExtResource("6_gate")]
 position = Vector2(322, 320)
 flag_name = "courtyard_shortcut_open"
@@ -264,6 +311,11 @@ position = Vector2(1660, 600)
 spawn_id = "from_boss"
 facing_dir = -1
 
+[node name="FromSpire" parent="SpawnPoints" instance=ExtResource("4_spawn")]
+position = Vector2(980, 240)
+spawn_id = "from_spire"
+facing_dir = -1
+
 [node name="Checkpoints" type="Node2D" parent="."]
 
 [node name="StartBrazier" parent="Checkpoints" instance=ExtResource("3_cp")]
@@ -285,6 +337,11 @@ target_spawn_id = "from_courtyard_upper"
 [node name="ExitBoss" parent="Exits" instance=ExtResource("5_exit")]
 position = Vector2(1748, 600)
 target_scene = "res://src/world/BossArena.tscn"
+target_spawn_id = "from_courtyard"
+
+[node name="ExitSpire" parent="Exits" instance=ExtResource("5_exit")]
+position = Vector2(880, 240)
+target_scene = "res://src/world/rooms/AshenSpire.tscn"
 target_spawn_id = "from_courtyard"
 
 [node name="Markers" type="Node2D" parent="."]
@@ -313,6 +370,15 @@ offset_right = 1765.0
 offset_bottom = 494.0
 modulate = Color(1, 0.58, 0.26, 0.85)
 text = "WARDEN'S GATE ->"
+
+[node name="LabelSpire" type="Label" parent="Markers"]
+offset_left = 805.0
+offset_top = 104.0
+offset_right = 995.0
+offset_bottom = 132.0
+modulate = Color(1, 0.62, 0.28, 0.88)
+text = "^ ASHEN SPIRE"
+horizontal_alignment = 1
 
 [node name="Player" parent="." instance=ExtResource("2_player")]
 position = Vector2(900, 600)

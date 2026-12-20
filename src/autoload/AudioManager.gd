@@ -65,6 +65,22 @@ func play_ui_click() -> void:
 	_play_stream("ui_click", -9.0, 1.0)
 
 
+func play_double_jump() -> void:
+	_play_stream("double_jump", -6.0, _rng.randf_range(0.95, 1.05))
+
+
+func play_ember_blast() -> void:
+	_play_stream("ember_blast", -4.0, _rng.randf_range(0.94, 1.04))
+
+
+func play_wall_break() -> void:
+	_play_stream("wall_break", -3.0, _rng.randf_range(0.92, 1.02))
+
+
+func play_ability_unlock() -> void:
+	_play_stream("ability_unlock", -5.0, 1.0)
+
+
 func _build_player_pool() -> void:
 	for i: int in range(POOL_SIZE):
 		var player: AudioStreamPlayer = AudioStreamPlayer.new()
@@ -99,6 +115,10 @@ func _synthesize_all_streams() -> void:
 	_streams["heal"] = _make_heal_chime(0.38)
 	_streams["boss_roar"] = _make_boss_roar(0.65)
 	_streams["ui_click"] = _make_sweep(0.045, 660.0, 880.0, 0.32, 0.0)
+	_streams["double_jump"] = _make_sweep(0.15, 310.0, 640.0, 0.45, 0.12)
+	_streams["ember_blast"] = _make_noise_burst(0.24, 0.72, 0.55, 290.0, 85.0)
+	_streams["wall_break"] = _make_noise_burst(0.32, 0.8, 0.78, 120.0, 42.0)
+	_streams["ability_unlock"] = _make_unlock_fanfare(0.55)
 
 
 func _create_wav(samples: PackedByteArray) -> AudioStreamWAV:
@@ -228,5 +248,28 @@ func _make_boss_roar(duration: float) -> AudioStreamWAV:
 		last_noise = lerpf(last_noise, raw_noise, 0.2)
 		var env: float = minf(t * 6.0, 1.0) * pow(1.0 - t, 1.15)
 		_write_sample(bytes, i, (growl * 0.6 + last_noise * 0.4) * env * 0.72)
+
+	return _create_wav(bytes)
+
+
+func _make_unlock_fanfare(duration: float) -> AudioStreamWAV:
+	var count: int = maxi(1, int(duration * float(SAMPLE_RATE)))
+	var bytes: PackedByteArray = PackedByteArray()
+	bytes.resize(count * 2)
+	var phase: float = 0.0
+	var overtone: float = 0.0
+
+	for i: int in range(count):
+		var t: float = float(i) / float(count)
+		var freq: float = 330.0
+		if t > 0.62:
+			freq = 660.0
+		elif t > 0.3:
+			freq = 440.0
+		phase += TAU * freq / float(SAMPLE_RATE)
+		overtone += TAU * (freq * 1.5) / float(SAMPLE_RATE)
+		var env: float = minf(t * 14.0, 1.0) * pow(1.0 - t, 1.05)
+		var val: float = (sin(phase) * 0.65 + sin(overtone) * 0.35) * env * 0.52
+		_write_sample(bytes, i, val)
 
 	return _create_wav(bytes)

@@ -4,10 +4,13 @@ extends Node2D
 ## Independent 4-directional melee combat controller attached to Player.
 ## Supports running/jumping while slashing, pogo bounces, horizontal recoil, and impact feedback.
 
+const EMBER_BLAST_SCENE: PackedScene = preload("res://src/player/EmberBlast.tscn")
+
 var player: Player
 var _attack_active: bool = false
 var _attack_timer: float = 0.0
 var _attack_cooldown_timer: float = 0.0
+var _cast_cooldown_timer: float = 0.0
 var _current_attack_direction: Vector2 = Vector2.RIGHT
 var _recoil_applied_this_swing: bool = false
 
@@ -38,6 +41,12 @@ func _physics_process(delta: float) -> void:
 	if _attack_cooldown_timer > 0.0:
 		_attack_cooldown_timer = maxf(0.0, _attack_cooldown_timer - delta)
 
+	if _cast_cooldown_timer > 0.0:
+		_cast_cooldown_timer = maxf(0.0, _cast_cooldown_timer - delta)
+
+	if Input.is_action_just_pressed("cast") and _can_cast():
+		_cast_ember_blast()
+
 	if _attack_active:
 		if player.is_dashing() or player.is_hurt() or player.is_dead:
 			_end_attack()
@@ -64,6 +73,36 @@ func _can_attack() -> bool:
 		and not _attack_active
 		and _attack_cooldown_timer <= 0.0
 	)
+
+
+func _can_cast() -> bool:
+	return (
+		not player.is_dashing()
+		and not player.is_healing()
+		and not player.is_hurt()
+		and not player.is_dead
+		and _cast_cooldown_timer <= 0.0
+		and SaveManager.get_flag("ability_ember_blast")
+		and player.current_ember >= GameConfig.ember_blast_cost
+	)
+
+
+func _cast_ember_blast() -> void:
+	if not player.spend_ember(GameConfig.ember_blast_cost):
+		return
+	_cast_cooldown_timer = GameConfig.ember_blast_cooldown
+
+	var spawn_parent: Node = player.get_parent()
+	if spawn_parent != null:
+		var blast: EmberBlast = EMBER_BLAST_SCENE.instantiate() as EmberBlast
+		blast.global_position = player.global_position + Vector2(float(player.facing_direction) * 28.0, -24.0)
+		spawn_parent.add_child(blast)
+		blast.setup(float(player.facing_direction))
+
+	player.apply_ember_blast_recoil()
+	player.trigger_flash(Color(1.0, 0.58, 0.18, 1.0), 0.12)
+	GameJuice.request_camera_shake(GameConfig.camera_shake_intensity * 0.85, 0.12)
+	AudioManager.play_ember_blast()
 
 
 func _determine_attack_direction() -> Vector2:

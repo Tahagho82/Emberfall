@@ -26,6 +26,10 @@ func physics_update(delta: float) -> void:
 			player.perform_wall_jump()
 			transitioned.emit(self, "Jump")
 			return
+		if player.can_double_jump():
+			player.perform_double_jump()
+			transitioned.emit(self, "Jump")
+			return
 
 	player.apply_horizontal_movement(delta, false)
 	var gravity_strength: float = GameConfig.gravity_up if player.velocity.y < 0.0 else GameConfig.gravity_down

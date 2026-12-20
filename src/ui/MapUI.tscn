@@ -35,9 +35,9 @@ anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
 offset_left = -360.0
-offset_top = -150.0
+offset_top = -196.0
 offset_right = 360.0
-offset_bottom = 150.0
+offset_bottom = 196.0
 grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
@@ -60,13 +60,23 @@ theme_override_font_sizes/font_size = 20
 text = "CITADEL OF ASH — MAP"
 horizontal_alignment = 1
 
+[node name="LinkSpire" type="ColorRect" parent="Root/Panel"]
+visible = false
+layout_mode = 0
+offset_left = 357.0
+offset_top = 158.0
+offset_right = 363.0
+offset_bottom = 206.0
+mouse_filter = 2
+color = Color(0.65, 0.6, 0.68, 0.9)
+
 [node name="LinkCryptsLower" type="ColorRect" parent="Root/Panel"]
 visible = false
 layout_mode = 0
 offset_left = 226.0
-offset_top = 176.0
+offset_top = 270.0
 offset_right = 274.0
-offset_bottom = 182.0
+offset_bottom = 276.0
 mouse_filter = 2
 color = Color(0.65, 0.6, 0.68, 0.9)
 
@@ -74,9 +84,9 @@ color = Color(0.65, 0.6, 0.68, 0.9)
 visible = false
 layout_mode = 0
 offset_left = 226.0
-offset_top = 128.0
+offset_top = 222.0
 offset_right = 274.0
-offset_bottom = 134.0
+offset_bottom = 228.0
 mouse_filter = 2
 color = Color(1, 0.62, 0.25, 0.9)
 
@@ -84,19 +94,39 @@ color = Color(1, 0.62, 0.25, 0.9)
 visible = false
 layout_mode = 0
 offset_left = 446.0
-offset_top = 152.0
+offset_top = 246.0
 offset_right = 494.0
-offset_bottom = 158.0
+offset_bottom = 252.0
 mouse_filter = 2
 color = Color(0.65, 0.6, 0.68, 0.9)
+
+[node name="SpireBlock" type="ColorRect" parent="Root/Panel"]
+visible = false
+layout_mode = 0
+offset_left = 290.0
+offset_top = 72.0
+offset_right = 430.0
+offset_bottom = 158.0
+mouse_filter = 2
+color = Color(0.28, 0.26, 0.32, 0.9)
+
+[node name="Name" type="Label" parent="Root/Panel/SpireBlock"]
+layout_mode = 0
+offset_top = 30.0
+offset_right = 140.0
+offset_bottom = 56.0
+theme_override_colors/font_color = Color(0.95, 0.92, 0.88, 0.95)
+theme_override_font_sizes/font_size = 14
+text = "ASHEN SPIRE"
+horizontal_alignment = 1
 
 [node name="CryptsBlock" type="ColorRect" parent="Root/Panel"]
 visible = false
 layout_mode = 0
 offset_left = 54.0
-offset_top = 112.0
+offset_top = 206.0
 offset_right = 226.0
-offset_bottom = 198.0
+offset_bottom = 292.0
 mouse_filter = 2
 color = Color(0.28, 0.26, 0.32, 0.9)
 
@@ -114,9 +144,9 @@ horizontal_alignment = 1
 visible = false
 layout_mode = 0
 offset_left = 274.0
-offset_top = 112.0
+offset_top = 206.0
 offset_right = 446.0
-offset_bottom = 198.0
+offset_bottom = 292.0
 mouse_filter = 2
 color = Color(1, 0.48, 0.14, 0.96)
 
@@ -139,9 +169,9 @@ polygon = PackedVector2Array(0, -7, 7, 0, 0, 7, -7, 0)
 visible = false
 layout_mode = 0
 offset_left = 494.0
-offset_top = 112.0
+offset_top = 206.0
 offset_right = 666.0
-offset_bottom = 198.0
+offset_bottom = 292.0
 mouse_filter = 2
 color = Color(0.28, 0.26, 0.32, 0.9)
 
@@ -162,9 +192,9 @@ polygon = PackedVector2Array(0, -7, 7, 0, 0, 7, -7, 0)
 
 [node name="Hint" type="Label" parent="Root/Panel"]
 layout_mode = 0
-offset_top = 252.0
+offset_top = 342.0
 offset_right = 720.0
-offset_bottom = 280.0
+offset_bottom = 370.0
 theme_override_colors/font_color = Color(0.65, 0.62, 0.7, 0.8)
 theme_override_font_sizes/font_size = 13
 text = "ORANGE: CURRENT   |   GRAY: VISITED   |   DIAMOND: ASH BRAZIER   |   TAB / M TO CLOSE"

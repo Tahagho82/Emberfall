@@ -1,0 +1,67 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://src/world/objects/AbilityShrine.gd" id="1_shrine"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_shrine"]
+size = Vector2(72, 110)
+
+[node name="AbilityShrine" type="Area2D"]
+collision_layer = 0
+collision_mask = 2
+monitorable = false
+script = ExtResource("1_shrine")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(0, -55)
+shape = SubResource("RectangleShape2D_shrine")
+
+[node name="Monolith" type="Node2D" parent="."]
+
+[node name="Base" type="ColorRect" parent="Monolith"]
+offset_left = -30.0
+offset_top = -14.0
+offset_right = 30.0
+mouse_filter = 2
+color = Color(0.18, 0.165, 0.205, 1)
+
+[node name="Pillar" type="Polygon2D" parent="Monolith"]
+color = Color(0.14, 0.125, 0.16, 1)
+polygon = PackedVector2Array(-20, -14, -14, -92, 0, -110, 14, -92, 20, -14)
+
+[node name="RuneStrip" type="ColorRect" parent="Monolith"]
+offset_left = -3.0
+offset_top = -84.0
+offset_right = 3.0
+offset_bottom = -18.0
+mouse_filter = 2
+color = Color(1, 0.42, 0.12, 0.65)
+
+[node name="Orb" type="Node2D" parent="."]
+position = Vector2(0, -72)
+
+[node name="Halo" type="Polygon2D" parent="Orb"]
+color = Color(1, 0.48, 0.14, 0.35)
+polygon = PackedVector2Array(0, -28, 28, 0, 0, 28, -28, 0)
+
+[node name="Diamond" type="Polygon2D" parent="Orb"]
+color = Color(1, 0.52, 0.14, 0.98)
+polygon = PackedVector2Array(0, -18, 15, 0, 0, 18, -15, 0)
+
+[node name="Core" type="Polygon2D" parent="Orb"]
+color = Color(1, 0.92, 0.68, 1)
+polygon = PackedVector2Array(0, -9, 7, 0, 0, 9, -7, 0)
+
+[node name="AuraParticles" type="CPUParticles2D" parent="."]
+position = Vector2(0, -70)
+amount = 12
+lifetime = 1.2
+emission_shape = 1
+emission_sphere_radius = 18.0
+direction = Vector2(0, -1)
+spread = 45.0
+gravity = Vector2(0, -24)
+initial_velocity_min = 12.0
+initial_velocity_max = 36.0
+scale_amount_min = 2.0
+scale_amount_max = 4.0
+color = Color(1, 0.66, 0.24, 0.9)

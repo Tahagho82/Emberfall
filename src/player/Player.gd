@@ -17,12 +17,14 @@ var coyote_timer: float = 0.0
 var jump_buffer_timer: float = 0.0
 var dash_cooldown_timer: float = 0.0
 var air_dashes_remaining: int = 0
+var air_jumps_remaining: int = 0
 var wall_coyote_timer: float = 0.0
 var wall_jump_lock_timer: float = 0.0
 var last_wall_normal_x: float = 0.0
 var dash_direction_override: int = 0
 var recoil_timer: float = 0.0
 var invulnerability_timer: float = 0.0
+var _hover_timer: float = 0.0
 
 var _dash_invulnerable: bool = false
 var _blink_timer: float = 0.0
@@ -48,6 +50,7 @@ func _ready() -> void:
 	add_to_group("player")
 	_rng.randomize()
 	air_dashes_remaining = GameConfig.max_air_dashes
+	air_jumps_remaining = GameConfig.max_air_jumps
 	if sprite != null:
 		if sprite.texture == null:
 			sprite.texture = ProceduralSprites.create_player_texture()
@@ -59,7 +62,7 @@ func _ready() -> void:
 	if heal_aura != null:
 		heal_aura.visible = false
 	if health_component != null:
-		health_component.max_hp = GameConfig.player_max_hp
+		health_component.max_hp = SaveManager.player_max_hp
 		health_component.reset_health()
 		health_component.died.connect(_on_died)
 	if hurtbox != null:
@@ -107,6 +110,9 @@ func _update_timers(delta: float) -> void:
 	if recoil_timer > 0.0:
 		recoil_timer = maxf(0.0, recoil_timer - delta)
 
+	if _hover_timer > 0.0:
+		_hover_timer = maxf(0.0, _hover_timer - delta)
+
 	if invulnerability_timer > 0.0:
 		invulnerability_timer = maxf(0.0, invulnerability_timer - delta)
 		_blink_timer += delta
@@ -121,6 +127,7 @@ func _update_timers(delta: float) -> void:
 		coyote_timer = GameConfig.coyote_time
 		wall_coyote_timer = 0.0
 		reset_air_dashes()
+		reset_air_jumps()
 	else:
 		if coyote_timer > 0.0:
 			coyote_timer = maxf(0.0, coyote_timer - delta)
@@ -131,6 +138,7 @@ func _update_timers(delta: float) -> void:
 				last_wall_normal_x = wall_normal_x
 			wall_coyote_timer = GameConfig.wall_coyote_time
 			reset_air_dashes()
+			reset_air_jumps()
 		elif wall_coyote_timer > 0.0:
 			wall_coyote_timer = maxf(0.0, wall_coyote_timer - delta)
 
@@ -256,13 +264,16 @@ func respawn_at(spawn_pos: Vector2) -> void:
 	wall_coyote_timer = 0.0
 	wall_jump_lock_timer = 0.0
 	recoil_timer = 0.0
+	_hover_timer = 0.0
 	dash_direction_override = 0
 	reset_air_dashes()
+	reset_air_jumps()
 
 	current_ember = 0.0
 	ember_changed.emit(current_ember, GameConfig.max_ember)
 
 	if health_component != null:
+		health_component.max_hp = SaveManager.player_max_hp
 		health_component.reset_health()
 	if hurtbox != null:
 		hurtbox.set_deferred("monitorable", true)
@@ -312,8 +323,71 @@ func _on_died() -> void:
 func apply_pogo_bounce() -> void:
 	velocity.y = GameConfig.pogo_bounce_velocity
 	reset_air_dashes()
+	reset_air_jumps()
 	coyote_timer = 0.0
 	jump_buffer_timer = 0.0
+
+
+func reset_air_jumps() -> void:
+	air_jumps_remaining = GameConfig.max_air_jumps
+
+
+func can_double_jump() -> bool:
+	return (
+		not is_on_floor()
+		and coyote_timer <= 0.0
+		and not can_wall_jump()
+		and SaveManager.get_flag("ability_double_jump")
+		and air_jumps_remaining > 0
+	)
+
+
+func perform_double_jump() -> void:
+	air_jumps_remaining = maxi(0, air_jumps_remaining - 1)
+	velocity.y = GameConfig.double_jump_velocity
+	jump_buffer_timer = 0.0
+	AudioManager.play_double_jump()
+	spawn_double_jump_wings()
+	play_anim("double_jump")
+
+
+func spawn_double_jump_wings() -> void:
+	var spawn_parent: Node = get_parent()
+	if spawn_parent == null:
+		return
+	var particles: CPUParticles2D = CPUParticles2D.new()
+	particles.global_position = global_position + Vector2(0.0, -4.0)
+	particles.one_shot = true
+	particles.explosiveness = 1.0
+	particles.amount = 16
+	particles.lifetime = 0.3
+	particles.direction = Vector2(0.0, 1.0)
+	particles.spread = 80.0
+	particles.initial_velocity_min = 70.0
+	particles.initial_velocity_max = 170.0
+	particles.gravity = Vector2(0.0, -60.0)
+	particles.scale_amount_min = 3.0
+	particles.scale_amount_max = 6.0
+	particles.color = Color(1.0, 0.62, 0.2, 0.95)
+	spawn_parent.add_child(particles)
+	particles.emitting = true
+	particles.finished.connect(particles.queue_free)
+
+
+func spend_ember(amount: float) -> bool:
+	if current_ember < amount:
+		return false
+	current_ember = maxf(0.0, current_ember - amount)
+	ember_changed.emit(current_ember, GameConfig.max_ember)
+	return true
+
+
+func apply_ember_blast_recoil() -> void:
+	velocity.x = -float(facing_direction) * GameConfig.ember_blast_recoil
+	recoil_timer = 0.09
+	if not is_on_floor():
+		velocity.y = 0.0
+		_hover_timer = GameConfig.ember_blast_hover_time
 
 
 func apply_horizontal_recoil(direction_x: float) -> void:
@@ -356,6 +430,7 @@ func perform_wall_jump() -> void:
 	jump_buffer_timer = 0.0
 	coyote_timer = 0.0
 	reset_air_dashes()
+	reset_air_jumps()
 	AudioManager.play_jump()
 
 
@@ -413,6 +488,9 @@ func apply_horizontal_movement(delta: float, on_ground: bool) -> void:
 
 
 func apply_gravity(delta: float, gravity_strength: float) -> void:
+	if _hover_timer > 0.0:
+		velocity.y = 0.0
+		return
 	velocity.y = minf(velocity.y + gravity_strength * delta, GameConfig.max_fall_speed)
 
 

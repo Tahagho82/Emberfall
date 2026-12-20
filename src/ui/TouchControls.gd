@@ -12,6 +12,7 @@ var _is_touch_device: bool = false
 @onready var move_right_button: TouchScreenButton = $Root/BottomLeft/MoveRightButton
 @onready var look_up_button: TouchScreenButton = $Root/BottomLeft/LookUpButton
 @onready var look_down_button: TouchScreenButton = $Root/BottomLeft/LookDownButton
+@onready var cast_button: TouchScreenButton = $Root/BottomRight/CastButton
 @onready var heal_button: TouchScreenButton = $Root/BottomRight/HealButton
 @onready var attack_button: TouchScreenButton = $Root/BottomRight/AttackButton
 @onready var dash_button: TouchScreenButton = $Root/BottomRight/DashButton
@@ -26,17 +27,30 @@ func _ready() -> void:
 	_bind_feedback(move_right_button)
 	_bind_feedback(look_up_button)
 	_bind_feedback(look_down_button)
+	_bind_feedback(cast_button)
 	_bind_feedback(heal_button)
 	_bind_feedback(attack_button)
 	_bind_feedback(dash_button)
 	_bind_feedback(jump_button)
 	_bind_feedback(map_button)
 	_bind_feedback(pause_button)
+	SaveManager.ability_unlocked.connect(_on_ability_unlocked)
+	_update_cast_visibility()
 	_update_visibility()
 
 
 func _process(_delta: float) -> void:
 	_update_visibility()
+	_update_cast_visibility()
+
+
+func _update_cast_visibility() -> void:
+	if cast_button != null:
+		cast_button.visible = SaveManager.get_flag("ability_ember_blast")
+
+
+func _on_ability_unlocked(_flag: String) -> void:
+	_update_cast_visibility()
 
 
 func _update_visibility() -> void:

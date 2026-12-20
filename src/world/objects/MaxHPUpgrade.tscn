@@ -1,0 +1,45 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://src/world/objects/MaxHPUpgrade.gd" id="1_hpup"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_vessel"]
+radius = 26.0
+
+[node name="MaxHPUpgrade" type="Area2D"]
+collision_layer = 0
+collision_mask = 2
+monitorable = false
+script = ExtResource("1_hpup")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(0, -30)
+shape = SubResource("CircleShape2D_vessel")
+
+[node name="Visuals" type="Node2D" parent="."]
+position = Vector2(0, -30)
+
+[node name="Halo" type="Polygon2D" parent="Visuals"]
+color = Color(1, 0.45, 0.14, 0.34)
+polygon = PackedVector2Array(0, -28, 24, -6, 16, 22, -16, 22, -24, -6)
+
+[node name="Vessel" type="Polygon2D" parent="Visuals"]
+color = Color(1, 0.42, 0.12, 0.98)
+polygon = PackedVector2Array(0, -20, 16, -2, 0, 20, -16, -2)
+
+[node name="Core" type="Polygon2D" parent="Visuals"]
+color = Color(1, 0.94, 0.72, 1)
+polygon = PackedVector2Array(0, -10, 8, -1, 0, 10, -8, -1)
+
+[node name="Particles" type="CPUParticles2D" parent="Visuals"]
+amount = 10
+lifetime = 1.1
+emission_shape = 1
+emission_sphere_radius = 14.0
+direction = Vector2(0, -1)
+spread = 35.0
+gravity = Vector2(0, -24)
+initial_velocity_min = 12.0
+initial_velocity_max = 32.0
+scale_amount_min = 2.0
+scale_amount_max = 4.0
+color = Color(1, 0.8, 0.42, 0.9)

@@ -9,6 +9,7 @@ signal hit_confirmed(hurtbox: Hurtbox)
 @export var damage: int = 1
 @export var active_on_ready: bool = false
 @export var is_continuous: bool = false
+@export var is_projectile: bool = false
 
 var knockback_vector: Vector2 = Vector2.ZERO
 var attack_direction: Vector2 = Vector2.RIGHT

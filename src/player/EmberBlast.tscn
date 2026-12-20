@@ -1,0 +1,58 @@
+[gd_scene load_steps=5 format=3]
+
+[ext_resource type="Script" path="res://src/player/EmberBlast.gd" id="1_blast"]
+[ext_resource type="Script" path="res://src/core/combat/Hitbox.gd" id="2_hitbox"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_world"]
+radius = 12.0
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_hitbox"]
+size = Vector2(44, 30)
+
+[node name="EmberBlast" type="Area2D"]
+collision_layer = 0
+collision_mask = 1
+monitorable = false
+script = ExtResource("1_blast")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("CircleShape2D_world")
+
+[node name="Visuals" type="Node2D" parent="."]
+
+[node name="Tail" type="Polygon2D" parent="Visuals"]
+color = Color(1, 0.36, 0.08, 0.78)
+polygon = PackedVector2Array(-34, 0, -6, -12, 16, 0, -6, 12)
+
+[node name="OuterComet" type="Polygon2D" parent="Visuals"]
+color = Color(1, 0.5, 0.14, 0.96)
+polygon = PackedVector2Array(-18, -11, 20, -6, 26, 0, 20, 6, -18, 11, -10, 0)
+
+[node name="Core" type="Polygon2D" parent="Visuals"]
+color = Color(1, 0.94, 0.72, 1)
+polygon = PackedVector2Array(-8, -5, 14, -3, 18, 0, 14, 3, -8, 5)
+
+[node name="Trail" type="CPUParticles2D" parent="Visuals"]
+position = Vector2(-10, 0)
+amount = 14
+lifetime = 0.25
+direction = Vector2(-1, 0)
+spread = 28.0
+gravity = Vector2(0, -18)
+initial_velocity_min = 40.0
+initial_velocity_max = 95.0
+scale_amount_min = 2.0
+scale_amount_max = 5.0
+color = Color(1, 0.56, 0.16, 0.85)
+
+[node name="Hitbox" type="Area2D" parent="."]
+collision_layer = 4
+collision_mask = 16
+script = ExtResource("2_hitbox")
+damage = 3
+active_on_ready = true
+is_continuous = false
+is_projectile = true
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Hitbox"]
+shape = SubResource("RectangleShape2D_hitbox")

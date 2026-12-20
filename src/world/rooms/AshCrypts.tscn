@@ -1,4 +1,4 @@
-[gd_scene load_steps=23 format=3]
+[gd_scene load_steps=27 format=3]
 
 [ext_resource type="Script" path="res://src/world/RoomBase.gd" id="1_room"]
 [ext_resource type="PackedScene" path="res://src/player/Player.tscn" id="2_player"]
@@ -13,6 +13,8 @@
 [ext_resource type="PackedScene" path="res://src/ui/TouchControls.tscn" id="11_touch"]
 [ext_resource type="PackedScene" path="res://src/ui/PauseMenu.tscn" id="12_pause"]
 [ext_resource type="PackedScene" path="res://src/ui/MapUI.tscn" id="13_map"]
+[ext_resource type="PackedScene" path="res://src/world/objects/CrackedWall.tscn" id="14_wall"]
+[ext_resource type="PackedScene" path="res://src/world/objects/MaxHPUpgrade.tscn" id="15_hpup"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_floor"]
 size = Vector2(3320, 160)
@@ -40,6 +42,12 @@ size = Vector2(60, 200)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_gallery"]
 size = Vector2(420, 340)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_secret_step"]
+size = Vector2(120, 24)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_secret_floor"]
+size = Vector2(280, 32)
 
 [node name="AshCrypts" type="Node2D"]
 script = ExtResource("1_room")
@@ -342,6 +350,50 @@ offset_bottom = 170.0
 mouse_filter = 2
 color = Color(1, 0.416, 0.102, 0.85)
 
+[node name="SecretStep" type="StaticBody2D" parent="Geometry"]
+position = Vector2(500, 452)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Geometry/SecretStep"]
+shape = SubResource("RectangleShape2D_secret_step")
+
+[node name="Body" type="ColorRect" parent="Geometry/SecretStep"]
+offset_left = -60.0
+offset_top = -12.0
+offset_right = 60.0
+offset_bottom = 12.0
+mouse_filter = 2
+color = Color(0.145, 0.14, 0.16, 1)
+
+[node name="TopTrim" type="ColorRect" parent="Geometry/SecretStep"]
+offset_left = -60.0
+offset_top = -12.0
+offset_right = 60.0
+offset_bottom = -8.0
+mouse_filter = 2
+color = Color(1, 0.52, 0.16, 0.8)
+
+[node name="SecretAlcoveFloor" type="StaticBody2D" parent="Geometry"]
+position = Vector2(140, 276)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Geometry/SecretAlcoveFloor"]
+shape = SubResource("RectangleShape2D_secret_floor")
+
+[node name="Body" type="ColorRect" parent="Geometry/SecretAlcoveFloor"]
+offset_left = -140.0
+offset_top = -16.0
+offset_right = 140.0
+offset_bottom = 16.0
+mouse_filter = 2
+color = Color(0.135, 0.13, 0.15, 1)
+
+[node name="TopTrim" type="ColorRect" parent="Geometry/SecretAlcoveFloor"]
+offset_left = -140.0
+offset_top = -16.0
+offset_right = 140.0
+offset_bottom = -12.0
+mouse_filter = 2
+color = Color(1, 0.56, 0.2, 0.85)
+
 [node name="CombatTargets" type="Node2D" parent="."]
 
 [node name="PogoPedestal1" type="ColorRect" parent="CombatTargets"]
@@ -399,6 +451,15 @@ position = Vector2(2890, 260)
 [node name="ShortcutLever" parent="Objects" instance=ExtResource("5_lever")]
 position = Vector2(3010, 260)
 flag_name = "courtyard_shortcut_open"
+
+[node name="CryptsSecretWall" parent="Objects" instance=ExtResource("14_wall")]
+position = Vector2(258, 260)
+flag_name = "crypts_secret_wall_broken"
+wall_size = Vector2(44, 180)
+
+[node name="MaxHPUpgrade" parent="Objects" instance=ExtResource("15_hpup")]
+position = Vector2(120, 260)
+flag_name = "max_hp_upgrade_1_collected"
 
 [node name="SpawnPoints" type="Node2D" parent="."]
 

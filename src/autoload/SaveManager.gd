@@ -3,6 +3,7 @@ extends Node
 ## Persistent Metroidvania world state & JSON Save/Load manager (Windows & Android compatible).
 
 signal flag_changed(key: String, value: bool)
+signal ability_unlocked(ability_flag: String)
 
 const SAVE_PATH: String = "user://emberfall_save.json"
 const DEFAULT_CHECKPOINT_SCENE: String = "res://src/world/rooms/CitadelCourtyard.tscn"
@@ -35,6 +36,11 @@ func _init_defaults() -> void:
 		"courtyard_shortcut_open": false,
 		"ember_seal_collected": false,
 		"cinder_warden_defeated": false,
+		"ability_double_jump": false,
+		"ability_ember_blast": false,
+		"spire_cracked_wall_broken": false,
+		"crypts_secret_wall_broken": false,
+		"max_hp_upgrade_1_collected": false,
 	}
 	player_max_hp = GameConfig.player_max_hp
 	pending_spawn_id = ""
@@ -120,6 +126,8 @@ func set_flag(key: String, value: bool) -> void:
 	world_flags[key] = value
 	if prev != value:
 		flag_changed.emit(key, value)
+		if value and key.begins_with("ability_"):
+			ability_unlocked.emit(key)
 
 
 func get_flag(key: String) -> bool:

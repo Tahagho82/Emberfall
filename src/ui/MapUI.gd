@@ -1,12 +1,14 @@
 extends CanvasLayer
 
-## Minimalist fog-of-war map overlay displaying visited rooms, connections, checkpoints, and current room.
+## Minimalist fog-of-war map overlay displaying all 4 rooms, connections, checkpoints, and current room.
 
 var _is_open: bool = false
 
+@onready var spire_block: ColorRect = $Root/Panel/SpireBlock
 @onready var crypts_block: ColorRect = $Root/Panel/CryptsBlock
 @onready var courtyard_block: ColorRect = $Root/Panel/CourtyardBlock
 @onready var boss_block: ColorRect = $Root/Panel/BossBlock
+@onready var link_spire: ColorRect = $Root/Panel/LinkSpire
 @onready var link_crypts_lower: ColorRect = $Root/Panel/LinkCryptsLower
 @onready var link_crypts_upper: ColorRect = $Root/Panel/LinkCryptsUpper
 @onready var link_boss: ColorRect = $Root/Panel/LinkBoss
@@ -42,14 +44,18 @@ func _refresh_map() -> void:
 	if current_scene != null and current_scene is RoomBase:
 		current_room_id = (current_scene as RoomBase).room_id
 
+	var visited_spire: bool = SaveManager.visited_rooms.has("spire")
 	var visited_crypts: bool = SaveManager.visited_rooms.has("crypts")
 	var visited_courtyard: bool = SaveManager.visited_rooms.has("courtyard")
 	var visited_boss: bool = SaveManager.visited_rooms.has("boss_arena")
 
+	_style_room(spire_block, visited_spire, current_room_id == "spire")
 	_style_room(crypts_block, visited_crypts, current_room_id == "crypts")
 	_style_room(courtyard_block, visited_courtyard, current_room_id == "courtyard")
 	_style_room(boss_block, visited_boss, current_room_id == "boss_arena")
 
+	if link_spire != null:
+		link_spire.visible = visited_spire and visited_courtyard
 	if link_crypts_lower != null:
 		link_crypts_lower.visible = visited_crypts and visited_courtyard
 	if link_crypts_upper != null:

@@ -104,6 +104,17 @@ extends Node
 @export var boss_phase_shift_duration: float = 1.0
 @export var boss_defeat_hitstop: float = 0.25
 
+@export_group("Unlockable Abilities")
+@export var double_jump_velocity: float = -520.0
+@export var max_air_jumps: int = 1
+@export var ember_blast_cost: float = 33.0
+@export var ember_blast_speed: float = 760.0
+@export var ember_blast_damage: int = 3
+@export var ember_blast_cooldown: float = 0.45
+@export var ember_blast_recoil: float = 180.0
+@export var ember_blast_hover_time: float = 0.08
+@export var ember_blast_lifetime: float = 1.6
+
 @export_group("Camera")
 @export var camera_smoothing_speed: float = 8.0
 
