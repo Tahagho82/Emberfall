@@ -616,6 +616,36 @@ offset_bottom = -10.0
 mouse_filter = 2
 color = Color(1, 0.416, 0.102, 1)
 
+[node name="DashChasmRecover" type="StaticBody2D" parent="Geometry"]
+position = Vector2(3330, 532)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Geometry/DashChasmRecover"]
+shape = SubResource("RectangleShape2D_step")
+
+[node name="Body" type="ColorRect" parent="Geometry/DashChasmRecover"]
+offset_left = -50.0
+offset_top = -12.0
+offset_right = 50.0
+offset_bottom = 12.0
+mouse_filter = 2
+color = Color(0.145, 0.14, 0.16, 1)
+
+[node name="TopTrim" type="ColorRect" parent="Geometry/DashChasmRecover"]
+offset_left = -50.0
+offset_top = -12.0
+offset_right = 50.0
+offset_bottom = -8.0
+mouse_filter = 2
+color = Color(0.42, 0.4, 0.45, 1)
+
+[node name="EmberEdge" type="ColorRect" parent="Geometry/DashChasmRecover"]
+offset_left = -50.0
+offset_top = -12.0
+offset_right = -32.0
+offset_bottom = -8.0
+mouse_filter = 2
+color = Color(1, 0.416, 0.102, 0.9)
+
 [node name="DashLandDeck" type="StaticBody2D" parent="Geometry"]
 position = Vector2(3695, 520)
 
