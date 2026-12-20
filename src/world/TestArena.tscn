@@ -1,4 +1,4 @@
-[gd_scene load_steps=21 format=3]
+[gd_scene load_steps=22 format=3]
 
 [ext_resource type="Script" path="res://src/world/TestArena.gd" id="1_arena"]
 [ext_resource type="PackedScene" path="res://src/player/Player.tscn" id="2_player"]
@@ -7,6 +7,7 @@
 [ext_resource type="PackedScene" path="res://src/world/PogoSpike.tscn" id="5_spike"]
 [ext_resource type="PackedScene" path="res://src/ui/HUD.tscn" id="6_hud"]
 [ext_resource type="PackedScene" path="res://src/world/Checkpoint.tscn" id="7_checkpoint"]
+[ext_resource type="PackedScene" path="res://src/world/ScenePortal.tscn" id="8_portal"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_floor"]
 size = Vector2(5000, 160)
@@ -861,6 +862,18 @@ offset_right = 4275.0
 offset_bottom = 432.0
 modulate = Color(1, 0.55, 0.25, 0.8)
 text = "POGO PIT (4x)"
+
+[node name="LabelBossPortal" type="Label" parent="Markers"]
+offset_left = 4784.0
+offset_top = 298.0
+offset_right = 4932.0
+offset_bottom = 324.0
+modulate = Color(1, 0.62, 0.24, 0.9)
+text = "TO CITADEL GATE"
+
+[node name="BossPortal" parent="." instance=ExtResource("8_portal")]
+position = Vector2(4856, 440)
+target_scene_path = "res://src/world/BossArena.tscn"
 
 [node name="Checkpoints" type="Node2D" parent="."]
 

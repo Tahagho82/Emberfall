@@ -1,0 +1,182 @@
+[gd_scene load_steps=17 format=3]
+
+[ext_resource type="Script" path="res://src/bosses/CinderWarden.gd" id="1_boss"]
+[ext_resource type="Script" path="res://src/core/fsm/StateMachine.gd" id="2_sm"]
+[ext_resource type="Script" path="res://src/bosses/states/Dormant.gd" id="3_dormant"]
+[ext_resource type="Script" path="res://src/bosses/states/Intro.gd" id="4_intro"]
+[ext_resource type="Script" path="res://src/bosses/states/Decide.gd" id="5_decide"]
+[ext_resource type="Script" path="res://src/bosses/states/DashSlash.gd" id="6_dash"]
+[ext_resource type="Script" path="res://src/bosses/states/LeapSlam.gd" id="7_leap"]
+[ext_resource type="Script" path="res://src/bosses/states/EmberPillars.gd" id="8_pillars"]
+[ext_resource type="Script" path="res://src/bosses/states/PhaseShift.gd" id="9_phase2"]
+[ext_resource type="Script" path="res://src/bosses/states/Defeated.gd" id="10_defeated"]
+[ext_resource type="Script" path="res://src/core/combat/HealthComponent.gd" id="11_health"]
+[ext_resource type="Script" path="res://src/core/combat/Hitbox.gd" id="12_hitbox"]
+[ext_resource type="Script" path="res://src/core/combat/Hurtbox.gd" id="13_hurtbox"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_body"]
+size = Vector2(56, 108)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_hitbox"]
+size = Vector2(50, 96)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_hurtbox"]
+size = Vector2(66, 112)
+
+[node name="CinderWarden" type="CharacterBody2D"]
+collision_layer = 0
+collision_mask = 1
+script = ExtResource("1_boss")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(0, -54)
+shape = SubResource("RectangleShape2D_body")
+
+[node name="Visuals" type="Node2D" parent="."]
+
+[node name="Cape" type="Polygon2D" parent="Visuals"]
+color = Color(0.11, 0.095, 0.12, 1)
+polygon = PackedVector2Array(-26, -90, 20, -90, 12, -2, -38, 0)
+
+[node name="Torso" type="ColorRect" parent="Visuals"]
+offset_left = -26.0
+offset_top = -94.0
+offset_right = 26.0
+mouse_filter = 2
+color = Color(0.155, 0.145, 0.17, 1)
+
+[node name="PauldronLeft" type="ColorRect" parent="Visuals"]
+offset_left = -36.0
+offset_top = -92.0
+offset_right = -18.0
+offset_bottom = -64.0
+mouse_filter = 2
+color = Color(0.24, 0.225, 0.26, 1)
+
+[node name="PauldronRight" type="ColorRect" parent="Visuals"]
+offset_left = 18.0
+offset_top = -92.0
+offset_right = 36.0
+offset_bottom = -64.0
+mouse_filter = 2
+color = Color(0.24, 0.225, 0.26, 1)
+
+[node name="Helm" type="Polygon2D" parent="Visuals"]
+color = Color(0.19, 0.175, 0.205, 1)
+polygon = PackedVector2Array(-18, -94, -22, -124, -8, -112, 0, -132, 8, -112, 22, -124, 18, -94)
+
+[node name="Visor" type="ColorRect" parent="Visuals"]
+offset_left = 2.0
+offset_top = -108.0
+offset_right = 18.0
+offset_bottom = -100.0
+mouse_filter = 2
+color = Color(1, 0.38, 0.08, 1)
+
+[node name="VisorCore" type="ColorRect" parent="Visuals"]
+offset_left = 8.0
+offset_top = -106.0
+offset_right = 17.0
+offset_bottom = -102.0
+mouse_filter = 2
+color = Color(1, 0.85, 0.48, 1)
+
+[node name="CoreGlow" type="ColorRect" parent="Visuals"]
+offset_left = -10.0
+offset_top = -72.0
+offset_right = 10.0
+offset_bottom = -44.0
+mouse_filter = 2
+color = Color(1, 0.416, 0.102, 1)
+
+[node name="CoreInner" type="ColorRect" parent="Visuals"]
+offset_left = -5.0
+offset_top = -66.0
+offset_right = 5.0
+offset_bottom = -50.0
+mouse_filter = 2
+color = Color(1, 0.86, 0.52, 1)
+
+[node name="WeaponPivot" type="Node2D" parent="Visuals"]
+position = Vector2(18, -64)
+
+[node name="Hilt" type="ColorRect" parent="Visuals/WeaponPivot"]
+offset_left = -5.0
+offset_top = -22.0
+offset_right = 5.0
+offset_bottom = 6.0
+mouse_filter = 2
+color = Color(0.32, 0.29, 0.34, 1)
+
+[node name="Crossguard" type="ColorRect" parent="Visuals/WeaponPivot"]
+offset_left = -16.0
+offset_top = -26.0
+offset_right = 16.0
+offset_bottom = -20.0
+mouse_filter = 2
+color = Color(0.45, 0.4, 0.46, 1)
+
+[node name="Blade" type="Polygon2D" parent="Visuals/WeaponPivot"]
+color = Color(0.32, 0.3, 0.36, 1)
+polygon = PackedVector2Array(-8, -26, 8, -26, 6, -108, 0, -124, -6, -108)
+
+[node name="BladeEdge" type="Polygon2D" parent="Visuals/WeaponPivot"]
+color = Color(1, 0.45, 0.12, 0.95)
+polygon = PackedVector2Array(-3, -28, 3, -28, 2, -106, 0, -118, -2, -106)
+
+[node name="HealthComponent" type="Node" parent="."]
+script = ExtResource("11_health")
+max_hp = 28
+
+[node name="Hitbox" type="Area2D" parent="."]
+position = Vector2(0, -52)
+collision_layer = 32
+collision_mask = 8
+script = ExtResource("12_hitbox")
+damage = 1
+active_on_ready = false
+is_continuous = true
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Hitbox"]
+shape = SubResource("RectangleShape2D_hitbox")
+
+[node name="Hurtbox" type="Area2D" parent="."]
+position = Vector2(0, -56)
+collision_layer = 16
+collision_mask = 0
+monitoring = false
+monitorable = true
+script = ExtResource("13_hurtbox")
+is_pogoable = true
+grants_ember = true
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Hurtbox"]
+shape = SubResource("RectangleShape2D_hurtbox")
+
+[node name="StateMachine" type="Node" parent="." node_paths=PackedStringArray("initial_state")]
+script = ExtResource("2_sm")
+initial_state = NodePath("Dormant")
+
+[node name="Dormant" type="Node" parent="StateMachine"]
+script = ExtResource("3_dormant")
+
+[node name="Intro" type="Node" parent="StateMachine"]
+script = ExtResource("4_intro")
+
+[node name="Decide" type="Node" parent="StateMachine"]
+script = ExtResource("5_decide")
+
+[node name="DashSlash" type="Node" parent="StateMachine"]
+script = ExtResource("6_dash")
+
+[node name="LeapSlam" type="Node" parent="StateMachine"]
+script = ExtResource("7_leap")
+
+[node name="EmberPillars" type="Node" parent="StateMachine"]
+script = ExtResource("8_pillars")
+
+[node name="PhaseShift" type="Node" parent="StateMachine"]
+script = ExtResource("9_phase2")
+
+[node name="Defeated" type="Node" parent="StateMachine"]
+script = ExtResource("10_defeated")

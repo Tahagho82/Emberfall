@@ -1,0 +1,53 @@
+[gd_scene load_steps=4 format=3]
+
+[ext_resource type="Script" path="res://src/bosses/hazards/EmberPillar.gd" id="1_pillar"]
+[ext_resource type="Script" path="res://src/core/combat/Hitbox.gd" id="2_hitbox"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_pillar"]
+size = Vector2(46, 520)
+
+[node name="EmberPillar" type="Node2D"]
+script = ExtResource("1_pillar")
+
+[node name="WarningLine" type="ColorRect" parent="."]
+offset_left = -3.0
+offset_top = -520.0
+offset_right = 3.0
+mouse_filter = 2
+color = Color(1, 0.45, 0.12, 0.8)
+
+[node name="WarningBase" type="ColorRect" parent="."]
+offset_left = -28.0
+offset_top = -8.0
+offset_right = 28.0
+mouse_filter = 2
+color = Color(1, 0.55, 0.18, 0.95)
+
+[node name="PillarVisual" type="Node2D" parent="."]
+visible = false
+
+[node name="OuterColumn" type="ColorRect" parent="PillarVisual"]
+offset_left = -28.0
+offset_top = -520.0
+offset_right = 28.0
+mouse_filter = 2
+color = Color(1, 0.416, 0.102, 0.92)
+
+[node name="InnerCore" type="ColorRect" parent="PillarVisual"]
+offset_left = -12.0
+offset_top = -520.0
+offset_right = 12.0
+mouse_filter = 2
+color = Color(1, 0.9, 0.62, 0.98)
+
+[node name="Hitbox" type="Area2D" parent="."]
+position = Vector2(0, -260)
+collision_layer = 32
+collision_mask = 8
+script = ExtResource("2_hitbox")
+damage = 1
+active_on_ready = false
+is_continuous = true
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Hitbox"]
+shape = SubResource("RectangleShape2D_pillar")

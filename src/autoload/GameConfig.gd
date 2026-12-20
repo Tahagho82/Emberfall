@@ -79,6 +79,31 @@ extends Node
 @export var cinder_wisp_knockback_speed: float = 240.0
 @export var cinder_wisp_hurt_time: float = 0.18
 
+@export_group("Boss — The Cinder Warden")
+@export var boss_max_hp: int = 28
+@export var boss_phase2_hp_ratio: float = 0.5
+@export var boss_recover_time_p1: float = 0.95
+@export var boss_recover_time_p2: float = 0.65
+@export var boss_phase2_telegraph_scale: float = 0.85
+@export var boss_dash_telegraph: float = 0.45
+@export var boss_dash_speed: float = 720.0
+@export var boss_dash_duration: float = 0.55
+@export var boss_leap_telegraph: float = 0.40
+@export var boss_leap_duration: float = 0.55
+@export var boss_leap_height: float = 280.0
+@export var boss_slam_speed: float = 980.0
+@export var boss_shockwave_speed: float = 420.0
+@export var boss_shockwave_speed_p2: float = 520.0
+@export var boss_shockwave_lifetime: float = 2.0
+@export var boss_pillar_telegraph: float = 0.55
+@export var boss_pillar_active_duration: float = 0.38
+@export var boss_pillar_fade_duration: float = 0.25
+@export var boss_pillar_count_p1: int = 3
+@export var boss_pillar_count_p2: int = 4
+@export var boss_intro_duration: float = 1.0
+@export var boss_phase_shift_duration: float = 1.0
+@export var boss_defeat_hitstop: float = 0.25
+
 @export_group("Camera")
 @export var camera_smoothing_speed: float = 8.0
 

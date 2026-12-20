@@ -1,0 +1,60 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://src/world/ScenePortal.gd" id="1_portal"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_portal"]
+size = Vector2(54, 96)
+
+[node name="ScenePortal" type="Area2D"]
+collision_layer = 0
+collision_mask = 2
+monitorable = false
+script = ExtResource("1_portal")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(0, -48)
+shape = SubResource("RectangleShape2D_portal")
+
+[node name="FrameOuter" type="ColorRect" parent="."]
+offset_left = -36.0
+offset_top = -108.0
+offset_right = 36.0
+mouse_filter = 2
+color = Color(0.22, 0.2, 0.24, 1)
+
+[node name="GlowBorder" type="ColorRect" parent="."]
+offset_left = -28.0
+offset_top = -100.0
+offset_right = 28.0
+mouse_filter = 2
+color = Color(1, 0.416, 0.102, 0.85)
+
+[node name="Core" type="ColorRect" parent="."]
+offset_left = -22.0
+offset_top = -94.0
+offset_right = 22.0
+mouse_filter = 2
+color = Color(0.14, 0.08, 0.06, 0.96)
+
+[node name="InnerGlow" type="ColorRect" parent="."]
+offset_left = -14.0
+offset_top = -82.0
+offset_right = 14.0
+offset_bottom = -8.0
+mouse_filter = 2
+color = Color(1, 0.52, 0.16, 0.35)
+
+[node name="EmberParticles" type="CPUParticles2D" parent="."]
+position = Vector2(0, -48)
+amount = 10
+lifetime = 1.2
+emission_shape = 3
+emission_rect_extents = Vector2(18, 36)
+direction = Vector2(0, -1)
+spread = 15.0
+gravity = Vector2(0, -24)
+initial_velocity_min = 12.0
+initial_velocity_max = 30.0
+scale_amount_min = 2.0
+scale_amount_max = 4.0
+color = Color(1, 0.6, 0.2, 0.88)

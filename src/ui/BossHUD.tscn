@@ -1,0 +1,71 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://src/ui/BossHUD.gd" id="1_bosshud"]
+
+[node name="BossHUD" type="CanvasLayer"]
+layer = 6
+visible = false
+script = ExtResource("1_bosshud")
+
+[node name="Root" type="Control" parent="."]
+modulate = Color(1, 1, 1, 0)
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="Container" type="Control" parent="Root"]
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -260.0
+offset_top = -86.0
+offset_right = 260.0
+offset_bottom = -34.0
+grow_horizontal = 2
+grow_vertical = 0
+mouse_filter = 2
+
+[node name="TitleLabel" type="Label" parent="Root/Container"]
+layout_mode = 0
+offset_right = 520.0
+offset_bottom = 26.0
+theme_override_colors/font_color = Color(0.95, 0.88, 0.82, 0.95)
+theme_override_font_sizes/font_size = 18
+text = "THE CINDER WARDEN"
+horizontal_alignment = 1
+
+[node name="Bar" type="Control" parent="Root/Container"]
+layout_mode = 0
+offset_top = 30.0
+offset_right = 520.0
+offset_bottom = 48.0
+mouse_filter = 2
+
+[node name="Border" type="ColorRect" parent="Root/Container/Bar"]
+offset_right = 520.0
+offset_bottom = 18.0
+mouse_filter = 2
+color = Color(0.5, 0.44, 0.5, 0.9)
+
+[node name="Back" type="ColorRect" parent="Root/Container/Bar"]
+offset_left = 2.0
+offset_top = 2.0
+offset_right = 518.0
+offset_bottom = 16.0
+mouse_filter = 2
+color = Color(0.08, 0.075, 0.095, 0.95)
+
+[node name="Fill" type="ColorRect" parent="Root/Container/Bar"]
+offset_left = 2.0
+offset_top = 2.0
+offset_right = 518.0
+offset_bottom = 16.0
+mouse_filter = 2
+color = Color(1, 0.4, 0.1, 1)

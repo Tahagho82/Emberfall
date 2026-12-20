@@ -1,0 +1,309 @@
+[gd_scene load_steps=14 format=3]
+
+[ext_resource type="Script" path="res://src/world/BossArena.gd" id="1_arena"]
+[ext_resource type="PackedScene" path="res://src/player/Player.tscn" id="2_player"]
+[ext_resource type="PackedScene" path="res://src/bosses/CinderWarden.tscn" id="3_boss"]
+[ext_resource type="PackedScene" path="res://src/world/Checkpoint.tscn" id="4_cp"]
+[ext_resource type="PackedScene" path="res://src/ui/HUD.tscn" id="5_hud"]
+[ext_resource type="PackedScene" path="res://src/ui/BossHUD.tscn" id="6_bosshud"]
+[ext_resource type="PackedScene" path="res://src/ui/TouchControls.tscn" id="7_touch"]
+[ext_resource type="PackedScene" path="res://src/world/ScenePortal.tscn" id="8_portal"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_floor"]
+size = Vector2(1900, 160)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_wall"]
+size = Vector2(60, 720)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ceiling"]
+size = Vector2(1900, 60)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_gate"]
+size = Vector2(40, 480)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_trigger"]
+size = Vector2(80, 460)
+
+[node name="BossArena" type="Node2D"]
+script = ExtResource("1_arena")
+
+[node name="Background" type="Node2D" parent="."]
+z_index = -10
+
+[node name="Sky" type="ColorRect" parent="Background"]
+offset_left = -600.0
+offset_top = -400.0
+offset_right = 2400.0
+offset_bottom = 1100.0
+mouse_filter = 2
+color = Color(0.055, 0.05, 0.064, 1)
+
+[node name="CitadelArch1" type="ColorRect" parent="Background"]
+offset_left = 720.0
+offset_top = 120.0
+offset_right = 820.0
+offset_bottom = 600.0
+mouse_filter = 2
+color = Color(0.095, 0.088, 0.108, 1)
+
+[node name="CitadelArch2" type="ColorRect" parent="Background"]
+offset_left = 1070.0
+offset_top = 120.0
+offset_right = 1170.0
+offset_bottom = 600.0
+mouse_filter = 2
+color = Color(0.11, 0.092, 0.105, 1)
+
+[node name="CitadelArch3" type="ColorRect" parent="Background"]
+offset_left = 1420.0
+offset_top = 120.0
+offset_right = 1520.0
+offset_bottom = 600.0
+mouse_filter = 2
+color = Color(0.095, 0.088, 0.108, 1)
+
+[node name="EmberFloorGlow" type="ColorRect" parent="Background"]
+offset_left = 500.0
+offset_top = 564.0
+offset_right = 1740.0
+offset_bottom = 600.0
+mouse_filter = 2
+color = Color(0.45, 0.15, 0.04, 0.14)
+
+[node name="Geometry" type="Node2D" parent="."]
+
+[node name="Floor" type="StaticBody2D" parent="Geometry"]
+position = Vector2(890, 680)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Geometry/Floor"]
+shape = SubResource("RectangleShape2D_floor")
+
+[node name="Body" type="ColorRect" parent="Geometry/Floor"]
+offset_left = -950.0
+offset_top = -80.0
+offset_right = 950.0
+offset_bottom = 80.0
+mouse_filter = 2
+color = Color(0.11, 0.104, 0.12, 1)
+
+[node name="TopTrim" type="ColorRect" parent="Geometry/Floor"]
+offset_left = -950.0
+offset_top = -80.0
+offset_right = 950.0
+offset_bottom = -74.0
+mouse_filter = 2
+color = Color(0.36, 0.34, 0.39, 1)
+
+[node name="Ceiling" type="StaticBody2D" parent="Geometry"]
+position = Vector2(890, 90)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Geometry/Ceiling"]
+shape = SubResource("RectangleShape2D_ceiling")
+
+[node name="Body" type="ColorRect" parent="Geometry/Ceiling"]
+offset_left = -950.0
+offset_top = -30.0
+offset_right = 950.0
+offset_bottom = 30.0
+mouse_filter = 2
+color = Color(0.1, 0.095, 0.11, 1)
+
+[node name="BottomTrim" type="ColorRect" parent="Geometry/Ceiling"]
+offset_left = -950.0
+offset_top = 26.0
+offset_right = 950.0
+offset_bottom = 30.0
+mouse_filter = 2
+color = Color(0.32, 0.3, 0.35, 1)
+
+[node name="LeftWall" type="StaticBody2D" parent="Geometry"]
+position = Vector2(-30, 390)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Geometry/LeftWall"]
+shape = SubResource("RectangleShape2D_wall")
+
+[node name="Body" type="ColorRect" parent="Geometry/LeftWall"]
+offset_left = -30.0
+offset_top = -360.0
+offset_right = 30.0
+offset_bottom = 360.0
+mouse_filter = 2
+color = Color(0.11, 0.104, 0.12, 1)
+
+[node name="RightWall" type="StaticBody2D" parent="Geometry"]
+position = Vector2(1750, 390)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Geometry/RightWall"]
+shape = SubResource("RectangleShape2D_wall")
+
+[node name="Body" type="ColorRect" parent="Geometry/RightWall"]
+offset_left = -30.0
+offset_top = -360.0
+offset_right = 30.0
+offset_bottom = 360.0
+mouse_filter = 2
+color = Color(0.11, 0.104, 0.12, 1)
+
+[node name="InnerTrim" type="ColorRect" parent="Geometry/RightWall"]
+offset_left = -30.0
+offset_top = -360.0
+offset_right = -26.0
+offset_bottom = 360.0
+mouse_filter = 2
+color = Color(1, 0.416, 0.102, 0.85)
+
+[node name="EmberGate" type="StaticBody2D" parent="Geometry"]
+position = Vector2(500, 360)
+collision_layer = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Geometry/EmberGate"]
+shape = SubResource("RectangleShape2D_gate")
+
+[node name="Visuals" type="Node2D" parent="Geometry/EmberGate"]
+visible = false
+
+[node name="Body" type="ColorRect" parent="Geometry/EmberGate/Visuals"]
+offset_left = -20.0
+offset_top = -240.0
+offset_right = 20.0
+offset_bottom = 240.0
+mouse_filter = 2
+color = Color(0.2, 0.13, 0.12, 0.92)
+
+[node name="EmberBar" type="ColorRect" parent="Geometry/EmberGate/Visuals"]
+offset_left = -6.0
+offset_top = -240.0
+offset_right = 6.0
+offset_bottom = 240.0
+mouse_filter = 2
+color = Color(1, 0.45, 0.12, 0.95)
+
+[node name="WallTrimRight" type="ColorRect" parent="Geometry/EmberGate/Visuals"]
+offset_left = 16.0
+offset_top = -240.0
+offset_right = 20.0
+offset_bottom = 240.0
+mouse_filter = 2
+color = Color(1, 0.65, 0.25, 0.9)
+
+[node name="Markers" type="Node2D" parent="."]
+
+[node name="LabelSanctuary" type="Label" parent="Markers"]
+offset_left = 148.0
+offset_top = 470.0
+offset_right = 330.0
+offset_bottom = 496.0
+modulate = Color(0.7, 0.66, 0.72, 0.7)
+text = "CITADEL SANCTUARY"
+
+[node name="LabelArena" type="Label" parent="Markers"]
+offset_left = 548.0
+offset_top = 470.0
+offset_right = 700.0
+offset_bottom = 496.0
+modulate = Color(1, 0.55, 0.25, 0.78)
+text = "ENTER ->"
+
+[node name="ReturnPortal" parent="." instance=ExtResource("8_portal")]
+position = Vector2(56, 600)
+target_scene_path = "res://src/world/TestArena.tscn"
+
+[node name="AshBrazier" parent="." instance=ExtResource("4_cp")]
+position = Vector2(240, 600)
+
+[node name="ArenaTrigger" type="Area2D" parent="."]
+position = Vector2(620, 370)
+collision_layer = 0
+collision_mask = 2
+monitorable = false
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="ArenaTrigger"]
+shape = SubResource("RectangleShape2D_trigger")
+
+[node name="Hazards" type="Node2D" parent="."]
+
+[node name="CinderWarden" parent="." instance=ExtResource("3_boss")]
+position = Vector2(1440, 600)
+
+[node name="Player" parent="." instance=ExtResource("2_player")]
+position = Vector2(160, 600)
+
+[node name="HUD" parent="." instance=ExtResource("5_hud")]
+
+[node name="BossHUD" parent="." instance=ExtResource("6_bosshud")]
+
+[node name="TouchControls" parent="." instance=ExtResource("7_touch")]
+
+[node name="FadeOverlay" type="CanvasLayer" parent="."]
+layer = 20
+
+[node name="FadeRect" type="ColorRect" parent="FadeOverlay"]
+modulate = Color(1, 1, 1, 0)
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0.03, 0.025, 0.035, 1)
+
+[node name="VictoryUI" type="CanvasLayer" parent="."]
+layer = 18
+visible = false
+
+[node name="Root" type="Control" parent="VictoryUI"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="Panel" type="ColorRect" parent="VictoryUI/Root"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -220.0
+offset_top = -104.0
+offset_right = 220.0
+offset_bottom = 104.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.08, 0.072, 0.092, 0.92)
+
+[node name="Border" type="ColorRect" parent="VictoryUI/Root/Panel"]
+layout_mode = 0
+offset_right = 440.0
+offset_bottom = 4.0
+mouse_filter = 2
+color = Color(1, 0.45, 0.12, 0.95)
+
+[node name="Title" type="Label" parent="VictoryUI/Root/Panel"]
+layout_mode = 0
+offset_top = 26.0
+offset_right = 440.0
+offset_bottom = 68.0
+theme_override_colors/font_color = Color(1, 0.72, 0.34, 1)
+theme_override_font_sizes/font_size = 28
+text = "WARDEN EXTINGUISHED"
+horizontal_alignment = 1
+
+[node name="RematchButton" type="Button" parent="VictoryUI/Root/Panel"]
+layout_mode = 0
+offset_left = 54.0
+offset_top = 110.0
+offset_right = 204.0
+offset_bottom = 160.0
+text = "Rematch"
+
+[node name="BackButton" type="Button" parent="VictoryUI/Root/Panel"]
+layout_mode = 0
+offset_left = 236.0
+offset_top = 110.0
+offset_right = 386.0
+offset_bottom = 160.0
+text = "Back to Test Arena"
