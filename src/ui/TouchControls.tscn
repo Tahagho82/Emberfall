@@ -1,0 +1,142 @@
+[gd_scene load_steps=5 format=3]
+
+[ext_resource type="Script" path="res://src/ui/TouchControls.gd" id="1_touch"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_dir"]
+size = Vector2(116, 116)
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_jump"]
+radius = 68.0
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_dash"]
+radius = 58.0
+
+[node name="TouchControls" type="CanvasLayer"]
+layer = 10
+script = ExtResource("1_touch")
+
+[node name="Root" type="Control" parent="."]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="BottomLeft" type="Control" parent="Root"]
+layout_mode = 1
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = 44.0
+offset_top = -172.0
+offset_right = 304.0
+offset_bottom = -36.0
+grow_vertical = 0
+mouse_filter = 2
+
+[node name="MoveLeftButton" type="TouchScreenButton" parent="Root/BottomLeft"]
+position = Vector2(58, 68)
+shape = SubResource("RectangleShape2D_dir")
+passby_press = true
+action = "move_left"
+
+[node name="Border" type="ColorRect" parent="Root/BottomLeft/MoveLeftButton"]
+offset_left = -56.0
+offset_top = -56.0
+offset_right = 56.0
+offset_bottom = 56.0
+mouse_filter = 2
+color = Color(0.45, 0.43, 0.48, 0.9)
+
+[node name="Fill" type="ColorRect" parent="Root/BottomLeft/MoveLeftButton"]
+offset_left = -52.0
+offset_top = -52.0
+offset_right = 52.0
+offset_bottom = 52.0
+mouse_filter = 2
+color = Color(0.11, 0.1, 0.12, 0.85)
+
+[node name="Arrow" type="Polygon2D" parent="Root/BottomLeft/MoveLeftButton"]
+color = Color(0.86, 0.83, 0.8, 0.95)
+polygon = PackedVector2Array(-22, 0, 14, -22, 14, 22)
+
+[node name="MoveRightButton" type="TouchScreenButton" parent="Root/BottomLeft"]
+position = Vector2(198, 68)
+shape = SubResource("RectangleShape2D_dir")
+passby_press = true
+action = "move_right"
+
+[node name="Border" type="ColorRect" parent="Root/BottomLeft/MoveRightButton"]
+offset_left = -56.0
+offset_top = -56.0
+offset_right = 56.0
+offset_bottom = 56.0
+mouse_filter = 2
+color = Color(0.45, 0.43, 0.48, 0.9)
+
+[node name="Fill" type="ColorRect" parent="Root/BottomLeft/MoveRightButton"]
+offset_left = -52.0
+offset_top = -52.0
+offset_right = 52.0
+offset_bottom = 52.0
+mouse_filter = 2
+color = Color(0.11, 0.1, 0.12, 0.85)
+
+[node name="Arrow" type="Polygon2D" parent="Root/BottomLeft/MoveRightButton"]
+color = Color(0.86, 0.83, 0.8, 0.95)
+polygon = PackedVector2Array(22, 0, -14, -22, -14, 22)
+
+[node name="BottomRight" type="Control" parent="Root"]
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -356.0
+offset_top = -188.0
+offset_right = -40.0
+offset_bottom = -32.0
+grow_horizontal = 0
+grow_vertical = 0
+mouse_filter = 2
+
+[node name="DashButton" type="TouchScreenButton" parent="Root/BottomRight"]
+position = Vector2(88, 92)
+shape = SubResource("CircleShape2D_dash")
+action = "dash"
+
+[node name="OuterRing" type="Polygon2D" parent="Root/BottomRight/DashButton"]
+color = Color(0.86, 0.38, 0.14, 0.95)
+polygon = PackedVector2Array(56, 0, 48.4974, 28, 28, 48.4974, 0, 56, -28, 48.4974, -48.4974, 28, -56, 0, -48.4974, -28, -28, -48.4974, 0, -56, 28, -48.4974, 48.4974, -28)
+
+[node name="InnerFill" type="Polygon2D" parent="Root/BottomRight/DashButton"]
+color = Color(0.12, 0.105, 0.125, 0.88)
+polygon = PackedVector2Array(50, 0, 43.3013, 25, 25, 43.3013, 0, 50, -25, 43.3013, -43.3013, 25, -50, 0, -43.3013, -25, -25, -43.3013, 0, -50, 25, -43.3013, 43.3013, -25)
+
+[node name="ChevronBack" type="Polygon2D" parent="Root/BottomRight/DashButton"]
+color = Color(1, 0.55, 0.22, 0.72)
+polygon = PackedVector2Array(-4, 0, -20, -16, -20, -8, -12, 0, -20, 8, -20, 16)
+
+[node name="ChevronFront" type="Polygon2D" parent="Root/BottomRight/DashButton"]
+color = Color(1, 0.65, 0.28, 0.98)
+polygon = PackedVector2Array(20, 0, 2, -16, 2, -8, 10, 0, 2, 8, 2, 16)
+
+[node name="JumpButton" type="TouchScreenButton" parent="Root/BottomRight"]
+position = Vector2(238, 78)
+shape = SubResource("CircleShape2D_jump")
+action = "jump"
+
+[node name="OuterRing" type="Polygon2D" parent="Root/BottomRight/JumpButton"]
+color = Color(1, 0.416, 0.102, 0.95)
+polygon = PackedVector2Array(66, 0, 57.1577, 33, 33, 57.1577, 0, 66, -33, 57.1577, -57.1577, 33, -66, 0, -57.1577, -33, -33, -57.1577, 0, -66, 33, -57.1577, 57.1577, -33)
+
+[node name="InnerFill" type="Polygon2D" parent="Root/BottomRight/JumpButton"]
+color = Color(0.12, 0.105, 0.125, 0.88)
+polygon = PackedVector2Array(60, 0, 51.9615, 30, 30, 51.9615, 0, 60, -30, 51.9615, -51.9615, 30, -60, 0, -51.9615, -30, -30, -51.9615, 0, -60, 30, -51.9615, 51.9615, -30)
+
+[node name="Chevron" type="Polygon2D" parent="Root/BottomRight/JumpButton"]
+color = Color(1, 0.55, 0.22, 0.95)
+polygon = PackedVector2Array(0, -24, 24, 14, 12, 14, 0, -5, -12, 14, -24, 14)

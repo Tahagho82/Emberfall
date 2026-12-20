@@ -1,0 +1,76 @@
+[gd_scene load_steps=10 format=3]
+
+[ext_resource type="Script" path="res://src/player/Player.gd" id="1_player"]
+[ext_resource type="Script" path="res://src/core/fsm/StateMachine.gd" id="2_sm"]
+[ext_resource type="Script" path="res://src/player/states/Idle.gd" id="3_idle"]
+[ext_resource type="Script" path="res://src/player/states/Run.gd" id="4_run"]
+[ext_resource type="Script" path="res://src/player/states/Jump.gd" id="5_jump"]
+[ext_resource type="Script" path="res://src/player/states/Fall.gd" id="6_fall"]
+[ext_resource type="Script" path="res://src/player/states/DashState.gd" id="7_dash"]
+[ext_resource type="Script" path="res://src/player/states/WallSlideState.gd" id="8_wallslide"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_body"]
+size = Vector2(28, 48)
+
+[node name="Player" type="CharacterBody2D"]
+script = ExtResource("1_player")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(0, -24)
+shape = SubResource("RectangleShape2D_body")
+
+[node name="Visuals" type="Node2D" parent="."]
+
+[node name="Body" type="ColorRect" parent="Visuals"]
+offset_left = -14.0
+offset_top = -48.0
+offset_right = 14.0
+color = Color(0.165, 0.157, 0.18, 1)
+
+[node name="CloakTrim" type="ColorRect" parent="Visuals"]
+offset_left = -14.0
+offset_top = -48.0
+offset_right = 14.0
+offset_bottom = -32.0
+color = Color(0.275, 0.26, 0.3, 1)
+
+[node name="Visor" type="ColorRect" parent="Visuals"]
+offset_left = 4.0
+offset_top = -42.0
+offset_right = 15.0
+offset_bottom = -35.0
+color = Color(1, 0.416, 0.102, 1)
+
+[node name="VisorCore" type="ColorRect" parent="Visuals"]
+offset_left = 8.0
+offset_top = -40.0
+offset_right = 14.0
+offset_bottom = -37.0
+color = Color(1, 0.78, 0.42, 1)
+
+[node name="Camera2D" type="Camera2D" parent="."]
+position = Vector2(0, -64)
+position_smoothing_enabled = true
+position_smoothing_speed = 8.0
+
+[node name="StateMachine" type="Node" parent="." node_paths=PackedStringArray("initial_state")]
+script = ExtResource("2_sm")
+initial_state = NodePath("Idle")
+
+[node name="Idle" type="Node" parent="StateMachine"]
+script = ExtResource("3_idle")
+
+[node name="Run" type="Node" parent="StateMachine"]
+script = ExtResource("4_run")
+
+[node name="Jump" type="Node" parent="StateMachine"]
+script = ExtResource("5_jump")
+
+[node name="Fall" type="Node" parent="StateMachine"]
+script = ExtResource("6_fall")
+
+[node name="Dash" type="Node" parent="StateMachine"]
+script = ExtResource("7_dash")
+
+[node name="WallSlide" type="Node" parent="StateMachine"]
+script = ExtResource("8_wallslide")

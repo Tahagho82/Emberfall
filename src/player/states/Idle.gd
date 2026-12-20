@@ -1,0 +1,29 @@
+class_name PlayerIdleState
+extends PlayerState
+
+## Standing still on the ground.
+
+
+func physics_update(delta: float) -> void:
+	if player == null:
+		return
+
+	if Input.is_action_just_pressed("dash") and player.can_dash():
+		transitioned.emit(self, "Dash")
+		return
+
+	if player.has_buffered_jump() and player.can_jump():
+		player.perform_jump()
+		transitioned.emit(self, "Jump")
+		return
+
+	player.apply_horizontal_movement(delta, true)
+	player.apply_gravity(delta, GameConfig.gravity_down)
+	player.move_and_slide()
+
+	if not player.is_on_floor():
+		transitioned.emit(self, "Fall")
+		return
+
+	if absf(player.get_move_input()) > 0.0:
+		transitioned.emit(self, "Run")

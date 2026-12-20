@@ -1,0 +1,740 @@
+[gd_scene load_steps=15 format=3]
+
+[ext_resource type="PackedScene" path="res://src/player/Player.tscn" id="1_player"]
+[ext_resource type="PackedScene" path="res://src/ui/TouchControls.tscn" id="2_touch"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_floor"]
+size = Vector2(3900, 160)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_wall"]
+size = Vector2(60, 880)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_step"]
+size = Vector2(100, 24)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_plat160"]
+size = Vector2(160, 24)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_deck_l"]
+size = Vector2(160, 28)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_deck_r"]
+size = Vector2(200, 28)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ceiling"]
+size = Vector2(160, 30)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_overlook"]
+size = Vector2(240, 32)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_chimney_l"]
+size = Vector2(60, 310)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_chimney_r"]
+size = Vector2(60, 440)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_chimney_top"]
+size = Vector2(220, 32)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_dash_land"]
+size = Vector2(250, 160)
+
+[node name="TestArena" type="Node2D"]
+
+[node name="Background" type="Node2D" parent="."]
+z_index = -10
+
+[node name="Sky" type="ColorRect" parent="Background"]
+offset_left = -800.0
+offset_top = -600.0
+offset_right = 4700.0
+offset_bottom = 1200.0
+mouse_filter = 2
+color = Color(0.063, 0.059, 0.071, 1)
+
+[node name="DistantPillar1" type="ColorRect" parent="Background"]
+offset_left = 180.0
+offset_top = -180.0
+offset_right = 270.0
+offset_bottom = 600.0
+mouse_filter = 2
+color = Color(0.098, 0.094, 0.11, 1)
+
+[node name="DistantPillar2" type="ColorRect" parent="Background"]
+offset_left = 700.0
+offset_top = -220.0
+offset_right = 830.0
+offset_bottom = 600.0
+mouse_filter = 2
+color = Color(0.09, 0.086, 0.102, 1)
+
+[node name="DistantPillar3" type="ColorRect" parent="Background"]
+offset_left = 1310.0
+offset_top = -200.0
+offset_right = 1410.0
+offset_bottom = 600.0
+mouse_filter = 2
+color = Color(0.098, 0.094, 0.11, 1)
+
+[node name="DistantPillar4" type="ColorRect" parent="Background"]
+offset_left = 1960.0
+offset_top = -240.0
+offset_right = 2080.0
+offset_bottom = 600.0
+mouse_filter = 2
+color = Color(0.09, 0.086, 0.102, 1)
+
+[node name="DistantPillar5" type="ColorRect" parent="Background"]
+offset_left = 2380.0
+offset_top = -200.0
+offset_right = 2470.0
+offset_bottom = 600.0
+mouse_filter = 2
+color = Color(0.098, 0.094, 0.11, 1)
+
+[node name="EmberHorizonGlow" type="ColorRect" parent="Background"]
+offset_left = -800.0
+offset_top = 560.0
+offset_right = 4700.0
+offset_bottom = 600.0
+mouse_filter = 2
+color = Color(0.35, 0.13, 0.04, 0.12)
+
+[node name="Geometry" type="Node2D" parent="."]
+
+[node name="Floor" type="StaticBody2D" parent="Geometry"]
+position = Vector2(1950, 680)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Geometry/Floor"]
+shape = SubResource("RectangleShape2D_floor")
+
+[node name="Body" type="ColorRect" parent="Geometry/Floor"]
+offset_left = -1950.0
+offset_top = -80.0
+offset_right = 1950.0
+offset_bottom = 80.0
+mouse_filter = 2
+color = Color(0.11, 0.106, 0.122, 1)
+
+[node name="TopTrim" type="ColorRect" parent="Geometry/Floor"]
+offset_left = -1950.0
+offset_top = -80.0
+offset_right = 1950.0
+offset_bottom = -74.0
+mouse_filter = 2
+color = Color(0.34, 0.325, 0.365, 1)
+
+[node name="LeftWall" type="StaticBody2D" parent="Geometry"]
+position = Vector2(-30, 320)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Geometry/LeftWall"]
+shape = SubResource("RectangleShape2D_wall")
+
+[node name="Body" type="ColorRect" parent="Geometry/LeftWall"]
+offset_left = -30.0
+offset_top = -440.0
+offset_right = 30.0
+offset_bottom = 440.0
+mouse_filter = 2
+color = Color(0.11, 0.106, 0.122, 1)
+
+[node name="InnerTrim" type="ColorRect" parent="Geometry/LeftWall"]
+offset_left = 26.0
+offset_top = -440.0
+offset_right = 30.0
+offset_bottom = 440.0
+mouse_filter = 2
+color = Color(0.29, 0.278, 0.315, 1)
+
+[node name="RightWall" type="StaticBody2D" parent="Geometry"]
+position = Vector2(3930, 320)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Geometry/RightWall"]
+shape = SubResource("RectangleShape2D_wall")
+
+[node name="Body" type="ColorRect" parent="Geometry/RightWall"]
+offset_left = -30.0
+offset_top = -440.0
+offset_right = 30.0
+offset_bottom = 440.0
+mouse_filter = 2
+color = Color(0.11, 0.106, 0.122, 1)
+
+[node name="InnerTrim" type="ColorRect" parent="Geometry/RightWall"]
+offset_left = -30.0
+offset_top = -440.0
+offset_right = -26.0
+offset_bottom = 440.0
+mouse_filter = 2
+color = Color(0.29, 0.278, 0.315, 1)
+
+[node name="SpawnOverlook" type="StaticBody2D" parent="Geometry"]
+position = Vector2(110, 512)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Geometry/SpawnOverlook"]
+shape = SubResource("RectangleShape2D_step")
+
+[node name="Body" type="ColorRect" parent="Geometry/SpawnOverlook"]
+offset_left = -50.0
+offset_top = -12.0
+offset_right = 50.0
+offset_bottom = 12.0
+mouse_filter = 2
+color = Color(0.145, 0.14, 0.16, 1)
+
+[node name="TopTrim" type="ColorRect" parent="Geometry/SpawnOverlook"]
+offset_left = -50.0
+offset_top = -12.0
+offset_right = 50.0
+offset_bottom = -8.0
+mouse_filter = 2
+color = Color(0.42, 0.4, 0.45, 1)
+
+[node name="PlatformShortHop" type="StaticBody2D" parent="Geometry"]
+position = Vector2(500, 557)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Geometry/PlatformShortHop"]
+shape = SubResource("RectangleShape2D_plat160")
+
+[node name="Body" type="ColorRect" parent="Geometry/PlatformShortHop"]
+offset_left = -80.0
+offset_top = -12.0
+offset_right = 80.0
+offset_bottom = 12.0
+mouse_filter = 2
+color = Color(0.145, 0.14, 0.16, 1)
+
+[node name="TopTrim" type="ColorRect" parent="Geometry/PlatformShortHop"]
+offset_left = -80.0
+offset_top = -12.0
+offset_right = 80.0
+offset_bottom = -8.0
+mouse_filter = 2
+color = Color(0.42, 0.4, 0.45, 1)
+
+[node name="PlatformFullJump1" type="StaticBody2D" parent="Geometry"]
+position = Vector2(720, 457)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Geometry/PlatformFullJump1"]
+shape = SubResource("RectangleShape2D_plat160")
+
+[node name="Body" type="ColorRect" parent="Geometry/PlatformFullJump1"]
+offset_left = -80.0
+offset_top = -12.0
+offset_right = 80.0
+offset_bottom = 12.0
+mouse_filter = 2
+color = Color(0.145, 0.14, 0.16, 1)
+
+[node name="TopTrim" type="ColorRect" parent="Geometry/PlatformFullJump1"]
+offset_left = -80.0
+offset_top = -12.0
+offset_right = 80.0
+offset_bottom = -8.0
+mouse_filter = 2
+color = Color(0.42, 0.4, 0.45, 1)
+
+[node name="PlatformFullJump2" type="StaticBody2D" parent="Geometry"]
+position = Vector2(940, 362)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Geometry/PlatformFullJump2"]
+shape = SubResource("RectangleShape2D_plat160")
+
+[node name="Body" type="ColorRect" parent="Geometry/PlatformFullJump2"]
+offset_left = -80.0
+offset_top = -12.0
+offset_right = 80.0
+offset_bottom = 12.0
+mouse_filter = 2
+color = Color(0.145, 0.14, 0.16, 1)
+
+[node name="TopTrim" type="ColorRect" parent="Geometry/PlatformFullJump2"]
+offset_left = -80.0
+offset_top = -12.0
+offset_right = 80.0
+offset_bottom = -8.0
+mouse_filter = 2
+color = Color(0.42, 0.4, 0.45, 1)
+
+[node name="FloorStair" type="StaticBody2D" parent="Geometry"]
+position = Vector2(1010, 532)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Geometry/FloorStair"]
+shape = SubResource("RectangleShape2D_step")
+
+[node name="Body" type="ColorRect" parent="Geometry/FloorStair"]
+offset_left = -50.0
+offset_top = -12.0
+offset_right = 50.0
+offset_bottom = 12.0
+mouse_filter = 2
+color = Color(0.145, 0.14, 0.16, 1)
+
+[node name="TopTrim" type="ColorRect" parent="Geometry/FloorStair"]
+offset_left = -50.0
+offset_top = -12.0
+offset_right = 50.0
+offset_bottom = -8.0
+mouse_filter = 2
+color = Color(0.42, 0.4, 0.45, 1)
+
+[node name="CoyoteDeckLeft" type="StaticBody2D" parent="Geometry"]
+position = Vector2(1160, 454)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Geometry/CoyoteDeckLeft"]
+shape = SubResource("RectangleShape2D_deck_l")
+
+[node name="Body" type="ColorRect" parent="Geometry/CoyoteDeckLeft"]
+offset_left = -80.0
+offset_top = -14.0
+offset_right = 80.0
+offset_bottom = 14.0
+mouse_filter = 2
+color = Color(0.145, 0.14, 0.16, 1)
+
+[node name="TopTrim" type="ColorRect" parent="Geometry/CoyoteDeckLeft"]
+offset_left = -80.0
+offset_top = -14.0
+offset_right = 80.0
+offset_bottom = -10.0
+mouse_filter = 2
+color = Color(0.42, 0.4, 0.45, 1)
+
+[node name="EmberEdge" type="ColorRect" parent="Geometry/CoyoteDeckLeft"]
+offset_left = 60.0
+offset_top = -14.0
+offset_right = 80.0
+offset_bottom = -10.0
+mouse_filter = 2
+color = Color(1, 0.416, 0.102, 1)
+
+[node name="CoyoteDeckRight" type="StaticBody2D" parent="Geometry"]
+position = Vector2(1580, 454)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Geometry/CoyoteDeckRight"]
+shape = SubResource("RectangleShape2D_deck_r")
+
+[node name="Body" type="ColorRect" parent="Geometry/CoyoteDeckRight"]
+offset_left = -100.0
+offset_top = -14.0
+offset_right = 100.0
+offset_bottom = 14.0
+mouse_filter = 2
+color = Color(0.145, 0.14, 0.16, 1)
+
+[node name="TopTrim" type="ColorRect" parent="Geometry/CoyoteDeckRight"]
+offset_left = -100.0
+offset_top = -14.0
+offset_right = 100.0
+offset_bottom = -10.0
+mouse_filter = 2
+color = Color(0.42, 0.4, 0.45, 1)
+
+[node name="EmberEdge" type="ColorRect" parent="Geometry/CoyoteDeckRight"]
+offset_left = -100.0
+offset_top = -14.0
+offset_right = -80.0
+offset_bottom = -10.0
+mouse_filter = 2
+color = Color(1, 0.416, 0.102, 1)
+
+[node name="CeilingBeam" type="StaticBody2D" parent="Geometry"]
+position = Vector2(1580, 340)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Geometry/CeilingBeam"]
+shape = SubResource("RectangleShape2D_ceiling")
+
+[node name="Body" type="ColorRect" parent="Geometry/CeilingBeam"]
+offset_left = -80.0
+offset_top = -15.0
+offset_right = 80.0
+offset_bottom = 15.0
+mouse_filter = 2
+color = Color(0.13, 0.125, 0.145, 1)
+
+[node name="BottomTrim" type="ColorRect" parent="Geometry/CeilingBeam"]
+offset_left = -80.0
+offset_top = 11.0
+offset_right = 80.0
+offset_bottom = 15.0
+mouse_filter = 2
+color = Color(0.36, 0.34, 0.39, 1)
+
+[node name="BufferStep1" type="StaticBody2D" parent="Geometry"]
+position = Vector2(1810, 522)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Geometry/BufferStep1"]
+shape = SubResource("RectangleShape2D_step")
+
+[node name="Body" type="ColorRect" parent="Geometry/BufferStep1"]
+offset_left = -50.0
+offset_top = -12.0
+offset_right = 50.0
+offset_bottom = 12.0
+mouse_filter = 2
+color = Color(0.145, 0.14, 0.16, 1)
+
+[node name="TopTrim" type="ColorRect" parent="Geometry/BufferStep1"]
+offset_left = -50.0
+offset_top = -12.0
+offset_right = 50.0
+offset_bottom = -8.0
+mouse_filter = 2
+color = Color(0.42, 0.4, 0.45, 1)
+
+[node name="BufferStep2" type="StaticBody2D" parent="Geometry"]
+position = Vector2(1990, 522)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Geometry/BufferStep2"]
+shape = SubResource("RectangleShape2D_step")
+
+[node name="Body" type="ColorRect" parent="Geometry/BufferStep2"]
+offset_left = -50.0
+offset_top = -12.0
+offset_right = 50.0
+offset_bottom = 12.0
+mouse_filter = 2
+color = Color(0.145, 0.14, 0.16, 1)
+
+[node name="TopTrim" type="ColorRect" parent="Geometry/BufferStep2"]
+offset_left = -50.0
+offset_top = -12.0
+offset_right = 50.0
+offset_bottom = -8.0
+mouse_filter = 2
+color = Color(0.42, 0.4, 0.45, 1)
+
+[node name="BufferStep3" type="StaticBody2D" parent="Geometry"]
+position = Vector2(2170, 442)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Geometry/BufferStep3"]
+shape = SubResource("RectangleShape2D_step")
+
+[node name="Body" type="ColorRect" parent="Geometry/BufferStep3"]
+offset_left = -50.0
+offset_top = -12.0
+offset_right = 50.0
+offset_bottom = 12.0
+mouse_filter = 2
+color = Color(0.145, 0.14, 0.16, 1)
+
+[node name="TopTrim" type="ColorRect" parent="Geometry/BufferStep3"]
+offset_left = -50.0
+offset_top = -12.0
+offset_right = 50.0
+offset_bottom = -8.0
+mouse_filter = 2
+color = Color(0.42, 0.4, 0.45, 1)
+
+[node name="CitadelOverlook" type="StaticBody2D" parent="Geometry"]
+position = Vector2(2420, 446)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Geometry/CitadelOverlook"]
+shape = SubResource("RectangleShape2D_overlook")
+
+[node name="Body" type="ColorRect" parent="Geometry/CitadelOverlook"]
+offset_left = -120.0
+offset_top = -16.0
+offset_right = 120.0
+offset_bottom = 16.0
+mouse_filter = 2
+color = Color(0.145, 0.14, 0.16, 1)
+
+[node name="TopTrim" type="ColorRect" parent="Geometry/CitadelOverlook"]
+offset_left = -120.0
+offset_top = -16.0
+offset_right = 120.0
+offset_bottom = -12.0
+mouse_filter = 2
+color = Color(0.42, 0.4, 0.45, 1)
+
+[node name="EmberBeacon" type="ColorRect" parent="Geometry/CitadelOverlook"]
+offset_left = -10.0
+offset_top = -84.0
+offset_right = 10.0
+offset_bottom = -16.0
+mouse_filter = 2
+color = Color(0.22, 0.2, 0.24, 1)
+
+[node name="EmberFlame" type="ColorRect" parent="Geometry/CitadelOverlook"]
+offset_left = -8.0
+offset_top = -100.0
+offset_right = 8.0
+offset_bottom = -80.0
+mouse_filter = 2
+color = Color(1, 0.416, 0.102, 1)
+
+[node name="EmberCore" type="ColorRect" parent="Geometry/CitadelOverlook"]
+offset_left = -4.0
+offset_top = -95.0
+offset_right = 4.0
+offset_bottom = -84.0
+mouse_filter = 2
+color = Color(1, 0.78, 0.42, 1)
+
+[node name="ChimneyWallLeft" type="StaticBody2D" parent="Geometry"]
+position = Vector2(2750, 315)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Geometry/ChimneyWallLeft"]
+shape = SubResource("RectangleShape2D_chimney_l")
+
+[node name="Body" type="ColorRect" parent="Geometry/ChimneyWallLeft"]
+offset_left = -30.0
+offset_top = -155.0
+offset_right = 30.0
+offset_bottom = 155.0
+mouse_filter = 2
+color = Color(0.135, 0.13, 0.15, 1)
+
+[node name="InnerTrim" type="ColorRect" parent="Geometry/ChimneyWallLeft"]
+offset_left = 26.0
+offset_top = -155.0
+offset_right = 30.0
+offset_bottom = 155.0
+mouse_filter = 2
+color = Color(1, 0.416, 0.102, 0.85)
+
+[node name="TopTrim" type="ColorRect" parent="Geometry/ChimneyWallLeft"]
+offset_left = -30.0
+offset_top = -155.0
+offset_right = 30.0
+offset_bottom = -151.0
+mouse_filter = 2
+color = Color(0.42, 0.4, 0.45, 1)
+
+[node name="ChimneyWallRight" type="StaticBody2D" parent="Geometry"]
+position = Vector2(2950, 380)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Geometry/ChimneyWallRight"]
+shape = SubResource("RectangleShape2D_chimney_r")
+
+[node name="Body" type="ColorRect" parent="Geometry/ChimneyWallRight"]
+offset_left = -30.0
+offset_top = -220.0
+offset_right = 30.0
+offset_bottom = 220.0
+mouse_filter = 2
+color = Color(0.135, 0.13, 0.15, 1)
+
+[node name="InnerTrim" type="ColorRect" parent="Geometry/ChimneyWallRight"]
+offset_left = -30.0
+offset_top = -220.0
+offset_right = -26.0
+offset_bottom = 220.0
+mouse_filter = 2
+color = Color(1, 0.416, 0.102, 0.85)
+
+[node name="TopTrim" type="ColorRect" parent="Geometry/ChimneyWallRight"]
+offset_left = -30.0
+offset_top = -220.0
+offset_right = 30.0
+offset_bottom = -216.0
+mouse_filter = 2
+color = Color(0.42, 0.4, 0.45, 1)
+
+[node name="ChimneyTopLedge" type="StaticBody2D" parent="Geometry"]
+position = Vector2(3030, 176)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Geometry/ChimneyTopLedge"]
+shape = SubResource("RectangleShape2D_chimney_top")
+
+[node name="Body" type="ColorRect" parent="Geometry/ChimneyTopLedge"]
+offset_left = -110.0
+offset_top = -16.0
+offset_right = 110.0
+offset_bottom = 16.0
+mouse_filter = 2
+color = Color(0.145, 0.14, 0.16, 1)
+
+[node name="TopTrim" type="ColorRect" parent="Geometry/ChimneyTopLedge"]
+offset_left = -110.0
+offset_top = -16.0
+offset_right = 110.0
+offset_bottom = -12.0
+mouse_filter = 2
+color = Color(0.42, 0.4, 0.45, 1)
+
+[node name="DashFloorStair" type="StaticBody2D" parent="Geometry"]
+position = Vector2(3050, 532)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Geometry/DashFloorStair"]
+shape = SubResource("RectangleShape2D_step")
+
+[node name="Body" type="ColorRect" parent="Geometry/DashFloorStair"]
+offset_left = -50.0
+offset_top = -12.0
+offset_right = 50.0
+offset_bottom = 12.0
+mouse_filter = 2
+color = Color(0.145, 0.14, 0.16, 1)
+
+[node name="TopTrim" type="ColorRect" parent="Geometry/DashFloorStair"]
+offset_left = -50.0
+offset_top = -12.0
+offset_right = 50.0
+offset_bottom = -8.0
+mouse_filter = 2
+color = Color(0.42, 0.4, 0.45, 1)
+
+[node name="DashLaunchDeck" type="StaticBody2D" parent="Geometry"]
+position = Vector2(3180, 454)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Geometry/DashLaunchDeck"]
+shape = SubResource("RectangleShape2D_deck_l")
+
+[node name="Body" type="ColorRect" parent="Geometry/DashLaunchDeck"]
+offset_left = -80.0
+offset_top = -14.0
+offset_right = 80.0
+offset_bottom = 14.0
+mouse_filter = 2
+color = Color(0.145, 0.14, 0.16, 1)
+
+[node name="TopTrim" type="ColorRect" parent="Geometry/DashLaunchDeck"]
+offset_left = -80.0
+offset_top = -14.0
+offset_right = 80.0
+offset_bottom = -10.0
+mouse_filter = 2
+color = Color(0.42, 0.4, 0.45, 1)
+
+[node name="EmberEdge" type="ColorRect" parent="Geometry/DashLaunchDeck"]
+offset_left = 60.0
+offset_top = -14.0
+offset_right = 80.0
+offset_bottom = -10.0
+mouse_filter = 2
+color = Color(1, 0.416, 0.102, 1)
+
+[node name="DashLandDeck" type="StaticBody2D" parent="Geometry"]
+position = Vector2(3695, 520)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Geometry/DashLandDeck"]
+shape = SubResource("RectangleShape2D_dash_land")
+
+[node name="Body" type="ColorRect" parent="Geometry/DashLandDeck"]
+offset_left = -125.0
+offset_top = -80.0
+offset_right = 125.0
+offset_bottom = 80.0
+mouse_filter = 2
+color = Color(0.135, 0.13, 0.15, 1)
+
+[node name="TopTrim" type="ColorRect" parent="Geometry/DashLandDeck"]
+offset_left = -125.0
+offset_top = -80.0
+offset_right = 125.0
+offset_bottom = -76.0
+mouse_filter = 2
+color = Color(0.42, 0.4, 0.45, 1)
+
+[node name="EmberEdge" type="ColorRect" parent="Geometry/DashLandDeck"]
+offset_left = -125.0
+offset_top = -80.0
+offset_right = -105.0
+offset_bottom = -76.0
+mouse_filter = 2
+color = Color(1, 0.416, 0.102, 1)
+
+[node name="GoalBeacon" type="ColorRect" parent="Geometry/DashLandDeck"]
+offset_left = 35.0
+offset_top = -152.0
+offset_right = 55.0
+offset_bottom = -80.0
+mouse_filter = 2
+color = Color(0.22, 0.2, 0.24, 1)
+
+[node name="GoalFlame" type="ColorRect" parent="Geometry/DashLandDeck"]
+offset_left = 37.0
+offset_top = -170.0
+offset_right = 53.0
+offset_bottom = -148.0
+mouse_filter = 2
+color = Color(1, 0.416, 0.102, 1)
+
+[node name="GoalCore" type="ColorRect" parent="Geometry/DashLandDeck"]
+offset_left = 41.0
+offset_top = -164.0
+offset_right = 49.0
+offset_bottom = -152.0
+mouse_filter = 2
+color = Color(1, 0.78, 0.42, 1)
+
+[node name="Markers" type="Node2D" parent="."]
+
+[node name="LabelSpawn" type="Label" parent="Markers"]
+offset_left = 156.0
+offset_top = 480.0
+offset_right = 310.0
+offset_bottom = 506.0
+modulate = Color(0.62, 0.59, 0.65, 0.65)
+text = "EMBERFALL TEST ARENA"
+
+[node name="LabelShortHop" type="Label" parent="Markers"]
+offset_left = 456.0
+offset_top = 514.0
+offset_right = 560.0
+offset_bottom = 540.0
+modulate = Color(0.62, 0.59, 0.65, 0.65)
+text = "SHORT HOP"
+
+[node name="LabelFullJump" type="Label" parent="Markers"]
+offset_left = 678.0
+offset_top = 414.0
+offset_right = 780.0
+offset_bottom = 440.0
+modulate = Color(0.62, 0.59, 0.65, 0.65)
+text = "FULL JUMP"
+
+[node name="LabelCoyote" type="Label" parent="Markers"]
+offset_left = 1288.0
+offset_top = 412.0
+offset_right = 1440.0
+offset_bottom = 438.0
+modulate = Color(1, 0.55, 0.25, 0.75)
+text = "COYOTE GAP (240px)"
+
+[node name="LabelCeiling" type="Label" parent="Markers"]
+offset_left = 1528.0
+offset_top = 294.0
+offset_right = 1650.0
+offset_bottom = 320.0
+modulate = Color(0.62, 0.59, 0.65, 0.65)
+text = "LOW CEILING"
+
+[node name="LabelBuffer" type="Label" parent="Markers"]
+offset_left = 1918.0
+offset_top = 478.0
+offset_right = 2070.0
+offset_bottom = 504.0
+modulate = Color(0.62, 0.59, 0.65, 0.65)
+text = "BUFFER STEPS"
+
+[node name="LabelChimney" type="Label" parent="Markers"]
+offset_left = 2786.0
+offset_top = 528.0
+offset_right = 2916.0
+offset_bottom = 554.0
+modulate = Color(1, 0.55, 0.25, 0.78)
+text = "WALL CHIMNEY"
+
+[node name="LabelChimneyTop" type="Label" parent="Markers"]
+offset_left = 2978.0
+offset_top = 128.0
+offset_right = 3106.0
+offset_bottom = 154.0
+modulate = Color(0.62, 0.59, 0.65, 0.65)
+text = "CHIMNEY TOP"
+
+[node name="LabelDashChasm" type="Label" parent="Markers"]
+offset_left = 3330.0
+offset_top = 408.0
+offset_right = 3510.0
+offset_bottom = 434.0
+modulate = Color(1, 0.55, 0.25, 0.8)
+text = "DASH CHASM (310px)"
+
+[node name="Player" parent="." instance=ExtResource("1_player")]
+position = Vector2(220, 600)
+
+[node name="TouchControls" parent="." instance=ExtResource("2_touch")]
