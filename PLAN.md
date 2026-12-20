@@ -43,8 +43,15 @@
 - Implement 1 multi-pattern Boss using the FSM with 3 clearly telegraphed attack patterns.
 - Wire full death/respawn loop (player death -> respawn at checkpoint -> reset boss encounter cleanly).
 
-## Phase 6 — Polish, Audio Hooks & Export Checklist
-- Add signal-driven Audio Manager stub (`res://src/autoload/`) with SFX/music hooks for movement, combat, enemies, boss, and UI.
-- Tune game feel, camera bounds/lookahead, and particle/flash placeholders in the Citadel of Ash palette.
-- Verify Android touch layout ergonomics across wide/notched screens.
-- Complete Windows (`.exe`) and Android (`.apk` / `.aab`) export presets and verification checklist.
+## Phase 6 — Polish, Audio Hooks & Export Checklist *(Done)*
+- Signal-driven procedural `AudioManager` (`13` `AudioStreamWAV` SFX + mute toggle).
+- Smooth `SceneTransition`, `MainMenu`, `PauseMenu`, ambient ash particles, and Android safe margins.
+- `export_presets.cfg`, `icon.svg`, CLI build scripts (`scripts/`), and `EXPORT_GUIDE.md`.
+
+## Phase 7 — Metroidvania World, Interconnected Rooms & Save/Load *(Done)*
+- `SaveManager` JSON persistence (`user://emberfall_save.json`).
+- `CitadelCourtyard`, `AshCrypts`, updated `BossArena`, `ShortcutLever`/`ShortcutGate`, `EmberSealPickup`, and fog-of-war `MapUI`.
+
+## Phase 8 — Unlockable Abilities & Backtracking *(Done)*
+- Unlockable **Ember Blast** (`cast`) and **Cinder Wings** (Double Jump) via `AbilityShrine`s.
+- New vertical room `AshenSpire`, destructible `CrackedWall`s, secret `MaxHPUpgrade` in `AshCrypts`, 4-room `MapUI`, and dynamic `CastButton` on `TouchControls`.
