@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <defs>
+    <radialGradient id="emberGlow" cx="50%" cy="52%" r="42%">
+      <stop offset="0%" stop-color="#ff8c2e" stop-opacity="0.34"/>
+      <stop offset="60%" stop-color="#b83b0a" stop-opacity="0.12"/>
+      <stop offset="100%" stop-color="#111014" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="flameGrad" x1="50%" y1="0%" x2="50%" y2="100%">
+      <stop offset="0%" stop-color="#ffd580"/>
+      <stop offset="48%" stop-color="#ff6a1a"/>
+      <stop offset="100%" stop-color="#a62e08"/>
+    </linearGradient>
+    <linearGradient id="stoneGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#3c3944"/>
+      <stop offset="100%" stop-color="#1d1b22"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Deep charcoal background -->
+  <rect width="512" height="512" rx="92" fill="#111014"/>
+  <rect width="512" height="512" rx="92" fill="url(#emberGlow)"/>
+
+  <!-- Minimalist geometric dark-stone shield/diamond frame -->
+  <polygon points="256,48 432,166 376,392 256,464 136,392 80,166" fill="url(#stoneGrad)" stroke="#5b5666" stroke-width="10" stroke-linejoin="round"/>
+  <polygon points="256,74 406,176 356,374 256,436 156,374 106,176" fill="#151319" stroke="#ff6a1a" stroke-opacity="0.48" stroke-width="4" stroke-linejoin="round"/>
+
+  <!-- Subtle falling ash specks -->
+  <circle cx="176" cy="172" r="5" fill="#ff944d" opacity="0.65"/>
+  <circle cx="338" cy="196" r="4" fill="#ffc266" opacity="0.7"/>
+  <circle cx="198" cy="316" r="3.5" fill="#ff6a1a" opacity="0.55"/>
+  <circle cx="322" cy="296" r="4" fill="#ff8533" opacity="0.6"/>
+
+  <!-- Glowing ember-orange flame / blade silhouette -->
+  <path d="M256 106 L306 238 L280 284 L298 308 L266 312 L262 384 L250 384 L246 312 L214 308 L232 284 L206 238 Z" fill="url(#flameGrad)"/>
+  <polygon points="256,144 282,238 256,282 230,238" fill="#fff0c4" opacity="0.92"/>
+  <polygon points="256,184 268,238 256,262 244,238" fill="#ffffff" opacity="0.75"/>
+</svg>
